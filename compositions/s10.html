@@ -1,0 +1,235 @@
+<template id="tpl-s10">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+
+    [data-composition-id="s10"] .s10-bar-track {
+      fill: rgba(255, 255, 255, 0.06);
+      stroke: rgba(242, 237, 227, 0.14);
+      stroke-width: 1;
+    }
+    [data-composition-id="s10"] .s10-bar-fill {
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
+    [data-composition-id="s10"] .s10-micro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: rgba(10, 14, 20, 0.84);
+      border: 1px solid rgba(58, 132, 204, 0.45);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #7ec4ff;
+      width: fit-content;
+    }
+    [data-composition-id="s10"] .s10-foot-note {
+      padding: 10px 18px;
+      background: rgba(14, 19, 27, 0.86);
+      border: 1px solid rgba(242, 237, 227, 0.2);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: #cbd5e3;
+      letter-spacing: 0.03em;
+    }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080" data-duration="103.26">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <div class="scrim-vignette" data-layout-ignore></div>
+      <div class="content-zone" style="display:grid; grid-template-columns: 0.82fr 1.18fr; gap: 36px; align-items:center;">
+        <!-- Left column: Minimal 3D tag + Chen Zhenyang portrait + key quote -->
+        <div style="display:flex; flex-direction:column; justify-content:space-between; align-self:stretch;">
+          <div class="s10-micro-pill s10-el-badge">
+            <span>3D</span>
+            <span style="color:#f2ede3;">普鲁士蓝晶格 · 81 号铊（Tl）</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="photo-frame s10-el-photo" style="height: 360px;">
+              <div class="photo-inner">
+                <img class="kb-img" src="assets/images/chen_zhenyang.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="陈震阳研究员" />
+              </div>
+              <div class="photo-caption">陈震阳 · 北京市劳动卫生职业病防治所</div>
+            </div>
+
+            <div class="quote-box s10-el-quote" style="font-size:24px; padding:16px 22px;">
+              “正式报告晚上给你，反正你们准备抢救。”
+              <div class="quote-src">1995.04.28 · 《东方时空》</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Minimalist 5-sample chart + 2 crisp stat anchors -->
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="dossier-card s10-el-chart" style="padding:20px 26px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+              <div>
+                <div class="kicker" style="color:#ffb09c; margin-bottom:4px;">1995.04.28 · 原子吸收光谱仪</div>
+                <div class="card-h2" style="margin-bottom:0; font-size:28px;">五项样本实测铊浓度（满刻度稀释）</div>
+              </div>
+              <div class="red-stamp" style="font-size:15px; padding:4px 12px;">远超致死量 · 两次中毒</div>
+            </div>
+
+            <svg viewBox="0 0 940 328" style="width:100%; height:328px; display:block;" role="img" aria-label="1995年4月28日五项样本铊含量实测与倍数对比">
+              <rect x="1" y="2" width="938" height="324" fill="#090e14" stroke="rgba(242,237,227,0.18)" />
+              <line x1="150" y1="16" x2="150" y2="288" stroke="rgba(242,237,227,0.22)" stroke-width="1" />
+              <!-- Normal reference tick line near left -->
+              <line x1="176" y1="16" x2="176" y2="288" stroke="#5ca6eb" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.85" />
+              <text x="182" y="30" fill="#7ec4ff" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">正常参考基线（尿 0–5 µg/L ｜ 发 ≈ 2.8–7.7 µg/kg）</text>
+
+              <!-- Row 1: Urine 275 ug/L -->
+              <g class="s10-row-urine">
+                <text x="136" y="72" text-anchor="end" fill="#f2ede3" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700">尿液</text>
+                <rect x="150" y="48" width="510" height="34" class="s10-bar-track" />
+                <rect x="150" y="48" width="295" height="34" fill="rgba(255,108,82,0.52)" stroke="#ff7c66" stroke-width="2" class="s10-bar-fill s10-fill-urine" />
+                <text x="676" y="66" fill="#ffb09c" font-family="ArchiveMono, monospace" font-size="20" font-weight="700">275 µg/L</text>
+                <text x="676" y="84" fill="#cbd5e3" font-family="ArchiveSans, sans-serif" font-size="14">超上限 50+ 倍 · 超均值数百倍</text>
+              </g>
+
+              <!-- Row 2: CSF 263 ug/L -->
+              <g class="s10-row-csf">
+                <text x="136" y="122" text-anchor="end" fill="#f2ede3" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700">脑脊液</text>
+                <rect x="150" y="98" width="510" height="34" class="s10-bar-track" />
+                <rect x="150" y="98" width="286" height="34" fill="rgba(255,108,82,0.48)" stroke="#ff7c66" stroke-width="2" class="s10-bar-fill s10-fill-csf" />
+                <text x="676" y="116" fill="#ffb09c" font-family="ArchiveMono, monospace" font-size="20" font-weight="700">263 µg/L</text>
+                <text x="676" y="134" fill="#cbd5e3" font-family="ArchiveSans, sans-serif" font-size="14">常人极微 · 侵入中枢神经</text>
+              </g>
+
+              <!-- Row 3: Serum 31 ug/L -->
+              <g class="s10-row-serum">
+                <text x="136" y="172" text-anchor="end" fill="#f2ede3" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700">血清</text>
+                <rect x="150" y="148" width="510" height="34" class="s10-bar-track" />
+                <rect x="150" y="148" width="160" height="34" fill="rgba(108,180,245,0.42)" stroke="#7ec4ff" stroke-width="2" class="s10-bar-fill s10-fill-serum" />
+                <text x="676" y="166" fill="#7ec4ff" font-family="ArchiveMono, monospace" font-size="20" font-weight="700">31 µg/L</text>
+                <text x="676" y="184" fill="#cbd5e3" font-family="ArchiveSans, sans-serif" font-size="14">8 次血浆置换后仍残留</text>
+              </g>
+
+              <!-- Row 4: Hair 531 ug/kg -->
+              <g class="s10-row-hair">
+                <text x="136" y="222" text-anchor="end" fill="#f2ede3" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700">衣物落发</text>
+                <rect x="150" y="198" width="510" height="34" class="s10-bar-track" />
+                <rect x="150" y="198" width="356" height="34" fill="rgba(240,164,77,0.45)" stroke="#ffc078" stroke-width="2" class="s10-bar-fill s10-fill-hair" />
+                <text x="676" y="216" fill="#ffc078" font-family="ArchiveMono, monospace" font-size="20" font-weight="700">531 µg/kg</text>
+                <text x="676" y="234" fill="#cbd5e3" font-family="ArchiveSans, sans-serif" font-size="14">≈ 中毒前本底 190 倍（总铊）</text>
+              </g>
+
+              <!-- Row 5: Nails 22,824 ug/kg -->
+              <g class="s10-row-nail">
+                <text x="136" y="272" text-anchor="end" fill="#ffb09c" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700">指甲</text>
+                <rect x="150" y="248" width="510" height="34" class="s10-bar-track" />
+                <rect x="150" y="248" width="510" height="34" fill="rgba(255,69,58,0.68)" stroke="#ff8478" stroke-width="2" class="s10-bar-fill s10-fill-nail" />
+                <text x="676" y="266" fill="#ff8478" font-family="ArchiveMono, monospace" font-size="21" font-weight="700">22,824 µg/kg</text>
+                <text x="676" y="284" fill="#f2ede3" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">超常人数千至上万倍</text>
+              </g>
+
+              <text x="920" y="314" text-anchor="end" fill="#9fb0c7" font-family="ArchiveSans, sans-serif" font-size="13">注：条长按对数尺度示意 ｜ 数据来源：陈震阳等（1997）</text>
+            </svg>
+          </div>
+
+          <!-- Two ultra-minimalist numeric stat boxes -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:18px;">
+            <div class="stat-box s10-el-cost" style="padding:18px 22px;">
+              <div class="stat-val" style="color:#ffb09c; font-size:34px;">50 余万元</div>
+              <div class="stat-lbl" style="font-size:17px;">协和前期抢救 · 清华公费至 1996.04</div>
+            </div>
+            <div class="stat-box blue s10-el-antidote" style="padding:18px 22px;">
+              <div class="stat-val" style="color:#7ec4ff; font-size:34px;">约 4 元 / 瓶</div>
+              <div class="stat-lbl" style="font-size:17px;">特效解毒剂 · 普鲁士蓝</div>
+            </div>
+          </div>
+
+          <div class="s10-foot-note s10-el-date">
+            确诊日期记载差异：4/25（公安部复函） ｜ 4/28（化验/警方通报 · 本片采用） ｜ 5/2（检方回函）
+          </div>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s10"]');
+      if (!root) return;
+      /* S10_TIMING_START */
+      const T = {
+        "D": 103.26,
+        "badge": 0.6,
+        "photo": 5.91,
+        "chart": 11.32,
+        "urine": 24.38,
+        "csf": 33.68,
+        "serum": 36.08,
+        "hair": 38.8,
+        "nail": 45.29,
+        "quote": 62.84,
+        "cost": 66.8,
+        "antidote": 80.43,
+        "dateNote": 85.01
+      };
+      /* S10_TIMING_END */
+
+      const tl = gsap.timeline({ paused: true });
+      const D = T.D;
+
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "thallium-atom", { mode: "antidote", duration: D }) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: D,
+          duration: D,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+
+      function reveal(sel, at, dur) {
+        const el = root.querySelector(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: dur || 0.6, ease: "power2.out" }, at);
+      }
+
+      function revealBar(rowSel, fillSel, at) {
+        const row = root.querySelector(rowSel);
+        const fill = root.querySelector(fillSel);
+        if (row) tl.fromTo(row, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, at);
+        if (fill) tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, at + 0.05);
+      }
+
+      reveal(".s10-el-badge", T.badge, 0.55);
+      reveal(".s10-el-photo", T.photo, 0.65);
+      reveal(".s10-el-chart", T.chart, 0.65);
+      revealBar(".s10-row-urine", ".s10-fill-urine", T.urine);
+      revealBar(".s10-row-csf", ".s10-fill-csf", T.csf);
+      revealBar(".s10-row-serum", ".s10-fill-serum", T.serum);
+      revealBar(".s10-row-hair", ".s10-fill-hair", T.hair);
+      revealBar(".s10-row-nail", ".s10-fill-nail", T.nail);
+      reveal(".s10-el-quote", T.quote, 0.65);
+      reveal(".s10-el-cost", T.cost, 0.6);
+      reveal(".s10-el-antidote", T.antidote, 0.6);
+      reveal(".s10-el-date", T.dateNote, 0.6);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

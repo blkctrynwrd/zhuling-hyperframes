@@ -1,0 +1,211 @@
+<template id="tpl-s16">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #070a0f;
+    }
+    [data-composition-id="s16"] .overlay-stage {
+      position: absolute;
+      top: 56px;
+      left: 76px;
+      right: 76px;
+      bottom: 172px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    [data-composition-id="s16"] .phase-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 8px 18px;
+      background: rgba(9, 13, 20, 0.86);
+      border: 1px solid rgba(200, 75, 49, 0.65);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff9a85;
+      opacity: 0;
+    }
+    [data-composition-id="s16"] .corner-chip {
+      position: absolute;
+      padding: 10px 20px;
+      background: rgba(9, 14, 22, 0.88);
+      border: 1px solid rgba(242, 237, 227, 0.24);
+      font-family: var(--font-sans);
+      font-size: 21px;
+      font-weight: 700;
+      color: #f4efe6;
+      letter-spacing: 0.05em;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+    }
+    [data-composition-id="s16"] .corner-chip.crimson {
+      border-color: rgba(217, 75, 50, 0.8);
+      background: rgba(28, 12, 12, 0.9);
+      color: #ffd5cc;
+    }
+    [data-composition-id="s16"] .corner-chip.blue {
+      border-color: rgba(76, 166, 255, 0.72);
+      background: rgba(10, 20, 34, 0.9);
+      color: #d7ecff;
+    }
+    [data-composition-id="s16"] .corner-chip.amber {
+      border-color: rgba(240, 164, 77, 0.75);
+      background: rgba(28, 20, 10, 0.9);
+      color: #ffe2bd;
+    }
+    [data-composition-id="s16"] .chip-sub {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 400;
+      color: #b4bfd0;
+      letter-spacing: 0.08em;
+    }
+    [data-composition-id="s16"] .big-metric {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 18px 38px;
+      background: rgba(8, 11, 17, 0.82);
+      border: 1px solid rgba(217, 75, 50, 0.66);
+      opacity: 0;
+    }
+    [data-composition-id="s16"] .big-metric-val {
+      font-family: var(--font-mono);
+      font-size: 86px;
+      font-weight: 700;
+      color: #ff7e66;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+    }
+    [data-composition-id="s16"] .big-metric-lbl {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      color: #f2ede3;
+      letter-spacing: 0.12em;
+    }
+    [data-composition-id="s16"] .center-quote {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 30px 48px;
+      background: rgba(9, 12, 18, 0.88);
+      border: 1px solid rgba(217, 75, 50, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+    }
+    [data-composition-id="s16"] .duo-wrap {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1200px;
+      height: 540px;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 36px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080" data-duration="74.07">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      <div class="scrim-vignette" data-layout-ignore></div>
+
+      <div class="overlay-stage">
+        <div id="b16-1" class="phase-pill">2002 — 2005.11 · 网络风暴初起</div>
+        <div id="b16-2" class="phase-pill">2005.12.30 · 《孙维的声明》</div>
+        <div id="b16-3" class="phase-pill">物化 2 班 31 人 · 三派分野</div>
+        <div id="b16-4" class="phase-pill">2006 大年初一 · 转折骤至</div>
+
+        <div id="c16-net" class="corner-chip blue" style="top:0; right:0;">
+          2002.03 新语丝 → 2005.11 天涯
+          <span class="chip-sub">十年旧案重回公众视野</span>
+        </div>
+
+        <div id="c16-stmt" class="corner-chip amber" style="top:0; right:0;">
+          2005.12.30 · 实名否认
+          <span class="chip-sub">称铊溶液系别人配好放桌上</span>
+        </div>
+
+        <div id="c16-quote" class="center-quote" style="top:72%; padding:20px 38px; border-color:rgba(245,196,105,0.72);">
+          <div style="font-family:var(--font-serif); font-size:34px; font-weight:700; color:#fff2d6;">
+            “清白不该用人品担保，而该用事实说明。”
+          </div>
+          <div class="chip-sub" style="margin-top:10px; font-size:17px; color:#f5c469;">—— 童宇峰 · 物化 2 班同学</div>
+        </div>
+
+        <div id="c16-hook" class="big-metric" style="border-color:rgba(255,90,61,0.8);">
+          <div class="big-metric-val" style="font-size:66px;">“邮件门”</div>
+          <div class="big-metric-lbl">2006.01.29 · 农历大年初一</div>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s16"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 74.07;
+      const q = (sel) => root.querySelector(sel);
+
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D
+        ? window.CRT3D.mount(canvasEl, "ch5-s16-tianya", { duration: D, ts: {"tianya":9.31,"act2":19.68,"act3":34.99,"gSupport":39.44,"gBoys":42.68,"gTong":47.58,"gSilent":58.49,"act4":65.57} })
+        : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: function () { draw3d(clockState.t); } }, 0);
+      }
+
+      const show = (sel, at, dur = 0.45) => {
+        const el = q(sel);
+        if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+      };
+      const hide = (sel, at, dur = 0.35) => {
+        const el = q(sel);
+        if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
+      };
+
+      show("#b16-1", 0.35);
+      hide("#b16-1", 19.53);
+      show("#b16-2", 19.78);
+      hide("#b16-2", 34.84);
+      show("#b16-3", 35.09);
+      hide("#b16-3", 65.41999999999999);
+      show("#b16-4", 65.66999999999999);
+
+      show("#c16-net", 1.0);
+      hide("#c16-net", 19.48);
+      show("#c16-stmt", 19.88);
+      hide("#c16-stmt", 34.79);
+
+      show("#c16-quote", 52.48, 0.5);
+      hide("#c16-quote", 65.32);
+
+      show("#c16-hook", 65.72, 0.55);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s16"] = tl;
+    })();
+  </script>
+</template>

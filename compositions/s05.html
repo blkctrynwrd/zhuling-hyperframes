@@ -1,0 +1,240 @@
+<template id="tpl-s05">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    [data-composition-id="s05"] .phase-layer {
+      position: absolute;
+      top: 64px;
+      left: 84px;
+      right: 84px;
+      bottom: 172px;
+      z-index: 30;
+    }
+    [data-composition-id="s05"] .chip-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    [data-composition-id="s05"] .meta-chip {
+      padding: 6px 14px;
+      background: rgba(58, 132, 204, 0.14);
+      border: 1px solid rgba(58, 132, 204, 0.45);
+      color: #cfe4fa;
+      font-size: 17px;
+      font-family: var(--font-sans);
+    }
+    [data-composition-id="s05"] .meta-chip.amber {
+      background: rgba(226, 135, 44, 0.14);
+      border-color: rgba(226, 135, 44, 0.48);
+      color: #f8d4a6;
+    }
+    [data-composition-id="s05"] .s05-tl .tl-item {
+      padding: 13px 18px;
+      margin-bottom: 10px;
+    }
+    [data-composition-id="s05"] .s05-tl .tl-date {
+      flex: 0 0 116px;
+      font-size: 19px;
+    }
+    [data-composition-id="s05"] .s05-tl .tl-desc {
+      font-size: 19px;
+      line-height: 1.44;
+    }
+    [data-composition-id="s05"] .stat-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    [data-composition-id="s05"] .stat-grid-2x2 .stat-box {
+      min-width: 0;
+      padding: 16px 20px;
+    }
+    [data-composition-id="s05"] .stat-grid-2x2 .stat-val {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+    [data-composition-id="s05"] .stat-grid-2x2 .stat-lbl {
+      font-size: 17px;
+      line-height: 1.4;
+      color: #cfd8e6;
+    }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080" data-duration="136.74">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore style="opacity:0.08;"></canvas>
+      <div class="scrim-vignette" data-layout-ignore></div>
+
+      <!-- PHASE 1: 初入清华与物化 2 班群像 -->
+      <div class="phase-layer s05-phase1" style="display:grid; grid-template-columns: 1.06fr 0.94fr; gap: 32px; align-items:center;">
+        <div style="display:flex; flex-direction:column; gap: 20px;">
+          <div class="photo-frame reveal-item" data-at="0.83" style="height: 390px;">
+            <div class="photo-inner"><img class="kb-img" style="object-position: center 20%;" src="assets/images/zhu_ling_with_classmates_cctv.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.48,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.18,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="与同学合影" /></div>
+            <div class="photo-caption" style="font-size:18px;">1992 级物化 2 班青春旧照（由 29 人增至 31 人）· 资料图：央视《东方时空》</div>
+          </div>
+          <div class="photo-frame reveal-item" data-at="15.38" style="height: 390px;">
+            <div class="photo-inner"><img class="kb-img" style="object-position: center 8%;" src="assets/images/zhu_ling_young_lotus_cctv.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.48,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.18,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="荷塘旧照" /></div>
+            <div class="photo-caption" style="font-size:18px;">患病前的荷塘旧照 · 资料图：央视网存档</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap: 22px;">
+          <div class="dossier-card blue reveal-item" data-at="0.83">
+            <div class="kicker blue">1992.09 · 清华大学化学系 92 级</div>
+            <div class="card-h1" style="font-size:44px;">物化 2 班：清华园的起点</div>
+            <div class="card-body">物理化学与仪器分析专业，当年化学系唯一本科班。最初 29 人，随后陆续有 2 位外系女生转入，全班共 31 人（20 男 11 女）。</div>
+            <div class="chip-row">
+              <div class="meta-chip">物理化学与仪器分析</div>
+              <div class="meta-chip">最初 29 人 → 共 31 人</div>
+            </div>
+          </div>
+          <div class="dossier-card reveal-item" data-at="15.38">
+            <div class="kicker amber">大一初印象 · 荷塘边草坪破冰</div>
+            <div class="card-body">开学初，物化 2 班在荷塘边草坪上席地自我介绍，清秀开朗的朱令很快成为焦点——班里男生看到杂志封面，笑称她神似歌手王菲。</div>
+          </div>
+          <div class="quote-box reveal-item" data-at="25.59" style="padding: 22px 28px; font-size: 28px;">
+            “她的美是自外及内的、全方位的。”
+            <div class="quote-src" style="font-size: 18px;">—— 同班同学陈鹏回忆</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2: 清华民乐队黄金岁月与校园爱情 -->
+      <div class="phase-layer s05-phase2" style="opacity:0; pointer-events:none; display:grid; grid-template-columns: 0.42fr 0.58fr; gap: 32px; align-items:center;">
+        <div style="display:flex; flex-direction:column; gap: 20px;">
+          <div class="photo-frame reveal-item" data-at="35.18" style="height: 385px;">
+            <div class="photo-inner"><img class="kb-img" style="object-position: center 55%;" src="assets/images/zhu_ling_piano_cctv.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.48,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.18,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="弹钢琴旧照" /></div>
+            <div class="photo-caption" style="font-size:17px;">自幼习钢琴，少年师从著名古琴演奏家孙贵生 · 资料图</div>
+          </div>
+          <div class="photo-frame reveal-item" data-at="45.15" style="height: 385px;">
+            <div class="photo-inner"><img class="kb-img" style="object-position: center 22%;" src="assets/images/zhu_ling_guqin_performance.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.45,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.18,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="民乐队古琴演出" /></div>
+            <div class="photo-caption" style="font-size:17px;">清华大学学生艺术团民乐队骨干 · 古琴与中阮首席</div>
+          </div>
+        </div>
+        <div class="s05-tl" style="display:flex; flex-direction:column; gap: 14px;">
+          <div class="dossier-card amber reveal-item" data-at="31.02" style="padding: 20px 26px;">
+            <div class="kicker amber" style="margin-bottom:6px;">1992 — 1994 · 清华学生艺术团民乐队</div>
+            <div class="card-h2" style="font-size:36px; margin-bottom:0;">最明亮的舞台：排练室、巡演与初恋</div>
+          </div>
+          <div>
+            <div class="tl-item reveal-item" data-at="36.83">
+              <div class="tl-date">少年习琴</div>
+              <div class="tl-desc">师从著名古琴演奏家<strong>孙贵生</strong>先生，琴艺精进到师生切磋、老师免收学费。</div>
+            </div>
+            <div class="tl-item reveal-item" data-at="45.15">
+              <div class="tl-date">1992 秋</div>
+              <div class="tl-desc">加入清华民乐队，在西大操场西南音乐室排练，迅速成为<strong>中阮首席</strong>，在《老虎磨牙》中负责小镲并热心带教新队员。</div>
+            </div>
+            <div class="tl-item reveal-item" data-at="60.89">
+              <div class="tl-date">1993.05</div>
+              <div class="tl-desc">随清华民乐队参加北京高校民乐汇演，一举<strong>囊括全部一、二等奖</strong>。</div>
+            </div>
+            <div class="tl-item reveal-item" data-at="68.04">
+              <div class="tl-date">1993 夏</div>
+              <div class="tl-desc">从昌平军训基地赶回校为美国爵士乐团展演民乐；随后赴<strong>郑州、嵩山少林寺与嵩阳书院</strong>巡回演出。</div>
+            </div>
+            <div class="tl-item highlight reveal-item" data-at="81.71" style="margin-bottom:0;">
+              <div class="tl-date">1994</div>
+              <div class="tl-desc">获<strong>全国高校艺术表演独奏组二等奖</strong>；在民乐队收获大学恋情——男友为大三岁的汽车工程系研究生、民乐队队长。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3: 舞台之外：游泳、学业、德语梦与李健回忆 -->
+      <div class="phase-layer s05-phase3" style="opacity:0; pointer-events:none; display:grid; grid-template-columns: 0.45fr 0.55fr; gap: 32px; align-items:center;">
+        <div style="display:flex; flex-direction:column; gap: 20px;">
+          <div class="photo-frame reveal-item" data-at="102.05" style="height: 390px;">
+            <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_young_boat.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.45,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.18,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="泛舟旧照" /></div>
+            <div class="photo-caption" style="font-size:17px;">北京市游泳二级运动员 · 青春健康旧照</div>
+          </div>
+          <div class="photo-frame reveal-item" data-at="129.51" style="height: 370px;">
+            <div class="photo-inner contain" style="background:#f5f2eb;"><img src="assets/images/li_jian_memory.jpg" alt="李健校友回忆" /></div>
+            <div class="photo-caption" style="font-size:17px;">歌手李健 2013 年回忆：“曾同上一年多音乐课，记忆中的她很清秀”</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap: 20px;">
+          <div class="dossier-card blue reveal-item" data-at="97.81" style="padding: 22px 28px;">
+            <div class="kicker blue">舞台之外 · 满格运转的清华日常</div>
+            <div class="card-h1" style="font-size:40px; margin-bottom:10px;">课外最忙，成绩却始终名列前茅</div>
+            <div class="card-body" style="font-size:21px;">骑着自行车穿梭于教学楼、图书馆、游泳馆与排练室——母亲回忆，她“总是把自己的生活安排得满满的”。</div>
+          </div>
+          <div class="stat-grid-2x2">
+            <div class="stat-box blue reveal-item" data-at="102.05">
+              <div class="stat-val" style="color:#6cb4f5;">游泳二级</div>
+              <div class="stat-lbl">北京市游泳二级运动员，体能与自律出众</div>
+            </div>
+            <div class="stat-box blue reveal-item" data-at="109.83">
+              <div class="stat-val" style="color:#f2ede3;">名列前茅</div>
+              <div class="stat-lbl">课外活动全班最多，仍为 114 室专业成绩第一</div>
+            </div>
+            <div class="stat-box amber reveal-item" data-at="117.43">
+              <div class="stat-val" style="color:#f0a44d;">英 · 德双语</div>
+              <div class="stat-lbl">英语出色并自学德语，梦想毕业赴德国深造</div>
+            </div>
+            <div class="stat-box reveal-item" data-at="129.51">
+              <div class="stat-val" style="color:#e6eef8;">校友记忆</div>
+              <div class="stat-lbl">李健同上一年多音乐课：“记忆中的她很清秀”</div>
+            </div>
+          </div>
+          <div class="dossier-card amber reveal-item" data-at="122.46" style="padding: 20px 26px;">
+            <div class="kicker amber" style="margin-bottom:6px;">刻入记忆的远方梦想</div>
+            <div class="card-body" style="font-size:21px;">据公开报道，多年以后重病失语的她，记忆深处偶尔仍会蹦出零星的德语单词。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s05"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 136.74;
+
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "guqin-stage", { duration: D }) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: D,
+          duration: D,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -10 : 10, y: -8, duration: D, ease: "none" }, 0);
+      });
+
+      root.querySelectorAll(".reveal-item").forEach(function (el) {
+        const at = parseFloat(el.getAttribute("data-at") || "0.8");
+        tl.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at);
+      });
+
+      // Phase 1 -> Phase 2 (Music Stage)
+      tl.to(root.querySelector(".s05-phase1"), { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 30.13);
+      tl.to(canvasEl, { opacity: 0.14, duration: 1.0, ease: "power2.inOut" }, 30.13);
+      tl.to(root.querySelector(".s05-phase2"), { opacity: 1, duration: 0.7, ease: "power2.out" }, 30.84);
+
+      // Phase 2 -> Phase 3 (Beyond Stage)
+      tl.to(root.querySelector(".s05-phase2"), { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 96.93);
+      tl.to(canvasEl, { opacity: 0.08, duration: 1.0, ease: "power2.inOut" }, 96.93);
+      tl.to(root.querySelector(".s05-phase3"), { opacity: 1, duration: 0.7, ease: "power2.out" }, 97.63);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

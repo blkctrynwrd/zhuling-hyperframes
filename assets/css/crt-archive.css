@@ -1,0 +1,563 @@
+/* 1995 Retro Film & CRT Archive Design System — Offline Local Fonts Only */
+@font-face {
+  font-family: "ArchiveSerif";
+  src: url("../fonts/simsun.ttc") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "ArchiveFang";
+  src: url("../fonts/simfang.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "ArchiveSans";
+  src: url("../fonts/msyh.ttc") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "ArchiveSans";
+  src: url("../fonts/msyhbd.ttc") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "ArchiveMono";
+  src: url("../fonts/consola.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "ArchiveMono";
+  src: url("../fonts/consolab.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --bg-void: #080a0d;
+  --bg-slate: #11151d;
+  --bg-panel: rgba(15, 20, 28, 0.86);
+  --paper: #ebe3d3;
+  --paper-ink: #1a1e26;
+  --text-main: #f2ede3;
+  --text-muted: #a6b0c0;
+  --crimson: #c84b31;
+  --crimson-soft: rgba(200, 75, 49, 0.22);
+  --prussian: #3a84cc;
+  --prussian-soft: rgba(58, 132, 204, 0.22);
+  --amber: #e2872c;
+  --amber-soft: rgba(226, 135, 44, 0.22);
+  --crt-green: #42e888;
+  --crt-green-soft: rgba(66, 232, 136, 0.16);
+  --line-subtle: rgba(242, 237, 227, 0.14);
+  --line-bright: rgba(242, 237, 227, 0.34);
+  --font-serif: "ArchiveSerif", "ArchiveFang", serif;
+  --font-fang: "ArchiveFang", "ArchiveSerif", serif;
+  --font-sans: "ArchiveSans", sans-serif;
+  --font-mono: "ArchiveMono", "ArchiveSans", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.scene-stage {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  background: radial-gradient(circle at 50% 42%, #141a24 0%, #0a0d12 70%, #050709 100%);
+  overflow: hidden;
+}
+
+/* 3D Canvas Layer */
+.webgl-layer {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+/* Full-bleed dark gradient scrim for readable foregrounds over 3D/Maps */
+.scrim-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(8, 10, 13, 0.08) 38%, rgba(5, 7, 10, 0.78) 100%);
+  pointer-events: none;
+}
+
+.scrim-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 290px;
+  background: linear-gradient(to top, rgba(6, 8, 11, 0.92) 0%, rgba(6, 8, 11, 0.56) 55%, rgba(6, 8, 11, 0) 100%);
+  pointer-events: none;
+}
+
+/* 1995 CRT Scanlines + Phosphor Frame Chrome (non-intrusive, layout-ignored) */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.17) 3px,
+    rgba(0, 0, 0, 0.17) 4px
+  );
+  pointer-events: none;
+  z-index: 80;
+}
+
+.crt-bezel {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(242, 237, 227, 0.11);
+  border-radius: 18px;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  z-index: 82;
+}
+
+/* Corner Registration Marks */
+.crt-corners {
+  position: absolute;
+  inset: 34px 44px;
+  pointer-events: none;
+  z-index: 83;
+}
+.crt-corners::before,
+.crt-corners::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(242, 237, 227, 0.28);
+  border-style: solid;
+}
+.crt-corners::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.crt-corners::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* Top 1995 Archive Tape HUD */
+.tape-hud {
+  position: absolute;
+  top: 40px;
+  left: 68px;
+  right: 68px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: rgba(242, 237, 227, 0.72);
+  z-index: 85;
+  pointer-events: none;
+}
+
+.tape-hud-left,
+.tape-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border: 1px solid rgba(200, 75, 49, 0.65);
+  background: rgba(200, 75, 49, 0.18);
+  color: #f7c5ba;
+  font-weight: 700;
+  font-size: 14px;
+}
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e84c30;
+}
+
+.tape-tag {
+  padding: 3px 10px;
+  border: 1px solid rgba(242, 237, 227, 0.2);
+  background: rgba(10, 13, 18, 0.68);
+}
+
+.tape-date {
+  color: #f2ede3;
+  font-weight: 700;
+}
+
+/* Source Attribution Footer Tag */
+.source-tag {
+  position: absolute;
+  left: 68px;
+  bottom: 42px;
+  padding: 6px 14px;
+  background: rgba(8, 10, 13, 0.78);
+  border-left: 3px solid var(--crimson);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  color: rgba(242, 237, 227, 0.85);
+  letter-spacing: 0.03em;
+  z-index: 75;
+}
+
+/* Compliance / Attribution Micro Pill */
+.rigor-pill {
+  position: absolute;
+  right: 68px;
+  bottom: 42px;
+  padding: 6px 14px;
+  background: rgba(8, 10, 13, 0.78);
+  border: 1px solid rgba(242, 237, 227, 0.2);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: #c7d0de;
+  z-index: 75;
+}
+
+/* 3D Model Schematic Annotation Badge */
+.model-note {
+  padding: 12px 18px;
+  background: rgba(10, 14, 20, 0.84);
+  border: 1px solid rgba(58, 132, 204, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+}
+.model-note-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6cb4f5;
+  margin-bottom: 6px;
+}
+.model-note-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: #cfd9e6;
+}
+
+/* Content Safe Box (clean full-frame margins without top HUD text, leaves room for bottom subtitles) */
+.content-zone {
+  position: absolute;
+  top: 64px;
+  left: 84px;
+  right: 84px;
+  bottom: 172px;
+  z-index: 30;
+}
+
+/* Chapter Card */
+.chapter-overlay {
+  position: absolute;
+  inset: 0;
+  background: #07090c;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 70;
+}
+.chapter-num {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.34em;
+  color: var(--crimson);
+  margin-bottom: 18px;
+}
+.chapter-rule {
+  width: 240px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+  margin-bottom: 28px;
+}
+.chapter-title {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-main);
+  margin-bottom: 20px;
+}
+.chapter-sub {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+}
+
+/* Archive Photo Frame (1995 film mount) */
+.photo-frame {
+  position: relative;
+  background: #0e1218;
+  border: 1px solid rgba(242, 237, 227, 0.22);
+  padding: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+.photo-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #06080b;
+}
+.photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-inner.contain img {
+  object-fit: contain;
+}
+.photo-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 10px 16px;
+  background: rgba(8, 10, 14, 0.86);
+  border-top: 1px solid rgba(242, 237, 227, 0.16);
+  font-size: 20px;
+  color: var(--text-main);
+}
+
+/* Archive Dossier Card (Dark Slate or Aged Paper — uniform 4-sided border, no single-side accent) */
+.dossier-card {
+  background: rgba(14, 19, 27, 0.9);
+  border: 1px solid rgba(242, 237, 227, 0.22);
+  padding: 26px 30px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.58);
+}
+.dossier-card.blue {
+  border-color: rgba(58, 132, 204, 0.45);
+}
+.dossier-card.amber {
+  border-color: rgba(226, 135, 44, 0.45);
+}
+.dossier-card.green {
+  border-color: rgba(66, 232, 136, 0.42);
+}
+.dossier-card.paper {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid #bfb39c;
+}
+
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  margin-bottom: 10px;
+}
+.kicker.blue {
+  color: #6cb4f5;
+}
+.kicker.amber {
+  color: #f0a44d;
+}
+.kicker.green {
+  color: var(--crt-green);
+}
+
+.card-h1 {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  line-height: 1.24;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+.card-h2 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+.card-body {
+  font-family: var(--font-sans);
+  font-size: 23px;
+  line-height: 1.62;
+  color: #dfe5ef;
+}
+.dossier-card.paper .card-h2,
+.dossier-card.paper .card-body {
+  color: var(--paper-ink);
+}
+
+/* Stat / Metric Badges */
+.stat-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.stat-box {
+  flex: 1;
+  min-width: 170px;
+  padding: 16px 20px;
+  background: rgba(10, 14, 20, 0.88);
+  border: 1px solid rgba(242, 237, 227, 0.22);
+}
+.stat-box.blue {
+  border-color: rgba(58, 132, 204, 0.45);
+}
+.stat-box.amber {
+  border-color: rgba(226, 135, 44, 0.45);
+}
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+.stat-lbl {
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+/* Quote Block */
+.quote-box {
+  padding: 28px 36px;
+  background: rgba(12, 16, 22, 0.9);
+  border: 1px solid rgba(242, 237, 227, 0.24);
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1.55;
+  color: #f6f1e7;
+}
+.quote-src {
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+/* Red Stamp Badge */
+.red-stamp {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 3px solid #d1432c;
+  color: #e8624a;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  background: rgba(209, 67, 44, 0.12);
+}
+
+/* Timeline Nodes */
+.tl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 14px 18px;
+  background: rgba(13, 18, 26, 0.85);
+  border: 1px solid rgba(242, 237, 227, 0.14);
+  margin-bottom: 12px;
+}
+.tl-item.highlight {
+  border-color: rgba(200, 75, 49, 0.72);
+  background: rgba(200, 75, 49, 0.14);
+}
+.tl-date {
+  flex: 0 0 148px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  color: #f0a44d;
+}
+.tl-item.highlight .tl-date {
+  color: #ff846b;
+}
+.tl-desc {
+  font-size: 21px;
+  line-height: 1.48;
+  color: #eef2f7;
+}
+
+/* CRT UNIX Terminal */
+.unix-term {
+  background: #040d07;
+  border: 2px solid rgba(66, 232, 136, 0.48);
+  box-shadow: inset 0 0 42px rgba(66, 232, 136, 0.14), 0 22px 60px rgba(0, 0, 0, 0.75);
+  padding: 24px 28px;
+  font-family: var(--font-mono);
+  color: #7bf7b0;
+}
+.unix-bar {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(66, 232, 136, 0.3);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: #42e888;
+}
+.unix-line {
+  font-size: 20px;
+  line-height: 1.65;
+  margin-bottom: 6px;
+}
+
+/* Map Pin Styling */
+.map-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #06090d;
+}
+.map-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+}
+.map-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}

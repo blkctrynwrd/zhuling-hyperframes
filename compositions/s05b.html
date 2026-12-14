@@ -1,0 +1,447 @@
+<template id="tpl-s05b">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    [data-composition-id="s05b"] .full-bleed-layer {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+    }
+    [data-composition-id="s05b"] .full-bleed-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    [data-composition-id="s05b"] .cine-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 10, 15, 0.56) 0%,
+        rgba(7, 10, 15, 0.12) 34%,
+        rgba(7, 10, 15, 0.24) 68%,
+        rgba(7, 10, 15, 0.88) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s05b"] .phase-layer {
+      position: absolute;
+      top: 64px;
+      left: 84px;
+      right: 84px;
+      bottom: 172px;
+      z-index: 30;
+    }
+    [data-composition-id="s05b"] .film-slate {
+      background: rgba(9, 13, 20, 0.84);
+      border: 1px solid rgba(242, 237, 227, 0.26);
+      padding: 18px 26px;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.68);
+    }
+    [data-composition-id="s05b"] .film-slate.amber {
+      border-color: rgba(226, 135, 44, 0.58);
+    }
+    [data-composition-id="s05b"] .film-slate.crimson {
+      border-color: rgba(200, 75, 49, 0.66);
+    }
+    [data-composition-id="s05b"] .micro-pill {
+      padding: 10px 18px;
+      background: rgba(9, 13, 20, 0.82);
+      border: 1px solid rgba(226, 135, 44, 0.45);
+      color: #f6e4c8;
+      font-size: 20px;
+      font-family: var(--font-serif);
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    [data-composition-id="s05b"] .clock-panel {
+      background: rgba(10, 15, 23, 0.92);
+      border: 1px solid rgba(58, 132, 204, 0.42);
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62);
+    }
+    [data-composition-id="s05b"] .curfew-legend {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    [data-composition-id="s05b"] .legend-chip {
+      padding: 11px 14px;
+      background: rgba(16, 22, 33, 0.92);
+      border: 1px solid rgba(242, 237, 227, 0.18);
+      text-align: center;
+    }
+    [data-composition-id="s05b"] .legend-chip.amber {
+      border-color: rgba(226, 135, 44, 0.58);
+    }
+    [data-composition-id="s05b"] .legend-chip.crimson {
+      border-color: rgba(200, 75, 49, 0.65);
+    }
+    [data-composition-id="s05b"] .legend-time {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    [data-composition-id="s05b"] .legend-txt {
+      font-size: 16px;
+      color: #cfd8e6;
+    }
+    [data-composition-id="s05b"] .orbit-stage {
+      background: radial-gradient(circle at 50% 48%, rgba(20, 29, 44, 0.92) 0%, rgba(9, 13, 20, 0.96) 100%);
+      border: 1px solid rgba(242, 237, 227, 0.2);
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.64);
+    }
+    [data-composition-id="s05b"] .tl-badge {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 26px;
+      background: rgba(12, 14, 20, 0.88);
+      border: 1px solid rgba(200, 75, 49, 0.72);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72);
+    }
+    [data-composition-id="s05b"] .el-symbol {
+      width: 96px;
+      height: 96px;
+      border: 2px solid #e06248;
+      background: rgba(200, 75, 49, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s05b" data-width="1920" data-height="1080" data-duration="165.39">
+    <div class="scene-stage">
+      <!-- 3D Dorm 114 Model (Beat 1) -->
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore style="opacity:1;"></canvas>
+      <div class="scrim-vignette" data-layout-ignore></div>
+
+      <!-- BEAT 1 (0 -> 38.6s): Live 3D Dorm 6 Room 114 Cutaway Model -->
+      <div class="phase-layer s05b-b1" style="display:flex; flex-direction:column; justify-content:space-between; pointer-events:none;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap: 24px;">
+          <div class="dossier-card reveal-item" data-at="0.83" style="padding:16px 24px; max-width: 620px; background:rgba(10,14,22,0.84);">
+            <div class="kicker" style="margin-bottom:4px;">三维建筑模型 · 6 号楼 114 室</div>
+            <div class="card-h2" style="font-size:28px; margin-bottom:0; white-space:nowrap;">清华 6 号楼 114 室三维格局与物品标注</div>
+          </div>
+          <div class="model-note reveal-item" data-at="7.64" style="max-width: 580px; background:rgba(10,14,22,0.86);">
+            <div class="model-note-title">114 室四位室友（床位与陈设据母亲回忆示意）</div>
+            <div class="model-note-body">上铺：朱令、孙维（1973 年生 · 北京 · 父亲同在地震局）<br />下铺：两位外地室友（分别来自陕西、新疆）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 2 (39.3s -> 56.2s): 1992 Freshman Dorm Diary Full-Bleed Illustration -->
+      <div class="full-bleed-layer s05b-b2-bg">
+        <img class="b2-kb" src="assets/images/s05b_dorm_diary.jpg" alt="1992 宿舍日记书桌情景示意" />
+        <div class="cine-scrim"></div>
+      </div>
+      <div class="phase-layer s05b-b2" style="opacity:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div class="film-slate amber reveal-item" data-at="39.42">
+            <div class="kicker amber" style="margin-bottom:4px;">1992 秋 · 大一初入 114 室</div>
+            <div class="card-h2" style="font-size:34px; margin-bottom:0;">《宿舍日记》与最初的融洽</div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div class="micro-pill reveal-item" data-at="43.63">聊小说</div>
+            <div class="micro-pill reveal-item" data-at="48.36">合写宿舍日记</div>
+            <div class="micro-pill reveal-item" data-at="51.76">结伴出游</div>
+          </div>
+        </div>
+        <div style="align-self:flex-end; font-family:var(--font-mono); font-size:15px; color:rgba(242,237,227,0.7); background:rgba(8,11,16,0.72); padding:5px 12px; border:1px solid rgba(242,237,227,0.16);">
+          情景示意画面 · 据《博客天下》及同学回忆还原
+        </div>
+      </div>
+
+      <!-- BEAT 3 (56.8s -> 83.3s): Animated Curfew Clock SVG + Midnight Dorm Gate Illustration -->
+      <div class="phase-layer s05b-b3" style="opacity:0; pointer-events:none; display:grid; grid-template-columns: 0.42fr 0.58fr; gap: 28px; align-items:stretch;">
+        <div class="clock-panel">
+          <div style="width:100%; text-align:left;">
+            <div class="kicker amber" style="margin-bottom:4px;">1993 — 1994 · 清华女生楼作息</div>
+            <div class="card-h2" style="font-size:30px; margin-bottom:0;">错位的夜晚：熄灯与末次门禁</div>
+          </div>
+
+          <svg viewBox="0 0 420 420" width="380" height="380" style="overflow:visible;">
+            <defs>
+              <radialGradient id="dialGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#182538" />
+                <stop offset="100%" stop-color="#0b1019" />
+              </radialGradient>
+            </defs>
+            <!-- Outer Dial -->
+            <circle cx="210" cy="210" r="186" fill="url(#dialGlow)" stroke="rgba(242,237,227,0.22)" stroke-width="2" />
+            <circle cx="210" cy="210" r="168" fill="none" stroke="rgba(92,166,235,0.22)" stroke-width="1" stroke-dasharray="4 6" />
+            <!-- Highlighted 22:40 -> 24:00 curfew gap wedge (10:40 = -40deg from 12, 12:00 = 0deg) -->
+            <path class="curfew-arc" d="M 210 210 L 104 84 A 165 165 0 0 1 210 45 Z" fill="rgba(200,75,49,0.24)" stroke="rgba(232,102,75,0.75)" stroke-width="2" opacity="0" />
+            <!-- 12 Hour Ticks -->
+            <g stroke="rgba(242,237,227,0.45)" stroke-width="2">
+              <line x1="210" y1="30" x2="210" y2="48" stroke="#ff7a5c" stroke-width="4" />
+              <line x1="300" y1="54" x2="291" y2="69" />
+              <line x1="366" y1="120" x2="351" y2="129" />
+              <line x1="390" y1="210" x2="372" y2="210" />
+              <line x1="366" y1="300" x2="351" y2="291" />
+              <line x1="300" y1="366" x2="291" y2="351" />
+              <line x1="210" y1="390" x2="210" y2="372" />
+              <line x1="120" y1="366" x2="129" y2="351" />
+              <line x1="54" y1="300" x2="69" y2="291" />
+              <line x1="30" y1="210" x2="48" y2="210" />
+              <line x1="54" y1="120" x2="69" y2="129" stroke="#f0a44d" stroke-width="3" />
+              <line x1="120" y1="54" x2="129" y2="69" />
+            </g>
+            <!-- Clock Labels -->
+            <text x="210" y="16" text-anchor="middle" fill="#ff8a70" font-family="ArchiveMono, monospace" font-size="22" font-weight="700">24:00</text>
+            <text x="64" y="92" text-anchor="end" fill="#f0a44d" font-family="ArchiveMono, monospace" font-size="19" font-weight="700">22:40</text>
+            <text x="402" y="217" text-anchor="start" fill="#8b9ab0" font-family="ArchiveMono, monospace" font-size="17">03</text>
+            <text x="210" y="414" text-anchor="middle" fill="#8b9ab0" font-family="ArchiveMono, monospace" font-size="17">06</text>
+            <text x="18" y="217" text-anchor="end" fill="#8b9ab0" font-family="ArchiveMono, monospace" font-size="17">09</text>
+            <!-- 22:40 marker dot -->
+            <circle cx="104" cy="84" r="7" fill="#f0a44d" />
+            <!-- 24:00 pulsing beacon -->
+            <circle class="midnight-ring" cx="210" cy="45" r="10" fill="none" stroke="#ff6d4d" stroke-width="2.5" opacity="0" />
+            <circle cx="210" cy="45" r="6" fill="#ff6d4d" />
+            <!-- Animated Hour & Minute Hands -->
+            <g class="clock-hour" transform="translate(210,210) rotate(-40)">
+              <line x1="0" y1="14" x2="0" y2="-104" stroke="#f2ede3" stroke-width="6" stroke-linecap="round" />
+            </g>
+            <g class="clock-min" transform="translate(210,210) rotate(240)">
+              <line x1="0" y1="18" x2="0" y2="-142" stroke="#f0a44d" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+            <circle cx="210" cy="210" r="9" fill="#f2ede3" />
+            <!-- Center Digital Time Pill -->
+            <rect x="132" y="256" width="156" height="44" rx="4" fill="rgba(8,12,18,0.9)" stroke="rgba(226,135,44,0.55)" stroke-width="1.5" />
+            <text class="clock-readout" x="210" y="286" text-anchor="middle" fill="#f6e4c8" font-family="ArchiveMono, monospace" font-size="24" font-weight="700">22:40</text>
+          </svg>
+
+          <div class="curfew-legend">
+            <div class="legend-chip amber reveal-item" data-at="67.85">
+              <div class="legend-time" style="color:#f0a44d;">22:40</div>
+              <div class="legend-txt">女生楼熄灯锁门</div>
+            </div>
+            <div class="legend-chip crimson reveal-item" data-at="71.89">
+              <div class="legend-time" style="color:#ff846b;">24:00</div>
+              <div class="legend-txt">末次开门 · 偶住练琴宿舍</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-frame" style="height: 100%; padding: 14px;">
+          <div class="photo-inner">
+            <img class="b3-kb" src="assets/images/s05b_midnight_curfew.jpg" alt="午夜十二点背琴盒回宿舍门禁情景示意" />
+          </div>
+          <div class="photo-caption" style="font-size:18px; display:flex; justify-content:space-between;">
+            <span>深夜排练归来 · 赶十二点最后一次门禁</span>
+            <span style="color:#a6b0c0; font-size:15px;">情景示意画面</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 4 (83.9s -> 112.3s): 1993 Rehearsal Room & Distant Dorm Window Full-Bleed Illustration -->
+      <div class="full-bleed-layer s05b-b4-bg">
+        <img class="b4-kb" src="assets/images/s05b_rehearsal_and_dorm.jpg" alt="1993 排练室窗内中阮与窗外宿舍楼情景示意" />
+        <div class="cine-scrim" style="background:linear-gradient(180deg, rgba(7,10,15,0.58) 0%, rgba(7,10,15,0.08) 34%, rgba(7,10,15,0.28) 64%, rgba(7,10,15,0.9) 100%);"></div>
+      </div>
+      <div class="phase-layer s05b-b4" style="opacity:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap: 24px;">
+          <div class="film-slate amber reveal-item" data-at="84.00">
+            <div class="kicker amber" style="margin-bottom:4px;">1993 秋 — 1994 春 · 不同的校园节奏</div>
+            <div class="card-h2" style="font-size:32px; margin-bottom:0;">排练室与寝室：渐行渐远的日常</div>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:15px; color:rgba(242,237,227,0.75); background:rgba(8,11,16,0.74); padding:6px 14px; border:1px solid rgba(242,237,227,0.18);">
+            情景示意画面 · 民乐排练室与学生宿舍意象
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap: 14px;">
+          <div class="quote-box reveal-item" data-at="98.23" style="padding: 20px 30px; font-size: 27px; background: rgba(9, 13, 20, 0.86); border-color: rgba(240, 164, 77, 0.45); max-width: 1080px;">
+            “朱令与宿舍和班级有交集，但不相交的部分比很多人要大。”
+            <div class="quote-src" style="margin-top:8px; font-size: 17px;">—— 同宿舍室友回忆</div>
+          </div>
+          <div class="dossier-card blue reveal-item" data-at="105.58" style="padding: 13px 24px; background: rgba(9, 14, 22, 0.88); display:flex; align-items:center; justify-content:space-between; gap: 20px;">
+            <div style="font-family:var(--font-sans); font-size:19px; color:#dfe8f5;">
+              <strong style="color:#6cb4f5; margin-right:10px;">循证边界</strong>
+              大学寝室里的作息差异与微妙疏离本是常态，绝不能直接等同于恶意。
+            </div>
+            <div style="font-family:var(--font-mono); font-size:15px; color:#96a6bc; white-space:nowrap;">不作动机推定</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 5A (112.9s -> 134.7s): 1994 Spring Chemistry Lab Fume Hood Illustration -->
+      <div class="full-bleed-layer s05b-b5a-bg">
+        <img class="b5a-kb" src="assets/images/s05b_fume_hood_lab.jpg" alt="1990 年代高校化学实验室通风柜情景示意" />
+        <div class="cine-scrim"></div>
+      </div>
+      <div class="phase-layer s05b-b5a" style="opacity:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap: 28px;">
+          <div class="film-slate crimson reveal-item" data-at="113.04">
+            <div class="kicker" style="margin-bottom:4px;">1994 春 · 大二分析化学课</div>
+            <div class="card-h2" style="font-size:34px; margin-bottom:0;">课堂上提起的一桩旧案</div>
+          </div>
+
+          <div class="tl-badge reveal-item" data-at="127.73" style="max-width: 560px;">
+            <div class="el-symbol">
+              <div style="font-family:var(--font-mono); font-size:13px; color:#ff9d87;">81</div>
+              <div style="font-family:var(--font-serif); font-size:32px; font-weight:700; color:#fff2ee; line-height:1;">Tl₂O</div>
+              <div style="font-size:13px; color:#ffc2b5; margin-top:4px;">氧化铊</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-serif); font-size:24px; font-weight:700; color:#f6ede6; margin-bottom:6px;">60 年代清华通风柜事故</div>
+              <div style="font-size:18px; line-height:1.45; color:#d8dfe9;">清扫闲置通风柜烟道时吸入少量氧化铊，当晚身亡（据同班同学回忆）。</div>
+            </div>
+          </div>
+        </div>
+        <div style="align-self:flex-end; font-family:var(--font-mono); font-size:15px; color:rgba(242,237,227,0.7); background:rgba(8,11,16,0.72); padding:5px 12px; border:1px solid rgba(242,237,227,0.16);">
+          情景示意画面 · 1990 年代高校化学实验室意象
+        </div>
+      </div>
+
+      <!-- BEAT 5B (135.2s -> end): 1994 Autumn Campus Dusk + Clean Chronological Context Cards -->
+      <div class="full-bleed-layer s05b-b5b-bg">
+        <img class="b5b-kb" src="assets/images/s05b_autumn_campus.jpg" alt="1994 秋清华园暮色情景示意" />
+        <div class="cine-scrim" style="background:linear-gradient(180deg, rgba(7,10,15,0.6) 0%, rgba(7,10,15,0.22) 44%, rgba(7,10,15,0.92) 100%);"></div>
+      </div>
+      <div class="phase-layer s05b-b5b" style="opacity:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding-bottom:280px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div class="film-slate reveal-item" data-at="135.28" style="padding:14px 24px;">
+            <div class="kicker amber" style="margin-bottom:4px;">1994 年 9 月 · 升入大三</div>
+            <div class="card-h2" style="font-size:32px; margin-bottom:0;">暴风雨前的最后一个开学季</div>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:15px; color:rgba(242,237,227,0.72); background:rgba(8,11,16,0.74); padding:6px 14px; border:1px solid rgba(242,237,227,0.18);">
+            情景示意画面 · 1994 秋清华园暮色
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items:stretch;">
+          <div class="film-slate crimson reveal-item" data-at="137.94" style="padding: 24px 28px; background: rgba(14, 12, 16, 0.86);">
+            <div class="kicker" style="margin-bottom:8px; color:#cc5840;">1994.09 · 化学系课题组</div>
+            <div class="card-h2" style="font-size:28px; margin-bottom:10px;">孙维退乐队，进入课题组实习</div>
+            <div class="card-body" style="font-size:20px; color:#dde4ef;">大三开学以功课紧张为由退出民乐队，进入化学系课题组实习，实验材料里包含<strong>铊盐</strong>。</div>
+          </div>
+
+          <div class="film-slate reveal-item" data-at="145.50" style="padding: 24px 28px; background: rgba(10, 15, 24, 0.86); border-color: rgba(92, 166, 235, 0.56);">
+            <div class="kicker blue" style="margin-bottom:8px;">1994 秋 · 朱令的大三蓝图</div>
+            <div class="card-h2" style="font-size:28px; margin-bottom:10px;">筹划年底退团，冲刺双学位与考研</div>
+            <div class="card-body" style="font-size:20px; color:#dde4ef;">计划完成年底专场演出后退出民乐团，把重心收回计算机、双学位与考研——清澈而笃定的未来正待展开。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s05b"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 165.39;
+      const B1_DUR = 38.89;
+
+      // 3D Dorm 114 full sweep across Beat 1
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "dorm-114", { mode: "intro", duration: B1_DUR }) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: B1_DUR,
+          duration: B1_DUR,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+
+      // Generic reveal items
+      root.querySelectorAll(".reveal-item").forEach(function (el) {
+        const at = parseFloat(el.getAttribute("data-at") || "0.8");
+        tl.fromTo(el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, at);
+      });
+
+      // --- BEAT 1 -> BEAT 2 (Dorm Diary Illustration) ---
+      tl.to(root.querySelector(".s05b-b1"), { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 38.69);
+      tl.to(canvasEl, { opacity: 0, duration: 0.75, ease: "power2.inOut" }, 38.69);
+      tl.to(root.querySelector(".s05b-b2-bg"), { opacity: 1, duration: 0.75, ease: "power2.out" }, 39.29);
+      tl.to(root.querySelector(".s05b-b2"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 39.29);
+      tl.fromTo(root.querySelector(".b2-kb"), { scale: 1.0, x: 0, y: 0 }, { scale: 1.08, x: -16, y: -10, duration: 18.53, ease: "none" }, 39.29);
+
+      // --- BEAT 2 -> BEAT 3 (Curfew Clock SVG + Midnight Dorm Gate) ---
+      tl.to([root.querySelector(".s05b-b2-bg"), root.querySelector(".s05b-b2")], { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 56.22);
+      tl.to(root.querySelector(".s05b-b3"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 56.82);
+      tl.fromTo(root.querySelector(".b3-kb"), { scale: 1.0, y: 0 }, { scale: 1.08, y: -10, duration: 28.08, ease: "none" }, 56.82);
+
+      // Sweep Curfew Clock from 22:40 -> 24:00 synced to narration
+      const clockAnim = { mins: 0 }; // 0 = 22:40, 80 = 24:00
+      const hourG = root.querySelector(".clock-hour");
+      const minG = root.querySelector(".clock-min");
+      const readoutEl = root.querySelector(".clock-readout");
+      function renderClock(m) {
+        const totalMins = 22 * 60 + 40 + m;
+        const hh = Math.floor(totalMins / 60);
+        const mm = Math.floor(totalMins % 60);
+        const hDeg = ((hh % 12) + mm / 60) * 30 - 360;
+        const mDeg = mm * 6;
+        if (hourG) hourG.setAttribute("transform", "translate(210,210) rotate(" + hDeg.toFixed(2) + ")");
+        if (minG) minG.setAttribute("transform", "translate(210,210) rotate(" + mDeg.toFixed(2) + ")");
+        if (readoutEl) {
+          const dispH = hh >= 24 ? "24" : String(hh).padStart(2, "0");
+          const dispM = hh >= 24 ? "00" : String(mm).padStart(2, "0");
+          readoutEl.textContent = dispH + ":" + dispM;
+        }
+      }
+      tl.to(root.querySelector(".curfew-arc"), { opacity: 1, duration: 0.8, ease: "power2.out" }, 67.85);
+      tl.to(clockAnim, {
+        mins: 80,
+        duration: 8.61,
+        ease: "power1.inOut",
+        onUpdate: function () { renderClock(clockAnim.mins); }
+      }, 67.85);
+      tl.fromTo(root.querySelector(".midnight-ring"), { opacity: 0.9, attr: { r: 8 } }, { opacity: 0, attr: { r: 28 }, duration: 1.5, repeat: 4, ease: "power1.out" }, 71.89);
+
+      // --- BEAT 3 -> BEAT 4 (Rehearsal Room & Distant Dorm Illustration) ---
+      tl.to(root.querySelector(".s05b-b3"), { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 83.35);
+      tl.to(root.querySelector(".s05b-b4-bg"), { opacity: 1, duration: 0.75, ease: "power2.out" }, 83.90);
+      tl.to(root.querySelector(".s05b-b4"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 83.90);
+      tl.fromTo(root.querySelector(".b4-kb"), { scale: 1.0, x: 0 }, { scale: 1.07, x: -16, duration: 30.01, ease: "none" }, 83.90);
+
+      // --- BEAT 4 -> BEAT 5A (1994 Spring Chemistry Lab Fume Hood) ---
+      tl.to([root.querySelector(".s05b-b4-bg"), root.querySelector(".s05b-b4")], { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 112.31);
+      tl.to(root.querySelector(".s05b-b5a-bg"), { opacity: 1, duration: 0.75, ease: "power2.out" }, 112.91);
+      tl.to(root.querySelector(".s05b-b5a"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 112.91);
+      tl.fromTo(root.querySelector(".b5a-kb"), { scale: 1.0, x: 0 }, { scale: 1.07, x: -14, duration: 23.32, ease: "none" }, 112.91);
+
+      // --- BEAT 5A -> BEAT 5B (1994 Autumn Dusk + Chronological Cards) ---
+      tl.to([root.querySelector(".s05b-b5a-bg"), root.querySelector(".s05b-b5a")], { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 134.68);
+      tl.to(root.querySelector(".s05b-b5b-bg"), { opacity: 1, duration: 0.75, ease: "power2.out" }, 135.23);
+      tl.to(root.querySelector(".s05b-b5b"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 135.23);
+      tl.fromTo(root.querySelector(".b5b-kb"), { scale: 1.0, y: 0 }, { scale: 1.07, y: -12, duration: 30.16, ease: "none" }, 135.23);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05b"] = tl;
+    })();
+  </script>
+</template>

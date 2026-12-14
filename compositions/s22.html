@@ -1,0 +1,102 @@
+<template id="tpl-s22">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s22" data-width="1920" data-height="1080" data-duration="73.43">
+    <div class="scene-stage">
+      
+      
+          
+    <div class="chapter-overlay ch-card">
+      <div class="chapter-num">第七章</div>
+      <div class="chapter-rule"></div>
+      <div class="chapter-title">漫长的告别</div>
+      <div class="chapter-sub">1995 — 2025 · 二十八年守望与司法答复</div>
+    </div>
+  
+          <div class="content-zone" style="display:grid; grid-template-columns: 1.08fr 0.92fr; gap: 32px; align-items:center;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="photo-frame reveal-item" data-at="3.95" style="height: 330px;">
+                <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_with_father_cctv.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.58,"adjust":{"saturation":-0.18,"contrast":-0.04},"details":{"vignette":0.14,"grain":0.08,"grainSize":0.18,"grainRoughness":0.55}}' alt="父女照护" /></div>
+                <div class="photo-caption" style="font-size:17px;">父亲吴承之日复一日照护</div>
+              </div>
+              <div class="photo-frame reveal-item" data-at="19.30" style="height: 330px;">
+                <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_after_illness.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.58,"adjust":{"saturation":-0.18,"contrast":-0.04},"details":{"vignette":0.14,"grain":0.08,"grainSize":0.18,"grainRoughness":0.55}}' alt="柔光存档" /></div>
+                <div class="photo-caption" style="font-size:17px;">长年维持气管切开与康复照护</div>
+              </div>
+              <div class="photo-frame reveal-item" data-at="40.50" style="height: 330px;">
+                <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_father_late.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.58,"adjust":{"saturation":-0.18,"contrast":-0.04},"details":{"vignette":0.14,"grain":0.08,"grainSize":0.18,"grainRoughness":0.55}}' alt="白发父亲陪伴" /></div>
+                <div class="photo-caption" style="font-size:17px;">从黑发熬成白霜的二十八年</div>
+              </div>
+              <div class="photo-frame reveal-item" data-at="45.10" style="height: 330px;">
+                <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_rehab_grip.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.58,"adjust":{"saturation":-0.18,"contrast":-0.04},"details":{"vignette":0.14,"grain":0.08,"grainSize":0.18,"grainRoughness":0.55}}' alt="握球康复" /></div>
+                <div class="photo-caption" style="font-size:17px;">坚持康复握球训练</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="quote-box reveal-item" data-at="24.85" style="font-size:27px;">
+                “窗台上几朵红色的小花恬静地开着。朱令一直望着那些光。其实她已经看不见了。”
+                <div class="quote-src">—— 2007 年 央视《社会记录》</div>
+              </div>
+              <div class="dossier-card blue reveal-item" data-at="47.25">
+                <div class="kicker blue">体面与克制 · 知识分子的风骨</div>
+                <div class="card-body" style="font-size:20px;">二十八年里，两位老人面对媒体从不夸大其词；2013 年风暴最猛烈时，他们甚至<strong>公开反对对昔日同学实施网络暴力</strong>。</div>
+              </div>
+              <div class="dossier-card amber reveal-item" data-at="60.00" style="padding:18px 24px;">
+                <div class="kicker amber">长夜中的微光</div>
+                <div class="card-body" style="font-size:19px;">校友救助基金、医护志愿者，以及 2019 年出版《朱令的四十五年》并捐出全部稿酬的作家李佳佳，用微光托住了这个家。</div>
+              </div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s22"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 73.43;
+      const t0 = 3.5;
+      
+      
+      const chCard = root.querySelector(".ch-card");
+      if (chCard) {
+        tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
+        tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
+        tl.set(chCard, { pointerEvents: "none" }, 3.6);
+      }
+    
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s22"] = tl;
+    })();
+  </script>
+</template>

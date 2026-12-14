@@ -1,0 +1,95 @@
+<template id="tpl-s02">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="55.15">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      
+          <div class="scrim-vignette" data-layout-ignore></div>
+          <div class="content-zone" style="display:grid; grid-template-columns: 430px 1fr; gap: 44px; align-items:center;">
+            <div class="photo-frame reveal-item" data-at="0.50" style="height: 600px;">
+              <div class="photo-inner">
+                <img class="kb-img" src="assets/images/zhu_ling_portrait_bw.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="朱令黑白肖像" />
+              </div>
+              <div class="photo-caption" style="font-family:var(--font-sans); font-size:18px; font-weight:700;">朱令 · 1973.11.24 — 2023.12.22</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:24px;">
+              <div class="dossier-card reveal-item" data-at="1.27" style="padding: 34px 38px;">
+                <div class="kicker" style="color:#cc5840;">完整档案卷宗 · 1994 — 2025</div>
+                <div class="card-h1" style="font-size:52px; margin-bottom:14px;">三十年的悬案：<br/>朱令铊中毒事件完整档案</div>
+                <div class="card-body" style="font-size:24px; color:#c8d3e3;">证据之殇 · 科学边界</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-box blue reveal-item" data-at="42.97">
+                  <div class="stat-val">50 天</div>
+                  <div class="stat-lbl">确诊为何一再延误？</div>
+                  <div class="stat-lbl" style="font-size:14px; margin-top:8px;">1995.03.09 — 04.28<br/>从怀疑铊中毒到化验确诊</div>
+                </div>
+                <div class="stat-box reveal-item" data-at="45.54">
+                  <div class="stat-val">9 天真空</div>
+                  <div class="stat-lbl">关键物证如何灭失？</div>
+                </div>
+                <div class="stat-box amber reveal-item" data-at="47.71">
+                  <div class="stat-val">23 年后</div>
+                  <div class="stat-lbl">一根头发给出何种证词？</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s02"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 55.15;
+      const t0 = 0.3;
+      
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "archive-corridor", {"duration":55.15}) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: 55.15,
+          duration: 55.15,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+    
+      
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

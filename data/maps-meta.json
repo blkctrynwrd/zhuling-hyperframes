@@ -1,0 +1,83 @@
+{
+  "credit": "卫星影像：Esri、Maxar、Earthstar Geographics",
+  "yesanpo": {
+    "file": "assets/maps/map_beijing_yesanpo.jpg",
+    "pins": {
+      "pku": {
+        "x": 1401.6,
+        "y": 581.3
+      },
+      "beijing": {
+        "x": 1460.7,
+        "y": 648.8
+      },
+      "yesanpo": {
+        "x": 771.5,
+        "y": 854.1
+      }
+    }
+  },
+  "tsinghua": {
+    "file": "assets/maps/map_tsinghua_campus.jpg",
+    "pins": {
+      "dorm6": {
+        "x": 971.3,
+        "y": 502.8
+      },
+      "chemDept": {
+        "x": 1176.6,
+        "y": 677.4
+      },
+      "canteen": {
+        "x": 1045.5,
+        "y": 543.9
+      },
+      "youthLeague": {
+        "x": 1102.3,
+        "y": 610.6
+      },
+      "auditorium": {
+        "x": 1111.1,
+        "y": 692.8
+      }
+    }
+  },
+  "beijing": {
+    "file": "assets/maps/map_beijing_metro.jpg",
+    "pins": {
+      "tsinghua": {
+        "x": 1089.4,
+        "y": 564
+      },
+      "pku": {
+        "x": 1046.3,
+        "y": 597.4
+      },
+      "musicHall": {
+        "x": 1241,
+        "y": 880.1
+      },
+      "pumch": {
+        "x": 1331.1,
+        "y": 852.3
+      },
+      "tongren": {
+        "x": 1339.8,
+        "y": 884
+      },
+      "wanan": {
+        "x": 792.6,
+        "y": 622.7
+      }
+    }
+  },
+  "wanan": {
+    "file": "assets/maps/map_wanan_hills.jpg",
+    "pins": {
+      "wanan": {
+        "x": 1010.5,
+        "y": 546.9
+      }
+    }
+  }
+}

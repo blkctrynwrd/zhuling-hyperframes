@@ -1,0 +1,269 @@
+<template id="tpl-s16b">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #070a0f;
+    }
+    [data-composition-id="s16b"] .overlay-stage {
+      position: absolute;
+      top: 56px;
+      left: 76px;
+      right: 76px;
+      bottom: 172px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .phase-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 8px 18px;
+      background: rgba(9, 13, 20, 0.86);
+      border: 1px solid rgba(200, 75, 49, 0.65);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff9a85;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .corner-chip {
+      position: absolute;
+      padding: 10px 20px;
+      background: rgba(9, 14, 22, 0.88);
+      border: 1px solid rgba(242, 237, 227, 0.24);
+      font-family: var(--font-sans);
+      font-size: 21px;
+      font-weight: 700;
+      color: #f4efe6;
+      letter-spacing: 0.05em;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .corner-chip.crimson {
+      border-color: rgba(217, 75, 50, 0.8);
+      background: rgba(28, 12, 12, 0.9);
+      color: #ffd5cc;
+    }
+    [data-composition-id="s16b"] .corner-chip.blue {
+      border-color: rgba(76, 166, 255, 0.72);
+      background: rgba(10, 20, 34, 0.9);
+      color: #d7ecff;
+    }
+    [data-composition-id="s16b"] .corner-chip.amber {
+      border-color: rgba(240, 164, 77, 0.75);
+      background: rgba(28, 20, 10, 0.9);
+      color: #ffe2bd;
+    }
+    [data-composition-id="s16b"] .chip-sub {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 400;
+      color: #b4bfd0;
+      letter-spacing: 0.08em;
+    }
+    [data-composition-id="s16b"] .big-metric {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 18px 38px;
+      background: rgba(8, 11, 17, 0.82);
+      border: 1px solid rgba(217, 75, 50, 0.66);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .big-metric-val {
+      font-family: var(--font-mono);
+      font-size: 86px;
+      font-weight: 700;
+      color: #ff7e66;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+    }
+    [data-composition-id="s16b"] .big-metric-lbl {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      color: #f2ede3;
+      letter-spacing: 0.12em;
+    }
+    [data-composition-id="s16b"] .center-quote {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 30px 48px;
+      background: rgba(9, 12, 18, 0.88);
+      border: 1px solid rgba(217, 75, 50, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .duo-wrap {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1200px;
+      height: 540px;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 36px;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .docs-duo {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1120px;
+      height: 550px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s16b" data-width="1920" data-height="1080" data-duration="226.11">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      <div class="scrim-vignette" data-layout-ignore></div>
+
+      <div class="overlay-stage">
+        <div id="b16b-1" class="phase-pill">2006.01.29 · “邮件门”爆发</div>
+        <div id="b16b-2" class="phase-pill">《回帖纲要》· 九类角色与纪律</div>
+        <div id="b16b-3" class="phase-pill">初稿 vs 定稿 · 关键日期修改</div>
+        <div id="b16b-4" class="phase-pill">2006 · 办案人回应</div>
+        <div id="b16b-5" class="phase-pill">2007 — 2008 · 九年后方知“结办”</div>
+
+        <div id="c16b-hack" class="corner-chip crimson" style="top:0; right:0;">
+          黑客“追铊” · 截获数十封邮件
+          <span class="chip-sub">同盟察觉后集体改换 Gmail</span>
+        </div>
+
+        <div id="c16b-org" class="corner-chip amber" style="top:0; right:0;">
+          核心 5–6 人 · “娘子们”
+          <span class="chip-sub">9 类发帖角色 · 统一口径</span>
+        </div>
+
+        <div id="c16b-diff" class="corner-chip blue" style="bottom:14px; left:50%; transform:translateX(-50%); text-align:center;">
+          97.3.25 → 97.3 · 打听案情 ≠ 投毒罪证
+        </div>
+
+        <!-- 2006 Li Shusen Two Quotes -->
+        <div id="c16b-lss" class="center-quote">
+          <div id="lss-line1" style="font-family:var(--font-serif); font-size:40px; font-weight:700; color:#f6f1e7; opacity:0;">
+            “这件事在调查工作中已有一定结论。”
+          </div>
+          <div id="lss-line2" style="font-family:var(--font-serif); font-size:36px; font-weight:700; color:#ff9680; margin-top:14px; opacity:0;">
+            “这件事情很敏感。”
+          </div>
+          <div class="chip-sub" style="margin-top:16px; font-size:17px;">—— 李树森（北京市公安局 14 处 · 2006 年受访）</div>
+        </div>
+
+        <!-- 2007公安部复函 + 2008不予公开告知书 -->
+        <div id="c16b-docs" class="docs-duo">
+          <div id="doc-2007" class="photo-frame" style="background:#e9e1d0; opacity:0;">
+            <div class="photo-inner contain" style="height:calc(100% - 62px);" data-layout-allow-overflow>
+              <img src="assets/images/public_security_reply.jpg" alt="2007公安部复函第1页" />
+            </div>
+            <div class="photo-caption" style="font-size:16px; text-align:center;">2007 公安部复函（第 1 页 · “98.8.25 结办”见第 2 页）</div>
+          </div>
+          <div id="doc-2008" class="photo-frame" style="background:#e9e1d0; opacity:0;">
+            <div class="photo-inner contain" style="height:calc(100% - 62px);" data-layout-allow-overflow>
+              <img src="assets/images/info_nondisclosure_notice.jpg" alt="2008政府信息不予公开告知书" />
+            </div>
+            <div class="photo-caption" style="font-size:16px; text-align:center;">2008.05 政府信息不予公开告知书</div>
+          </div>
+        </div>
+
+        <div id="c16b-law" class="corner-chip crimson" style="bottom:14px; left:50%; transform:translateX(-50%); text-align:center;">
+          “结办” ≠ 解除犯罪嫌疑 · 2024 检方当面答复明确
+        </div>
+
+        <div id="c16b-2013" class="big-metric" style="border-color:rgba(255,90,61,0.85);">
+          <div class="big-metric-val" style="font-size:76px;">2013 春</div>
+          <div class="big-metric-lbl">十八年旧案 · 重回公众视野</div>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s16b"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 226.11;
+      const q = (sel) => root.querySelector(sel);
+
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D
+        ? window.CRT3D.mount(canvasEl, "ch5-s16b-emailgate", { duration: D, ts: {"hack":22.91,"gmail":33.2,"act2":46.62,"roles":62.43,"rules":79.43,"act3":105.12,"diff":123.93,"act4":154.41,"lss":163.54,"act5":176.83,"docs2008":188.55,"spark2013":216.99} })
+        : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: function () { draw3d(clockState.t); } }, 0);
+      }
+
+      const show = (sel, at, dur = 0.45) => {
+        const el = q(sel);
+        if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+      };
+      const hide = (sel, at, dur = 0.35) => {
+        const el = q(sel);
+        if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
+      };
+
+      // Phase pills
+      show("#b16b-1", 0.35);
+      hide("#b16b-1", 46.47);
+      show("#b16b-2", 46.72);
+      hide("#b16b-2", 104.97);
+      show("#b16b-3", 105.22);
+      hide("#b16b-3", 154.26);
+      show("#b16b-4", 154.51);
+      hide("#b16b-4", 176.68);
+      show("#b16b-5", 176.93);
+
+      // Act 1-3 minimal corner badges
+      show("#c16b-hack", 22.91);
+      hide("#c16b-hack", 46.419999999999995);
+      show("#c16b-org", 53.29);
+      hide("#c16b-org", 104.92);
+      show("#c16b-diff", 143.48);
+      hide("#c16b-diff", 154.21);
+
+      // Act 4: Li Shusen
+      show("#c16b-lss", 169.26, 0.45);
+      show("#lss-line1", 169.56, 0.45);
+      show("#lss-line2", 174.75, 0.45);
+      hide("#c16b-lss", 176.58);
+
+      // Act 5: 2007/2008 Archival Docs + Legal Boundary -> 2013 Spark
+      tl.to(q("#c16b-docs"), { opacity: 1, duration: 0.35 }, 176.93);
+      show("#doc-2007", 177.13, 0.55);
+      show("#doc-2008", 188.55, 0.55);
+      show("#c16b-law", 194.73, 0.45);
+      hide("#c16b-docs", 212.9, 0.45);
+      hide("#c16b-law", 212.9, 0.35);
+
+      show("#c16b-2013", 216.99, 0.55);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s16b"] = tl;
+    })();
+  </script>
+</template>

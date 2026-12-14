@@ -1,0 +1,50 @@
+# ============================================================
+# zhuling-film — Git 忽略规则
+# 原则：保留可编辑源文件，忽略工具缓存与生成物
+# ============================================================
+
+# --- WorkBuddy 工具数据（含 secrets 凭证，禁止入库） ---
+.workbuddy/
+
+# --- HyperFrames 视频工具：仅保留 history-id 与 video-state.json ---
+.hyperframes/artifacts/
+.hyperframes/cache/
+.hyperframes/backup/
+.hyperframes/preview/
+.hyperframes/video-state-lock
+
+# --- 各类运行缓存 ---
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+**/__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+
+# --- 审阅快照（frame / contact-sheet 生成物，非源文件） ---
+snapshots/
+
+# --- 系统与编辑器文件 ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.iml
+
+# --- 依赖目录 ---
+node_modules/
+bower_components/
+
+# ------------------------------------------------------------
+# 可选：若希望仓库更轻量（不存放大体积媒体），取消下面几行注释。
+# 注意：一旦忽略，别人 clone 后将无法直接渲染视频，需另行分发媒体。
+# ------------------------------------------------------------
+# assets/audio/
+# assets/video/
+# assets/fonts/
+# assets/maps/

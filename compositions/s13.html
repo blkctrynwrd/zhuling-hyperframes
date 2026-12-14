@@ -1,0 +1,66 @@
+<template id="tpl-s13">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1920" data-height="1080" data-duration="125.71">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      
+          <div class="scrim-vignette" data-layout-ignore></div>
+          <!-- 顶部三个文案卡片已按用户要求删除（2026-12-14） -->
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s13"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 125.71;
+      const t0 = 0.3;
+      
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "dorm-114", {"mode":"theft","duration":125.71}) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: 125.71,
+          duration: 125.71,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+    
+      
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s13"] = tl;
+    })();
+  </script>
+</template>

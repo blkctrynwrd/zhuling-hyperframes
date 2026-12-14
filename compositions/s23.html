@@ -1,0 +1,77 @@
+<template id="tpl-s23">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s23" data-width="1920" data-height="1080" data-duration="50.57">
+    <div class="scene-stage">
+      
+      
+          <div class="content-zone" style="display:grid; grid-template-columns: 0.96fr 1.04fr; gap: 34px; align-items:start;">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="kicker" style="font-size:18px; color:#cb553c;">2023 年冬 · 最后的半年</div>
+              <div class="tl-item reveal-item" data-at="0.64"><div class="tl-date">2023.04</div><div class="tl-desc">总摸后颈查出多发脑瘤（最大约 1.8×2.3 厘米），八旬父母拒绝开刀活检，选择保守照护。</div></div>
+              <div class="tl-item highlight reveal-item" data-at="18.10"><div class="tl-date">2023.11.18</div><div class="tl-desc">脑瘤引发颅压升高、39℃ 高烧，陷入重度昏迷。</div></div>
+              <div class="tl-item reveal-item" data-at="22.85"><div class="tl-date">2023.11.24</div><div class="tl-desc">在病床上迎来了她的 <strong>50 岁生日</strong>。</div></div>
+              <div class="tl-item highlight reveal-item" data-at="27.66"><div class="tl-date">2023.12.22</div><div class="tl-desc"><strong>22 时 59 分</strong>，抗争二十八年的朱令安静离世，终年五十岁。</div></div>
+              <div class="quote-box reveal-item" data-at="13.00" style="font-size:23px; padding:18px 22px; margin-top:6px;">
+                父：“她觉得挺舒服，这不就可以了吗？”<br/>
+                母：“女儿一次次挺过来，我也要挺下去。”
+                <div class="quote-src">—— 腾讯新闻《朱令，人生五十》</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="photo-frame reveal-item" data-at="36.75" style="height: 250px; background:#f5f2eb;">
+                <div class="photo-inner contain"><img src="assets/images/tsinghua_statement_2023.jpg" alt="清华大学2023哀悼" /></div>
+                <div class="photo-caption" style="font-size:17px;">清华大学 2023.12.23 官方哀悼：“愿朱令此去有琴声相伴、一路走好。”</div>
+              </div>
+              <div class="photo-frame reveal-item" data-at="41.00" style="height: 410px; background:#f5f2eb;">
+                <div class="photo-inner contain"><img src="assets/images/weibo_chen_zhigang.jpg" alt="陈志刚医生悼念长文" /></div>
+                <div class="photo-caption" style="font-size:17px;">长年照护她的东方医院陈志刚医生悼念长文</div>
+              </div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s23"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 50.57;
+      const t0 = 0.3;
+      
+      
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s23"] = tl;
+    })();
+  </script>
+</template>

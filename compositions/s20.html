@@ -1,0 +1,157 @@
+<template id="tpl-s20">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+
+    [data-composition-id="s20"] .s20-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    [data-composition-id="s20"] .s20-tag {
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(242, 237, 227, 0.2);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 700;
+      color: #f2ede3;
+    }
+    [data-composition-id="s20"] .s20-tag.blue {
+      border-color: rgba(126, 196, 255, 0.45);
+      color: #bfe0ff;
+    }
+    [data-composition-id="s20"] .s20-tag.amber {
+      border-color: rgba(255, 192, 120, 0.45);
+      color: #ffd9a8;
+    }
+    [data-composition-id="s20"] .s20-tag.paper-ok {
+      background: rgba(26, 30, 38, 0.08);
+      border-color: rgba(26, 30, 38, 0.28);
+      color: #1a1e26;
+    }
+    [data-composition-id="s20"] .s20-tag.paper-warn {
+      background: rgba(158, 49, 29, 0.12);
+      border-color: rgba(158, 49, 29, 0.45);
+      color: #8f2514;
+    }
+  </style>
+  <div id="root" data-composition-id="s20" data-width="1920" data-height="1080" data-duration="75.98">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <div class="scrim-vignette" data-layout-ignore></div>
+      <div class="content-zone" style="display:grid; grid-template-columns: 1.28fr 0.72fr; gap: 30px; align-items:center;">
+        <!-- Left column: Real Fig. 4A paper chart + 2 numeric anchors -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="kicker blue" style="margin-bottom:0;">论文实测图二 · 0.7 cm 短发（ZL1995H5）</div>
+            <div class="red-stamp" style="font-size:15px; padding:4px 12px;">≈ 1995.02 下旬–03 初 ｜ 约 17.3 天（±13%）</div>
+          </div>
+
+          <div style="background:#ffffff; border:2px solid #e2872c; padding:12px; height: 420px; box-shadow:0 20px 55px rgba(0,0,0,0.8);">
+            <img src="assets/images/hair_Tl_curve_paper.png" style="width:100%; height:100%; object-fit:contain; display:block;" alt="0.7厘米短发ZL1995H5铊铅双曲线" />
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-box blue s20-el-tl" style="padding:14px 18px;">
+              <div class="stat-val" style="font-size:26px; color:#7ec4ff;">蓝线 铊 · 150–500 ng/g</div>
+              <div class="stat-lbl" style="font-size:16px;">50–180 倍本底（常人 20–65 倍）· 峰距 6–18h</div>
+            </div>
+            <div class="stat-box amber s20-el-pb" style="padding:14px 18px;">
+              <div class="stat-val" style="font-size:26px; color:#ffc078;">橙线 铅 · 均值 43 µg/g</div>
+              <div class="stat-lbl" style="font-size:16px;">最高 ≈100 倍本底 · 多峰与铊吻合</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: 3 Ultra-Compact Keyword Anchor Cards (zero prose paragraphs) -->
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="dossier-card blue s20-el-valley" style="padding:18px 22px;">
+            <div class="kicker blue" style="margin-bottom:4px;">未见归零谷 · 三种因素</div>
+            <div class="s20-tags">
+              <span class="s20-tag blue">增速误差 ±13%</span>
+              <span class="s20-tag blue">血铊清除滞后</span>
+              <span class="s20-tag blue">跨周末续服（待证）</span>
+            </div>
+          </div>
+
+          <div class="dossier-card amber s20-el-hypo" style="padding:18px 22px;">
+            <div class="kicker amber" style="margin-bottom:4px;">铅铊共峰 · 三种假说</div>
+            <div class="s20-tags">
+              <span class="s20-tag amber">外源污染</span>
+              <span class="s20-tag amber">容器溶出</span>
+              <span class="s20-tag amber">含铅中药载体</span>
+            </div>
+          </div>
+
+          <div class="dossier-card paper s20-el-bound" style="padding:18px 22px;">
+            <div class="kicker" style="color:#8f2514; margin-bottom:4px;">论文科学边界</div>
+            <div class="s20-tags">
+              <span class="s20-tag paper-ok">铊：证实内源摄入</span>
+              <span class="s20-tag paper-warn">铅：内外源难分（止于假说）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s20"]');
+      if (!root) return;
+      /* S20_TIMING_START */
+      const T = {
+        "D": 75.98,
+        "tl": 15.03,
+        "valley": 27.9,
+        "pb": 41.77,
+        "hypo": 52.9,
+        "bound": 61.26
+      };
+      /* S20_TIMING_END */
+
+      const tl = gsap.timeline({ paused: true });
+      const D = T.D;
+
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "hair-laser", { showLead: true, duration: D }) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: D,
+          duration: D,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+
+      function reveal(sel, at) {
+        const el = root.querySelector(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at);
+      }
+
+      reveal(".s20-el-tl", T.tl);
+      reveal(".s20-el-valley", T.valley);
+      reveal(".s20-el-pb", T.pb);
+      reveal(".s20-el-hypo", T.hypo);
+      reveal(".s20-el-bound", T.bound);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s20"] = tl;
+    })();
+  </script>
+</template>

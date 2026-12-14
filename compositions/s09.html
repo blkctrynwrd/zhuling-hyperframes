@@ -1,0 +1,127 @@
+<template id="tpl-s09">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080" data-duration="77.84">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      
+          
+    <div class="chapter-overlay ch-card">
+      <div class="chapter-num">第三章</div>
+      <div class="chapter-rule"></div>
+      <div class="chapter-title">跨越大洋的求救</div>
+      <div class="chapter-sub">1995.04 · 中国互联网首次跨国远程会诊</div>
+    </div>
+  
+          <div class="scrim-vignette" data-layout-ignore></div>
+          <div class="content-zone" style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div style="width: 820px; display:flex; flex-direction:column; gap:20px;">
+              <div class="unix-term reveal-item" data-at="10.65">
+                <div class="unix-bar">
+                  <span>USENET // sci.med · bionet.neuroscience</span>
+                  <span>pku.edu.cn · 1995-04-10</span>
+                </div>
+                <div class="unix-line" style="color:#ffd078;">1995 跨国求救界面示意（非原始报文全文）</div>
+                <div class="unix-line">&gt; 求救内容摘要：<strong style="color:#fff;">北京一名 21 岁学生病因不明，寻求帮助</strong></div>
+                <div class="unix-line">&gt; 症状摘要：剧烈腹痛、足部灼痛、脱发、昏迷等</div>
+                <div class="unix-line" style="color:#ffd078;">&gt; 坎尼恩博士（Dr. Steve Cunnion）回信意见摘要：</div>
+                <div class="unix-line" style="color:#ff8b73; font-weight:700;">&gt;&gt; 怀疑铊中毒</div>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-box reveal-item" data-at="32.40" style="border-color:rgba(66,232,136,0.45);">
+                  <div class="stat-val" style="color:var(--crt-green);">约 10 天</div>
+                  <div class="stat-lbl">回信汇总窗口<br>1995.04.10–04.20</div>
+                </div>
+                <div class="stat-box reveal-item" data-at="36.97" style="border-color:rgba(66,232,136,0.45);">
+                  <div class="stat-val" style="color:var(--crt-green);">18 国</div>
+                  <div class="stat-lbl">回信总量<br>约 1,500–1,600 封</div>
+                </div>
+                <div class="stat-box reveal-item" data-at="41.10" style="border-color:rgba(240,164,77,0.5);">
+                  <div class="stat-val" style="color:#f0a44d;">~30%</div>
+                  <div class="stat-lbl">指向铊中毒<br>折算约 450–480 封</div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 180px 1fr; gap:18px; align-items:stretch;">
+                <div class="photo-frame reveal-item" data-at="15.75" style="padding:8px;">
+                  <div class="photo-inner"><img src="assets/images/bei_zhicheng.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="贝志城" /></div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                  <div class="dossier-card reveal-item" data-at="51.08" style="padding:18px 22px;">
+                    <div class="kicker" style="color:#ff8b73;">1995.04.18 · 贝志城赴协和</div>
+                    <div class="card-body" style="font-size:19px;">据央视《社会记录》，贝志城携国外意见赴协和，在 ICU 门口等了一天，仅几位年轻大夫愿看。</div>
+                  </div>
+                  <div class="dossier-card reveal-item" data-at="54.83" style="padding:18px 22px;">
+                    <div class="kicker" style="color:#ff8b73;">1995.04.25 · 书面报告整理</div>
+                    <div class="card-body" style="font-size:19px;">朱令男友与同学自行翻译整理出 <strong>211 封</strong>指向铊中毒的书面报告。</div>
+                    <div class="stat-lbl" style="font-size:16px; line-height:1.5; margin-top:10px;">211 封为书面报告整理数；与上方回信统计的对应关系未明，不能视为全部指向铊中毒的回信。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s09"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 77.84;
+      const t0 = 3.5;
+      
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "usenet-globe", {"earthTex":"assets/maps/earth_satellite_globe.jpg","duration":77.84}) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: 77.84,
+          duration: 77.84,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+    
+      
+      const chCard = root.querySelector(".ch-card");
+      if (chCard) {
+        tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
+        tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
+        tl.set(chCard, { pointerEvents: "none" }, 3.6);
+      }
+    
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

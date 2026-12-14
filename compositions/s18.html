@@ -1,0 +1,109 @@
+<template id="tpl-s18">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s18" data-width="1920" data-height="1080" data-duration="56.88">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      
+          
+    <div class="chapter-overlay ch-card">
+      <div class="chapter-num">第六章</div>
+      <div class="chapter-rule"></div>
+      <div class="chapter-title">一根头发的证词</div>
+      <div class="chapter-sub">2018 · 激光质谱国际论文与科学的边界</div>
+    </div>
+  
+          <div class="scrim-vignette" data-layout-ignore></div>
+          <div class="content-zone" style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div style="width: 680px; display:flex; flex-direction:column; gap:20px;">
+              <div class="dossier-card blue reveal-item" data-at="7.74">
+                <div class="kicker blue">国际同行评审论文 · Forensic Science International</div>
+                <div class="card-h2">激光剥蚀质谱：精确到“天/小时”的微观时间机器</div>
+                <div class="card-body" style="font-size:21px;">
+                  激光剥蚀电感耦合等离子体质谱（LA-ICP-MS）沿单根头发从发梢扫向发根。<br/>
+                  • 血/尿铊半衰期：仅约 <strong>2–15 天</strong><br/>
+                  • 头发角蛋白重金属印记：约 <strong>1–1.2 厘米 / 月</strong> 生长，<strong>可永久封存数十年</strong><br/>
+                  （论文取亚洲人平均增速 <strong>0.411 ± 0.053 毫米 / 天</strong>）
+                </div>
+              </div>
+              <div class="dossier-card paper reveal-item" data-at="25.80" style="padding:18px 24px;">
+                <div class="kicker" style="color:#1b4f8a;">学术文献出处 · Original title</div>
+                <div style="font-family:var(--font-sans); font-size:18px; line-height:1.5; color:#1c1f26; font-weight:700;">
+                  Richard David Ash &amp; Min He (2018)<br/>
+                  <span style="font-style:italic; font-weight:600;">Details of a thallium poisoning case revealed by single hair analysis using laser ablation inductively coupled plasma mass spectrometry</span><br/>
+                  <span style="font-weight:600;">Forensic Science International</span>, 292: 224–231
+                </div>
+              </div>
+            </div>
+            <div class="dossier-card amber reveal-item" data-at="37.98" style="width: 440px;">
+              <div class="kicker amber">1995 与 2018 检测方式对比</div>
+              <div class="card-body" style="font-size:20px;">
+                <strong>1995 年原子吸收光谱（GF-AAS）</strong>：仅测衣物上一缕头发的总铊浓度，无法提供暴露频次与时长。<br/><br/>
+                <strong>2018 年逐点激光扫描（LA-ICP-MS）</strong>：沿单根发干微米级连续扫测，还原跨越数月的精确暴露时间轴。
+              </div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s18"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 56.88;
+      const t0 = 3.5;
+      
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "hair-laser", {"showLead":false,"duration":56.88}) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: 56.88,
+          duration: 56.88,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+    
+      
+      const chCard = root.querySelector(".ch-card");
+      if (chCard) {
+        tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
+        tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
+        tl.set(chCard, { pointerEvents: "none" }, 3.6);
+      }
+    
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s18"] = tl;
+    })();
+  </script>
+</template>

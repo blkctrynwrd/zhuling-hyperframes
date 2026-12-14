@@ -1,0 +1,83 @@
+<template id="tpl-s25">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s25" data-width="1920" data-height="1080" data-duration="40.71">
+    <div class="scene-stage">
+      
+      
+          <!-- Macro aerial satellite view of Beijing Western Hills (NO tombstones, NO bodies) -->
+          <div class="map-stage" style="opacity:0.45;">
+            <img class="map-img s25-map" src="assets/maps/map_wanan_hills.jpg" data-color-grading='{"intensity":0.85,"adjust":{"contrast":0.1,"saturation":-0.2,"temperature":-0.06},"details":{"vignette":0.14,"grain":0.06,"grainSize":0.16,"grainRoughness":0.55},"effects":{"scanlines":0.22,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.05,"chromaticAngle":0}}' alt="北京西山宏观航拍卫星影像" />
+          </div>
+          <div class="scrim-vignette" data-layout-ignore></div>
+          <div class="content-zone" style="display:grid; grid-template-columns: 0.92fr 1.08fr; gap: 38px; align-items:center;">
+            <div class="photo-frame reveal-item" data-at="2.22" style="height: 700px; background:#f2ede4; overflow:hidden;">
+              <div class="photo-inner contain">
+                <img class="s25-scroll" src="assets/images/burial_announcement_2025.jpg" alt="2025年8月12日安葬公告" />
+              </div>
+              <div class="photo-caption" style="font-size:17px;">2025.08.12 朱令父母三百字安葬公告</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:22px;">
+              <div class="dossier-card reveal-item" data-at="5.45">
+                <div class="kicker">尾声 · 2025.08.12 · 北京西山</div>
+                <div class="card-h1" style="font-size:44px;">姐妹重逢，长眠相伴</div>
+                <div class="card-body">在仅二十余位亲朋的陪伴下，朱令的骨灰安葬于北京万安公墓，终于与三十六年前离去的姐姐吴今相伴。</div>
+              </div>
+
+              <div class="photo-frame reveal-item" data-at="21.84" style="height: 360px;">
+                <div class="photo-inner">
+                  <img class="kb-img" src="assets/images/zhu_ling_family_happy_cctv.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="一家四口微笑旧照" />
+                </div>
+                <div class="photo-caption">“爱女虽已安葬，但沉冤须昭雪！” —— 两位老人致谢三十年微光</div>
+              </div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s25"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 40.71;
+      const t0 = 0.3;
+      
+      
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+          tl.fromTo(root.querySelector(".s25-map"), { scale: 1.0 }, { scale: 1.08, duration: D, ease: "none" }, 0);
+          tl.fromTo(root.querySelector(".s25-scroll"), { y: 18, scale: 1.02 }, { y: -18, scale: 1.04, duration: D, ease: "none" }, 0);
+        
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s25"] = tl;
+    })();
+  </script>
+</template>

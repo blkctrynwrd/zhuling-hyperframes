@@ -1,0 +1,112 @@
+<template id="tpl-s03">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="62.42">
+    <div class="scene-stage">
+      
+      
+          
+    <div class="chapter-overlay ch-card">
+      <div class="chapter-num">第一章</div>
+      <div class="chapter-rule"></div>
+      <div class="chapter-title">光环与阴影</div>
+      <div class="chapter-sub">1973 — 1994 · 北京知识分子家庭</div>
+    </div>
+  
+          <div class="content-zone" style="display:grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items:center;">
+            <div class="photo-frame reveal-item" data-at="4.61" style="height:640px;">
+              <div class="photo-inner">
+                <img class="kb-img" src="assets/images/zhu_ling_family_happy_cctv.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="一家四口合影" />
+              </div>
+              <div class="photo-caption">一家四口昔日合影 · 父亲吴承之、母亲朱明新、姐姐吴今、妹妹朱令</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+                <div class="dossier-card blue reveal-item" data-at="8.61" style="padding:18px; display:flex; align-items:center; gap:16px;">
+                  <img src="assets/images/father_wu_chengzhi.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' style="width:92px; height:92px; object-fit:cover; border:2px solid rgba(242,237,227,0.35);" alt="父亲吴承之" />
+                  <div>
+                    <div class="kicker blue" style="margin-bottom:4px;">父亲</div>
+                    <div style="font-size:24px; font-weight:700;">吴承之</div>
+                    <div style="font-size:17px; color:var(--text-muted);">中科大地球物理系<br/>国家地震局高级工程师</div>
+                  </div>
+                </div>
+                <div class="dossier-card blue reveal-item" data-at="12.20" style="padding:18px; display:flex; align-items:center; gap:16px;">
+                  <img src="assets/images/mother_zhu_mingxin.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' style="width:92px; height:92px; object-fit:cover; border:2px solid rgba(242,237,227,0.35);" alt="母亲朱明新" />
+                  <div>
+                    <div class="kicker blue" style="margin-bottom:4px;">母亲</div>
+                    <div style="font-size:24px; font-weight:700;">朱明新</div>
+                    <div style="font-size:17px; color:var(--text-muted);">中科大地球物理系<br/>中国远洋公司高级工程师</div>
+                  </div>
+                </div>
+              </div>
+              <div class="dossier-card paper reveal-item" data-at="22.39">
+                <div class="kicker" style="color:#9e311d;">名字的由来与寓意</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:8px;">
+                  <div style="border-right:1px solid #c0b49c; padding-right:14px;">
+                    <div style="font-size:19px; color:#555;">姐姐（随父姓）</div>
+                    <div style="font-family:var(--font-serif); font-size:32px; font-weight:700; margin-top:4px;">吴瑾 → 吴今</div>
+                  </div>
+                  <div>
+                    <div style="font-size:19px; color:#555;">妹妹（随母姓 · 比“今”多一点）</div>
+                    <div style="font-family:var(--font-serif); font-size:32px; font-weight:700; color:#a62f1a; margin-top:4px;">朱玲玲 → 朱令令</div>
+                  </div>
+                </div>
+              </div>
+              <div class="dossier-card reveal-item" data-at="40.53">
+                <div class="kicker amber">学业与成长记录</div>
+                <div class="card-body">姐妹先后就读北京光明小学、汇文中学。姐姐中小学曾获保送；1987 年高考，吴今以崇文区理科状元、北京市前十考入北京大学生物系。</div>
+              </div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s03"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 62.42;
+      const t0 = 3.5;
+      
+      
+      const chCard = root.querySelector(".ch-card");
+      if (chCard) {
+        tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
+        tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
+        tl.set(chCard, { pointerEvents: "none" }, 3.6);
+      }
+    
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

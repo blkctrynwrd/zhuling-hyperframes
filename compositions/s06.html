@@ -1,0 +1,628 @@
+<template id="tpl-s06">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+
+    [data-composition-id="s06"] .s06-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    [data-composition-id="s06"] .s06-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+      height: 74px;
+      flex-shrink: 0;
+    }
+
+    [data-composition-id="s06"] .s06-status-wrap {
+      position: relative;
+      width: 380px;
+      height: 48px;
+    }
+
+    [data-composition-id="s06"] .s06-status-pill {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(12, 17, 25, 0.92);
+      border: 1px solid rgba(240, 164, 77, 0.55);
+      color: #f6c98e;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+    }
+    [data-composition-id="s06"] .s06-status-pill.crimson {
+      border-color: rgba(232, 92, 68, 0.72);
+      background: rgba(54, 18, 14, 0.88);
+      color: #ff9c8a;
+    }
+    [data-composition-id="s06"] .s06-status-pill.blue {
+      border-color: rgba(88, 158, 224, 0.65);
+      background: rgba(14, 28, 44, 0.9);
+      color: #9ed0ff;
+    }
+    [data-composition-id="s06"] .s06-status-pill.green {
+      border-color: rgba(66, 232, 136, 0.78);
+      background: rgba(10, 38, 24, 0.92);
+      color: #6ef5aa;
+      box-shadow: 0 0 28px rgba(66, 232, 136, 0.2);
+    }
+
+    [data-composition-id="s06"] .s06-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Exact 1752 x 720 stage matching SVG viewBox 1:1 (stays strictly above bottom captions) */
+    [data-composition-id="s06"] .s06-chart-stage {
+      position: relative;
+      width: 1752px;
+      height: 720px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, rgba(13, 18, 26, 0.96) 0%, rgba(9, 13, 19, 0.98) 100%);
+      border: 1px solid rgba(242, 237, 227, 0.22);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+      overflow: hidden;
+    }
+
+    [data-composition-id="s06"] .s06-svg {
+      position: absolute;
+      inset: 0;
+      width: 1752px;
+      height: 720px;
+      display: block;
+    }
+
+    /* Single-Focus Spotlight Anchor (upper-left open sky, zero overlap with curve) */
+    [data-composition-id="s06"] .s06-focus-card {
+      position: absolute;
+      left: 126px;
+      top: 106px;
+      width: 470px;
+      padding: 20px 24px;
+      background: rgba(11, 16, 24, 0.94);
+      border: 1px solid rgba(242, 237, 227, 0.24);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 12;
+    }
+    [data-composition-id="s06"] .s06-focus-card.amber {
+      border-color: rgba(240, 164, 77, 0.62);
+    }
+    [data-composition-id="s06"] .s06-focus-card.crimson {
+      border-color: rgba(226, 86, 62, 0.72);
+    }
+    [data-composition-id="s06"] .s06-focus-card.blue {
+      border-color: rgba(88, 158, 224, 0.65);
+    }
+    [data-composition-id="s06"] .s06-focus-card.green {
+      border-color: rgba(66, 232, 136, 0.78);
+      background: rgba(9, 26, 18, 0.94);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72), 0 0 32px rgba(66, 232, 136, 0.16);
+    }
+
+    [data-composition-id="s06"] .s06-fc-date {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f0a44d;
+      margin-bottom: 6px;
+    }
+    [data-composition-id="s06"] .s06-focus-card.crimson .s06-fc-date {
+      color: #ff846b;
+    }
+    [data-composition-id="s06"] .s06-focus-card.blue .s06-fc-date {
+      color: #8cc8ff;
+    }
+    [data-composition-id="s06"] .s06-focus-card.green .s06-fc-date {
+      color: #5ef09e;
+    }
+
+    [data-composition-id="s06"] .s06-fc-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.26;
+      color: #f4efe6;
+      margin-bottom: 8px;
+    }
+    [data-composition-id="s06"] .s06-fc-sub {
+      font-family: var(--font-sans);
+      font-size: 19px;
+      line-height: 1.48;
+      color: #cfd8e6;
+    }
+
+    /* 12.11 Stage Photo Spotlight (occupies the same upper-left anchor during Beat 4) */
+    [data-composition-id="s06"] .s06-photo-card {
+      position: absolute;
+      left: 126px;
+      top: 102px;
+      width: 468px;
+      height: 282px;
+      padding: 10px;
+      background: #0d1219;
+      border: 1px solid rgba(232, 92, 68, 0.74);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 14;
+    }
+    [data-composition-id="s06"] .s06-photo-card .photo-inner {
+      width: 100%;
+      height: 100%;
+    }
+    [data-composition-id="s06"] .s06-photo-card .photo-caption {
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 8px 14px;
+      font-size: 17px;
+      line-height: 1.35;
+      background: rgba(7, 10, 15, 0.9);
+      white-space: nowrap;
+    }
+
+    /* Transient 11.24 Reporting-Date Note (appears briefly only in Beat 2) */
+    [data-composition-id="s06"] .s06-footnote-toast {
+      position: absolute;
+      left: 126px;
+      top: 282px;
+      width: 470px;
+      padding: 9px 14px;
+      background: rgba(235, 227, 211, 0.95);
+      border: 1px solid #bfb39c;
+      color: #1c2028;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 12;
+    }
+
+    [data-composition-id="s06"] .s06-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      height: 24px;
+      font-size: 15px;
+      color: #a6b4c8;
+      flex-shrink: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-duration="80.58">
+    <div class="scene-stage">
+      <div class="chapter-overlay ch-card">
+        <div class="chapter-num">第二章</div>
+        <div class="chapter-rule"></div>
+        <div class="chapter-title">隐秘的侵袭</div>
+        <div class="chapter-sub">1994.10 — 1995.04 · 两次发病与 50 天误诊链</div>
+      </div>
+
+      <div class="content-zone s06-wrap">
+        <!-- Top Compact Header -->
+        <div class="s06-header s06-chrome">
+          <div>
+            <div class="kicker" style="margin-bottom:4px; color:#e86b52;">临床病程追踪 · 1994.10 — 1995.01</div>
+            <div class="card-h2" style="margin-bottom:0; font-size:32px;">第一次发病曲线：在校恶化与离校好转</div>
+          </div>
+          <div class="s06-status-wrap">
+            <div class="s06-status-pill s06-st-1"><span class="s06-dot"></span>在校 · 早期异常预警</div>
+            <div class="s06-status-pill crimson s06-st-2"><span class="s06-dot"></span>在校 · 症状剧烈恶化</div>
+            <div class="s06-status-pill blue s06-st-3"><span class="s06-dot"></span>离校住院 · 病因未明</div>
+            <div class="s06-status-pill green s06-st-4"><span class="s06-dot"></span>离开校园 · 神奇好转</div>
+          </div>
+        </div>
+
+        <!-- Main Clinical Curve Monitor Stage (exact 1752 x 720, strictly above subtitle safe zone) -->
+        <div class="s06-chart-stage s06-chrome">
+          <svg class="s06-svg" viewBox="0 0 1752 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="1994年10月至1995年1月朱令第一次发病与离校好转趋势曲线">
+            <defs>
+              <linearGradient id="s06-campus-zone" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2872c" stop-opacity="0.03" />
+                <stop offset="62%" stop-color="#c84b31" stop-opacity="0.07" />
+                <stop offset="100%" stop-color="#c84b31" stop-opacity="0.14" />
+              </linearGradient>
+              <linearGradient id="s06-hosp-zone" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3a84cc" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#3a84cc" stop-opacity="0.03" />
+              </linearGradient>
+              <linearGradient id="s06-green-zone" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#42e888" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#42e888" stop-opacity="0.03" />
+              </linearGradient>
+              <linearGradient id="s06-green-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#42e888" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#42e888" stop-opacity="0.02" />
+              </linearGradient>
+              <linearGradient id="s06-red-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e8583c" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#e8583c" stop-opacity="0.01" />
+              </linearGradient>
+              <clipPath id="s06-clip-red">
+                <rect class="s06-clip-red-rect" x="554" y="88" width="0" height="534" />
+              </clipPath>
+              <clipPath id="s06-clip-green">
+                <rect class="s06-clip-green-rect" x="1318" y="88" width="0" height="534" />
+              </clipPath>
+              <filter id="s06-glow-red" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="s06-glow-green" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Background Zones (3 clean non-overlapping bands: Campus Red | Hospital Blue | Recovery Green) -->
+            <rect class="s06-zone-campus" x="112" y="88" width="1018" height="534" fill="url(#s06-campus-zone)" opacity="0.35" />
+            <rect class="s06-zone-hosp" x="1130" y="88" width="188" height="534" fill="url(#s06-hosp-zone)" opacity="0" />
+            <rect class="s06-zone-green" x="1318" y="88" width="360" height="534" fill="url(#s06-green-zone)" opacity="0" />
+            <line class="s06-green-toprule" x1="1318" y1="88" x2="1678" y2="88" stroke="#42e888" stroke-width="3" opacity="0" />
+
+            <!-- Zone Top Labels -->
+            <text x="128" y="68" fill="#d9c6b0" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700" letter-spacing="1">在校期间 · 清华园（1994.10 — 12.12）</text>
+            <text class="s06-zlabel-hosp" x="1668" y="68" text-anchor="end" fill="#9ed0ff" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700" letter-spacing="1" opacity="0">离校住院 · 北京同仁医院</text>
+            <text class="s06-zlabel-green" x="1668" y="68" text-anchor="end" fill="#5ef09e" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700" letter-spacing="1" opacity="0">离校后 · 未查明病因却自行好转</text>
+
+            <!-- Horizontal Reference Grid -->
+            <g stroke="rgba(242,237,227,0.09)" stroke-width="1">
+              <line x1="112" y1="142" x2="1678" y2="142" stroke-dasharray="5 6" />
+              <line x1="112" y1="302" x2="1678" y2="302" stroke-dasharray="5 6" />
+              <line x1="112" y1="462" x2="1678" y2="462" stroke-dasharray="5 6" />
+            </g>
+
+            <!-- Axes -->
+            <line x1="112" y1="88" x2="112" y2="622" stroke="rgba(242,237,227,0.28)" stroke-width="1.5" />
+            <line x1="112" y1="622" x2="1678" y2="622" stroke="rgba(242,237,227,0.34)" stroke-width="2" />
+
+            <!-- Y-Axis Labels -->
+            <g fill="#9fb0c7" font-family="ArchiveSans, sans-serif" font-size="16" text-anchor="end">
+              <text x="96" y="148">重症</text>
+              <text x="96" y="308">剧痛</text>
+              <text x="96" y="468">轻度</text>
+              <text x="96" y="626">基线</text>
+            </g>
+
+            <!-- Subtle vertical guides for 6 key dates -->
+            <g stroke="rgba(242,237,227,0.08)" stroke-width="1">
+              <line x1="316" y1="448" x2="316" y2="622" />
+              <line x1="650" y1="318" x2="650" y2="622" />
+              <line x1="868" y1="186" x2="868" y2="622" />
+              <line x1="1046" y1="138" x2="1046" y2="622" />
+              <line x1="1318" y1="162" x2="1318" y2="622" />
+              <line x1="1604" y1="536" x2="1604" y2="622" />
+            </g>
+
+            <!-- 12.12 Campus-Exit Vertical Divider -->
+            <g class="s06-exit-divider" opacity="0">
+              <line x1="1130" y1="88" x2="1130" y2="622" stroke="#7fb9f0" stroke-width="2" stroke-dasharray="8 6" />
+              <rect x="1072" y="48" width="116" height="30" rx="2" fill="#13253a" stroke="#7fb9f0" stroke-width="1.4" />
+              <text x="1130" y="68" text-anchor="middle" fill="#e6f2ff" font-family="ArchiveMono, ArchiveSans, monospace" font-size="15" font-weight="700">12.12 离校</text>
+            </g>
+
+            <!-- Translucent Area Fills under key segments (clipped to track active stroke) -->
+            <path class="s06-area-red" clip-path="url(#s06-clip-red)" d="M 554 600 C 594 600 612 376 650 318 C 696 250 788 214 868 186 C 936 162 992 142 1046 138 C 1084 136 1106 144 1130 148 C 1196 154 1258 158 1318 162 L 1318 622 L 554 622 Z" fill="url(#s06-red-area)" opacity="0.95" />
+            <path class="s06-area-green" clip-path="url(#s06-clip-green)" d="M 1318 162 C 1382 178 1420 358 1468 456 C 1498 516 1538 536 1604 536 L 1604 622 L 1318 622 Z" fill="url(#s06-green-area)" opacity="1" />
+
+            <!-- Clinical Course Curve Segments -->
+            <path class="s06-seg s06-seg-1a" d="M 112 608 L 166 608 C 194 608 206 464 228 464 C 248 464 258 524 274 524 C 290 524 300 448 316 448" fill="none" stroke="#f0a44d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="s06-seg s06-seg-1b" d="M 316 448 C 344 448 364 594 426 598" fill="none" stroke="#f0a44d" stroke-width="4.5" stroke-linecap="round" />
+            <path class="s06-seg s06-seg-2a" d="M 426 598 L 554 600" fill="none" stroke="#c88a4a" stroke-width="4" stroke-linecap="round" />
+            <path class="s06-seg s06-seg-2b" d="M 554 600 C 594 600 612 376 650 318" fill="none" stroke="#ff6e54" stroke-width="5" stroke-linecap="round" filter="url(#s06-glow-red)" />
+            <path class="s06-seg s06-seg-3" d="M 650 318 C 696 250 788 214 868 186" fill="none" stroke="#ff5940" stroke-width="5" stroke-linecap="round" filter="url(#s06-glow-red)" />
+            <path class="s06-seg s06-seg-4a" d="M 868 186 C 936 162 992 142 1046 138" fill="none" stroke="#ff3e30" stroke-width="5.5" stroke-linecap="round" filter="url(#s06-glow-red)" />
+            <path class="s06-seg s06-seg-4b" d="M 1046 138 C 1084 136 1106 144 1130 148" fill="none" stroke="#ff5940" stroke-width="5" stroke-linecap="round" />
+            <path class="s06-seg s06-seg-5" d="M 1130 148 C 1196 154 1258 158 1318 162" fill="none" stroke="#ff6b52" stroke-width="5" stroke-linecap="round" filter="url(#s06-glow-red)" />
+            <!-- Seg 6: Steep recovery descent into green recovery plateau at 1995.01.23 -->
+            <path class="s06-seg s06-seg-6" d="M 1318 162 C 1382 178 1420 358 1468 456 C 1498 516 1538 536 1604 536" fill="none" stroke="#42e888" stroke-width="6" stroke-linecap="round" filter="url(#s06-glow-green)" />
+
+            <!-- Key Nodes & Minimal Inline Labels -->
+            <g class="s06-node s06-node-1" opacity="0">
+              <circle cx="316" cy="448" r="14" fill="rgba(240,164,77,0.22)" />
+              <circle cx="316" cy="448" r="7" fill="#f0a44d" stroke="#0b1017" stroke-width="2.5" />
+              <text x="316" y="422" text-anchor="middle" fill="#ffd294" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">两次短暂失明</text>
+            </g>
+
+            <g class="s06-node s06-node-2" opacity="0">
+              <circle cx="650" cy="318" r="15" fill="rgba(255,110,84,0.24)" />
+              <circle cx="650" cy="318" r="7.5" fill="#ff6e54" stroke="#0b1017" stroke-width="2.5" />
+              <text x="668" y="325" text-anchor="start" fill="#ffb1a3" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">剧烈腹痛</text>
+            </g>
+
+            <g class="s06-node s06-node-3" opacity="0">
+              <circle cx="868" cy="186" r="15" fill="rgba(255,89,64,0.25)" />
+              <circle cx="868" cy="186" r="7.5" fill="#ff5940" stroke="#0b1017" stroke-width="2.5" />
+              <text x="854" y="158" text-anchor="middle" fill="#ffaba0" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">关节痛 · 大把脱发</text>
+            </g>
+
+            <g class="s06-node s06-node-4" opacity="0">
+              <circle cx="1046" cy="138" r="18" fill="rgba(255,62,48,0.28)" />
+              <circle cx="1046" cy="138" r="8" fill="#ff3e30" stroke="#ffffff" stroke-width="2" />
+              <text x="1046" y="114" text-anchor="middle" fill="#ffd4ce" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">忍痛独奏《广陵散》</text>
+            </g>
+
+            <g class="s06-node s06-node-5" opacity="0">
+              <circle cx="1318" cy="162" r="15" fill="rgba(255,107,82,0.24)" />
+              <circle cx="1318" cy="162" r="7.5" fill="#ff6b52" stroke="#0b1017" stroke-width="2.5" />
+              <text x="1318" y="136" text-anchor="middle" fill="#ffc4ba" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">住院一月 · 病因未明</text>
+            </g>
+
+            <!-- Recovery Slope Callout (cleanly right of the steep green drop) -->
+            <g class="s06-recovery-callout" opacity="0">
+              <line x1="1454" y1="274" x2="1498" y2="366" stroke="#5ef09e" stroke-width="2.5" />
+              <polygon points="1503,375 1489,365 1502,358" fill="#5ef09e" />
+              <text x="1484" y="274" text-anchor="start" fill="#7ff7b4" font-family="ArchiveSans, sans-serif" font-size="21" font-weight="700">症状回落</text>
+              <text x="1484" y="302" text-anchor="start" fill="#c7f7db" font-family="ArchiveSans, sans-serif" font-size="17">头顶冒出新发茬</text>
+            </g>
+
+            <!-- Node 6: Jan 23 (CRT Green Climax, label cleanly above plateau with zero curve touch) -->
+            <g class="s06-node s06-node-6" opacity="0">
+              <circle cx="1604" cy="536" r="20" fill="rgba(66,232,136,0.28)" />
+              <circle cx="1604" cy="536" r="8.5" fill="#42e888" stroke="#ffffff" stroke-width="2" />
+              <text x="1604" y="498" text-anchor="middle" fill="#7ff7b4" font-family="ArchiveSans, sans-serif" font-size="20" font-weight="700">好转 · 坚决出院</text>
+            </g>
+
+            <!-- X-Axis Date Ticks -->
+            <g font-family="ArchiveMono, ArchiveSans, monospace" font-size="18" font-weight="700" text-anchor="middle">
+              <g class="s06-tick s06-tick-1" opacity="0.45">
+                <line x1="316" y1="622" x2="316" y2="634" stroke="#f0a44d" stroke-width="2" />
+                <text x="316" y="664" fill="#f0a44d">1994.10</text>
+              </g>
+              <g class="s06-tick s06-tick-2" opacity="0.45">
+                <line x1="650" y1="622" x2="650" y2="634" stroke="#ff846b" stroke-width="2" />
+                <text x="650" y="664" fill="#ff9d8a">11.24</text>
+              </g>
+              <g class="s06-tick s06-tick-3" opacity="0.45">
+                <line x1="868" y1="622" x2="868" y2="634" stroke="#ff846b" stroke-width="2" />
+                <text x="868" y="664" fill="#ff9d8a">12.05–08</text>
+              </g>
+              <g class="s06-tick s06-tick-4" opacity="0.45">
+                <line x1="1046" y1="622" x2="1046" y2="634" stroke="#ff5e4d" stroke-width="2" />
+                <text x="1046" y="664" fill="#ff846b">12.11</text>
+              </g>
+              <g class="s06-tick s06-tick-5" opacity="0.45">
+                <line x1="1318" y1="622" x2="1318" y2="634" stroke="#9ed0ff" stroke-width="2" />
+                <text x="1318" y="664" fill="#9ed0ff">12.23</text>
+              </g>
+              <g class="s06-tick s06-tick-6" opacity="0.45">
+                <line x1="1604" y1="622" x2="1604" y2="634" stroke="#42e888" stroke-width="2.5" />
+                <text x="1604" y="664" fill="#5ef09e">1995.01.23</text>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Single-Focus Cards (ONLY ONE visible at any time, anchored in upper-left open sky) -->
+          <div class="s06-focus-card amber s06-fc-1">
+            <div class="s06-fc-date">1994.10 · 早期预警</div>
+            <div class="s06-fc-title">两次短暂失明、视力模糊</div>
+            <div class="s06-fc-sub">两院眼科查无病因 · 自愈后改戴框架眼镜</div>
+          </div>
+
+          <div class="s06-focus-card crimson s06-fc-2">
+            <div class="s06-fc-date">1994.11.24 · 21 岁生日</div>
+            <div class="s06-fc-title">骤发剧烈腹痛</div>
+            <div class="s06-fc-sub">父女庆生刚点菜便痛极难食，第一次发病爆发</div>
+          </div>
+
+          <div class="s06-footnote-toast s06-note-1124">
+            口径注：庆生饭日期有 11.24 与 12 月初两种报道，腹痛脱发爆发期一致。
+          </div>
+
+          <div class="s06-focus-card crimson s06-fc-3">
+            <div class="s06-fc-date">1994.12.05 — 12.08</div>
+            <div class="s06-fc-title">疼痛蔓延、长发大把脱落</div>
+            <div class="s06-fc-sub">蔓延至胃、腰与四肢关节 · 8 日起大把掉发</div>
+          </div>
+
+          <div class="s06-photo-card s06-fc-4">
+            <div class="photo-inner">
+              <img class="kb-img" data-layout-allow-overflow src="assets/images/zhu_ling_guqin_129_stage.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="1994.12.11带病演出" />
+            </div>
+            <div class="photo-caption">1994.12.11 · 腹痛半月、脱发 3 天仍登台独奏</div>
+          </div>
+
+          <div class="s06-focus-card blue s06-fc-5">
+            <div class="s06-fc-date">1994.12.23 · 北京同仁医院</div>
+            <div class="s06-fc-title">住院一月，仍查不出病因</div>
+            <div class="s06-fc-sub">长发彻底掉光，腰部长出带状疱疹</div>
+          </div>
+
+          <div class="s06-focus-card green s06-fc-6">
+            <div class="s06-fc-date">1995.01.23 · 关键反差</div>
+            <div class="s06-fc-title">离开校园后自行好转</div>
+            <div class="s06-fc-sub">头顶冒出新发茬 · 惦记功课坚决要求出院</div>
+          </div>
+        </div>
+
+        <!-- Minimal Footer Note (strictly above bottom captions) -->
+        <div class="s06-footer s06-chrome">
+          <span>注：纵轴为据公开报道还原的症状演变定性示意，非实测生理数值。</span>
+          <span>档案依据：央视《社会记录》·《三联生活周刊》· 同仁医院住院报道</span>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s06"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 80.58;
+
+      // Chapter card 0 -> 3.6s
+      const chCard = root.querySelector(".ch-card");
+      if (chCard) {
+        tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
+        tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
+        tl.set(chCard, { pointerEvents: "none", visibility: "hidden" }, 3.6);
+      }
+
+      // Chrome fade-in after chapter card
+      tl.fromTo(root.querySelectorAll(".s06-chrome"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 3.35);
+
+      // Prepare SVG path lengths for crisp draw animations
+      function prepPath(sel) {
+        const p = root.querySelector(sel);
+        if (!p) return null;
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+        return { el: p, len: len };
+      }
+
+      const seg1a = prepPath(".s06-seg-1a");
+      const seg1b = prepPath(".s06-seg-1b");
+      const seg2a = prepPath(".s06-seg-2a");
+      const seg2b = prepPath(".s06-seg-2b");
+      const seg3 = prepPath(".s06-seg-3");
+      const seg4a = prepPath(".s06-seg-4a");
+      const seg4b = prepPath(".s06-seg-4b");
+      const seg5 = prepPath(".s06-seg-5");
+      const seg6 = prepPath(".s06-seg-6");
+
+      function drawSeg(seg, at, dur, ease) {
+        if (!seg) return;
+        tl.to(seg.el, { strokeDashoffset: 0, duration: dur, ease: ease || "power1.inOut" }, at);
+      }
+
+      function showCard(sel, at, hideAt) {
+        const el = root.querySelector(sel);
+        if (!el) return;
+        tl.fromTo(el, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+        if (typeof hideAt === "number") {
+          tl.to(el, { autoAlpha: 0, y: -10, duration: 0.38, ease: "power2.in" }, hideAt);
+        }
+      }
+
+      function switchStatus(sel, at, hideAt) {
+        const el = root.querySelector(sel);
+        if (!el) return;
+        tl.fromTo(el, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, at);
+        if (typeof hideAt === "number") {
+          tl.to(el, { autoAlpha: 0, y: -6, duration: 0.3, ease: "power2.in" }, hideAt);
+        }
+      }
+
+      function activateNode(nodeSel, tickSel, at, dimAt) {
+        const n = root.querySelector(nodeSel);
+        const tk = root.querySelector(tickSel);
+        if (n) {
+          tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, at);
+          if (typeof dimAt === "number") {
+            tl.to(n, { opacity: 0.74, duration: 0.4 }, dimAt);
+          }
+        }
+        if (tk) {
+          tl.to(tk, { opacity: 1, duration: 0.35 }, at);
+          if (typeof dimAt === "number") {
+            tl.to(tk, { opacity: 0.65, duration: 0.4 }, dimAt);
+          }
+        }
+      }
+
+      // Subtle slow Ken Burns on stage photo
+      root.querySelectorAll(".kb-img").forEach(function (img) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.08, x: -8, y: -6, duration: 12, ease: "none" }, 47.9);
+      });
+
+      const clipRed = root.querySelector(".s06-clip-red-rect");
+      const clipGreen = root.querySelector(".s06-clip-green-rect");
+
+      // === BEAT 1: 1994.10 Brief Blindness (4.92s -> 23.8s) ===
+      switchStatus(".s06-st-1", 4.6, 26.8);
+      showCard(".s06-fc-1", 4.92, 23.6);
+      drawSeg(seg1a, 8.2, 5.4, "power1.inOut");
+      activateNode(".s06-node-1", ".s06-tick-1", 11.4, 24.4);
+      drawSeg(seg1b, 17.5, 2.8, "power1.out");
+
+      // === BEAT 2: 1994.11.24 Severe Abdominal Pain (24.4s -> 39.3s) ===
+      drawSeg(seg2a, 24.4, 2.6, "none");
+      switchStatus(".s06-st-2", 27.1, 57.6);
+      showCard(".s06-fc-2", 27.2, 39.2);
+      showCard(".s06-note-1124", 29.4, 39.2);
+      drawSeg(seg2b, 27.6, 9.6, "power2.inOut");
+      if (clipRed) tl.to(clipRed, { attr: { width: 96 }, duration: 9.6, ease: "power2.inOut" }, 27.6);
+      activateNode(".s06-node-2", ".s06-tick-2", 34.8, 39.8);
+      tl.to(root.querySelector(".s06-zone-campus"), { opacity: 0.72, duration: 4.0 }, 28.0);
+
+      // === BEAT 3: 1994.12.05–08 Spreading Pain & Hair Loss (39.93s -> 47.3s) ===
+      showCard(".s06-fc-3", 39.93, 47.3);
+      drawSeg(seg3, 40.0, 6.2, "power1.inOut");
+      if (clipRed) tl.to(clipRed, { attr: { width: 314 }, duration: 6.2, ease: "power1.inOut" }, 40.0);
+      activateNode(".s06-node-3", ".s06-tick-3", 44.0, 47.9);
+
+      // === BEAT 4: 1994.12.11 Concert Hall Solo & Dec 12 Exit Campus (47.93s -> 57.3s) ===
+      showCard(".s06-fc-4", 47.93, 57.3);
+      drawSeg(seg4a, 48.1, 5.6, "power1.inOut");
+      if (clipRed) tl.to(clipRed, { attr: { width: 492 }, duration: 5.6, ease: "power1.inOut" }, 48.1);
+      activateNode(".s06-node-4", ".s06-tick-4", 50.6, 57.9);
+      drawSeg(seg4b, 55.2, 1.8, "power1.out");
+      if (clipRed) tl.to(clipRed, { attr: { width: 576 }, duration: 1.8, ease: "power1.out" }, 55.2);
+      tl.fromTo(root.querySelector(".s06-exit-divider"), { opacity: 0 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 55.3);
+
+      // === BEAT 5: 1994.12.23 Tongren Hospital (57.95s -> 68.2s) ===
+      switchStatus(".s06-st-3", 57.9, 68.4);
+      showCard(".s06-fc-5", 57.95, 68.1);
+      tl.to(root.querySelector(".s06-zone-hosp"), { opacity: 1, duration: 0.9 }, 58.0);
+      tl.to(root.querySelector(".s06-zlabel-hosp"), { opacity: 1, duration: 0.7 }, 58.2);
+      drawSeg(seg5, 58.2, 8.6, "none");
+      if (clipRed) tl.to(clipRed, { attr: { width: 764 }, duration: 8.6, ease: "none" }, 58.2);
+      activateNode(".s06-node-5", ".s06-tick-5", 62.1, 68.8);
+
+      // === BEAT 6: 1995.01.23 Leaving Campus -> Dramatic Green Recovery (68.81s -> 80.58s, 9:40 CLIMAX) ===
+      switchStatus(".s06-st-4", 68.8, null);
+      showCard(".s06-fc-6", 68.81, null);
+      tl.to(root.querySelector(".s06-zlabel-hosp"), { opacity: 0, duration: 0.4 }, 68.7);
+      tl.to(root.querySelector(".s06-zone-green"), { opacity: 1, duration: 1.1, ease: "power2.out" }, 68.85);
+      tl.to(root.querySelector(".s06-green-toprule"), { opacity: 1, duration: 0.8 }, 68.9);
+      tl.to(root.querySelector(".s06-zlabel-green"), { opacity: 1, duration: 0.7 }, 69.0);
+      drawSeg(seg6, 68.9, 6.4, "power2.out");
+      if (clipGreen) tl.to(clipGreen, { attr: { width: 292 }, duration: 6.4, ease: "power2.out" }, 68.9);
+      tl.fromTo(root.querySelector(".s06-recovery-callout"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 72.3);
+      activateNode(".s06-node-6", ".s06-tick-6", 74.6, null);
+
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

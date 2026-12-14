@@ -1,0 +1,113 @@
+<template id="tpl-s11">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080" data-duration="88.73">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      
+          <div class="scrim-vignette" data-layout-ignore></div>
+          <div class="content-zone" style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div style="width: 920px; display:flex; flex-direction:column; gap:20px;">
+              <div style="display:grid; grid-template-columns: 230px 1fr; gap: 22px;">
+                <div class="dossier-card blue reveal-item" data-at="3.94" style="text-align:center; padding:20px;">
+                  <div style="font-family:var(--font-mono); font-size:20px; color:#6cb4f5; text-align:left;">81</div>
+                  <div style="font-family:var(--font-serif); font-size:84px; font-weight:700; line-height:1.05; color:#f2ede3;">Tl</div>
+                  <div style="font-size:26px; font-weight:700; margin-top:6px;">重金属 · 铊</div>
+                  <div style="font-family:var(--font-mono); font-size:18px; color:var(--text-muted); margin-top:4px;">204.38 ｜ B 级剧毒</div>
+                </div>
+                <div class="dossier-card reveal-item" data-at="12.80">
+                  <div class="kicker" style="color:#cc573f;">毒理特征 · 隐蔽“三联征”</div>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px;">
+                    <div style="padding:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(240,164,77,0.42);">
+                      <div style="font-family:var(--font-mono); color:#f0a44d;">12 小时 – 3 天</div>
+                      <div style="font-size:18px; margin-top:4px;">腹绞痛（酷似肠胃炎）</div>
+                    </div>
+                    <div style="padding:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(200,75,49,0.5);">
+                      <div style="font-family:var(--font-mono); color:#ff846b;">2 – 5天</div>
+                      <div style="font-size:18px; margin-top:4px;">双足剧痛、周围神经痛</div>
+                    </div>
+                    <div style="padding:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(58,132,204,0.45);">
+                      <div style="font-family:var(--font-mono); color:#6cb4f5;">1 – 3周</div>
+                      <div style="font-size:18px; margin-top:4px;">标志性大把脱发</div>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px; font-size:18px; color:#c8d3e3;">1993 年起被公安部《剧毒物品品名表》（GA 58-93）列为 B 级无机剧毒物品（与氰化物同属国家严管剧毒品）；溶于水无色无味，不足 1 克纯铊即可致命。</div>
+                </div>
+              </div>
+
+              <div class="dossier-card amber reveal-item" data-at="38.75">
+                <div class="kicker amber">误传澄清 · 化学剂量核算（核对 1998《化学通报》论文）</div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top:12px; align-items:center;">
+                  <div style="padding:16px; background:rgba(58,132,204,0.16); border:1px solid #3a84cc;">
+                    <div style="font-family:var(--font-mono); font-size:38px; font-weight:700; color:#6cb4f5;">≈ 19.6 毫升</div>
+                    <div style="font-size:19px; margin-top:6px;">按清华课题组论文浓度 <strong>0.25 摩尔/升硝酸铊</strong>换算：1 g ÷（0.25 mol/L × 204.38 g/mol）≈ 19.6 mL，含 1 克纯铊仅需不到一小瓶指甲油的溶液。</div>
+                  </div>
+                  <div style="padding:16px; background:rgba(200,75,49,0.12); border:1px solid rgba(200,75,49,0.5);">
+                    <div style="font-family:var(--font-mono); font-size:32px; text-decoration:line-through; color:#ff8870;">1,500 毫升（两大瓶啤酒）</div>
+                    <div style="font-size:19px; margin-top:6px;">驳正网传“溶液太稀需灌两大瓶”误传；90 年代国内黑作坊鼠药多为毒鼠强，集体宿舍一人独食含铊鼠药可能性极低。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="model-note reveal-item" data-at="0.60" style="width: 610px; align-self:flex-start;">
+              <div class="model-note-title">3D 示意 · 81 号铊原子（Tl）轨道模型</div>
+              <div class="model-note-body">6 层壳层（真实排布 2-8-18-32-18-3，内层简化；红圈示 3 个价电子）。<br>注：图示为中性铊原子；溶液及中毒中常见形态为一价铊离子（Tl⁺）。</div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s11"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 88.73;
+      const t0 = 0.3;
+      
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "thallium-atom", {"mode":"atom","duration":88.73}) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: 88.73,
+          duration: 88.73,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+    
+      
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

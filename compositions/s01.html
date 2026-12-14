@@ -1,0 +1,114 @@
+<template id="tpl-s01">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #080a0d;
+    }
+    
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080" data-duration="40.69">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      
+          <div class="scrim-vignette" data-layout-ignore></div>
+          <div class="content-zone" style="display:grid; grid-template-columns: 1.28fr 0.72fr; gap: 36px; align-items: center;">
+            <!-- 1994 CRT Monitor playing Guangling San video reel -->
+            <div class="photo-frame" style="height: 700px; padding: 14px; background: #0b0e14; border: 2px solid rgba(242,237,227,0.28); display:flex; flex-direction:column;">
+              <div style="position:relative; flex:1; overflow:hidden; background:#05070a; border:1px solid rgba(242,237,227,0.16);">
+                <video
+                  id="s01-guqin-video"
+                  class="clip"
+                  src="assets/video/guanglingsan_1994.mp4"
+                  muted
+                  playsinline
+                  data-start="0"
+                  data-duration="40.69"
+                  data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}'
+                  style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; display:block;"
+                ></video>
+                <!-- Live VHS PLAY overlay inside CRT monitor -->
+                <div style="position:absolute; top:18px; left:22px; right:22px; display:flex; justify-content:space-between; align-items:stretch; font-family:var(--font-mono); font-size:20px; line-height:1; color:#8ef5b5; text-shadow:0 2px 8px rgba(0,0,0,0.9); pointer-events:none;" data-layout-ignore>
+                  <span style="display:flex; align-items:center; height:34px; padding:0 12px; box-sizing:border-box; white-space:nowrap; background:rgba(6,12,8,0.72); border:1px solid rgba(66,232,136,0.45);">播放 &#9654; 《广陵散》 · 录像带存档</span>
+                  <span class="s01-tc" style="display:flex; align-items:center; height:34px; padding:0 12px; box-sizing:border-box; white-space:nowrap; background:rgba(6,12,8,0.72); border:1px solid rgba(242,237,227,0.22); color:#f2ede3;">1994.12.11</span>
+                </div>
+              </div>
+              <div style="padding:12px 14px 4px; font-size:20px; color:var(--text-main); display:flex; justify-content:space-between; align-items:center;">
+                <span>1994.12.11 · 北京音乐厅 · 清华民乐队“一二·九”专场独奏《广陵散》</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap: 22px;">
+              <div class="dossier-card reveal-item" data-at="1.50">
+                <div class="card-h1">《广陵散》的最后十分钟</div>
+                <div class="card-body">白衣黑裙、戴眼镜、扎低马尾。她从容弹完十分钟名曲，台下观众与热泪盈眶的母亲，无人知晓她正承受剧毒侵蚀。</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-box reveal-item" data-at="19.23">
+                  <div class="stat-val" style="color:#ff7e66;">半月余</div>
+                  <div class="stat-lbl">持续剧烈腹痛</div>
+                </div>
+                <div class="stat-box amber reveal-item" data-at="22.43">
+                  <div class="stat-val" style="color:#f0a44d;">3 天</div>
+                  <div class="stat-lbl">滴米未进 · 长发脱落</div>
+                </div>
+              </div>
+              <div class="dossier-card blue reveal-item" data-at="29.63">
+                <div class="kicker blue">北京音乐厅 · 1994.12.11</div>
+                <div class="card-body">演出结束后她已无力参加庆功宴，仍坚持将民乐队道具护送回清华园。</div>
+              </div>
+            </div>
+          </div>
+          
+    <div class="crt-scanlines" data-layout-ignore></div>
+    <div class="crt-bezel" data-layout-ignore></div>
+    <div class="crt-corners" data-layout-ignore></div>
+    
+  
+        
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s01"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 40.69;
+      const t0 = 0.3;
+      
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "guqin-stage", {"duration":40.69}) : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, {
+          t: 40.69,
+          duration: 40.69,
+          ease: "none",
+          onUpdate: function () { draw3d(clockState.t); }
+        }, 0);
+      }
+    
+      
+      // Subtle slow Ken Burns on any .kb-img inside scene
+      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
+      });
+      // Stagger reveal helper for .reveal-item elements
+      const items = root.querySelectorAll(".reveal-item");
+      items.forEach(function (el, idx) {
+        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
+      });
+      
+      // VHS timecode stays static: date only (1994.12.11)
+
+      // Ensure timeline spans full duration
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

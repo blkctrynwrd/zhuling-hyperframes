@@ -1,0 +1,347 @@
+<template id="tpl-s17">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #070a0f;
+    }
+    [data-composition-id="s17"] .overlay-stage {
+      position: absolute;
+      top: 56px;
+      left: 76px;
+      right: 76px;
+      bottom: 172px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    [data-composition-id="s17"] .phase-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 8px 18px;
+      background: rgba(9, 13, 20, 0.86);
+      border: 1px solid rgba(200, 75, 49, 0.65);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff9a85;
+      opacity: 0;
+    }
+    [data-composition-id="s17"] .corner-chip {
+      position: absolute;
+      padding: 10px 20px;
+      background: rgba(9, 14, 22, 0.88);
+      border: 1px solid rgba(242, 237, 227, 0.24);
+      font-family: var(--font-sans);
+      font-size: 21px;
+      font-weight: 700;
+      color: #f4efe6;
+      letter-spacing: 0.05em;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+    }
+    [data-composition-id="s17"] .corner-chip.crimson {
+      border-color: rgba(217, 75, 50, 0.8);
+      background: rgba(28, 12, 12, 0.9);
+      color: #ffd5cc;
+    }
+    [data-composition-id="s17"] .corner-chip.blue {
+      border-color: rgba(76, 166, 255, 0.72);
+      background: rgba(10, 20, 34, 0.9);
+      color: #d7ecff;
+    }
+    [data-composition-id="s17"] .corner-chip.amber {
+      border-color: rgba(240, 164, 77, 0.75);
+      background: rgba(28, 20, 10, 0.9);
+      color: #ffe2bd;
+    }
+    [data-composition-id="s17"] .chip-sub {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 400;
+      color: #b4bfd0;
+      letter-spacing: 0.08em;
+    }
+    [data-composition-id="s17"] .big-metric {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 18px 38px;
+      background: rgba(8, 11, 17, 0.82);
+      border: 1px solid rgba(217, 75, 50, 0.66);
+      opacity: 0;
+    }
+    [data-composition-id="s17"] .big-metric-val {
+      font-family: var(--font-mono);
+      font-size: 86px;
+      font-weight: 700;
+      color: #ff7e66;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+    }
+    [data-composition-id="s17"] .big-metric-lbl {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      color: #f2ede3;
+      letter-spacing: 0.12em;
+    }
+    [data-composition-id="s17"] .center-quote {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 30px 48px;
+      background: rgba(9, 12, 18, 0.88);
+      border: 1px solid rgba(217, 75, 50, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+    }
+    [data-composition-id="s17"] .duo-wrap {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1200px;
+      height: 540px;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 36px;
+      opacity: 0;
+    }
+    [data-composition-id="s17"] .s17-22wrap {
+      position: absolute;
+      top: 108px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1320px;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 44px;
+      align-items: center;
+      opacity: 0;
+    }
+    [data-composition-id="s17"] .s17-police {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1280px;
+      height: 620px;
+      display: grid;
+      grid-template-columns: 470px 1fr;
+      gap: 44px;
+      align-items: center;
+      opacity: 0;
+    }
+    [data-composition-id="s17"] .s17-pill-row {
+      padding: 15px 22px;
+      background: rgba(10, 15, 24, 0.88);
+      border: 1px solid rgba(76, 166, 255, 0.38);
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 700;
+      color: #f4efe6;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+    }
+    [data-composition-id="s17"] .s17-pill-row.hot {
+      border-color: rgba(217, 75, 50, 0.78);
+      background: rgba(28, 12, 12, 0.9);
+      color: #ffd5cc;
+    }
+    [data-composition-id="s17"] .s17-idx {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: #ff9a85;
+      min-width: 34px;
+    }
+    [data-composition-id="s17"] .s17-after {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1080px;
+      height: 540px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080" data-duration="159.4">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      <div class="scrim-vignette" data-layout-ignore></div>
+
+      <div class="overlay-stage">
+        <div id="b17-1" class="phase-pill">2013.04 · 复旦案引发旧案重提</div>
+        <div id="b17-2" class="phase-pill">2013.04 · 交叉印证坐实</div>
+        <div id="b17-3" class="phase-pill">风暴中的两道理性边界</div>
+        <div id="b17-4" class="phase-pill">2013.05.08 · @平安北京 通报</div>
+        <div id="b17-5" class="phase-pill">2013.05 — 06 · 舆论余波与冷案困境</div>
+
+        <div id="c17-fudan" class="big-metric" style="border-color:rgba(255,90,61,0.82);">
+          <div class="big-metric-val" style="font-size:74px;">2013.04</div>
+          <div class="big-metric-lbl">复旦投毒案告破 · 旧案重提</div>
+        </div>
+
+        <!-- Front-facing Outdoor Portrait + 2013.04.18 22-char Quote -->
+        <div id="c17-22" class="s17-22wrap">
+          <div id="c17-img3" class="photo-frame" style="height:480px; opacity:0;">
+            <div class="photo-inner" data-layout-allow-overflow>
+              <img class="kb-img" src="assets/images/sun_wei_outdoor.jpg" alt="公开流传的孙维照片" style="object-position:center 22%;" />
+            </div>
+            <div class="photo-caption" style="font-size:18px; text-align:center;">公开流传的孙维照片</div>
+          </div>
+          <div id="c17-q22" class="quote-box" style="padding:32px 34px; border-color:rgba(242,237,227,0.34); font-size:29px; line-height:1.62; opacity:0;">
+            “等待真相，笑骂由人，<br />我比任何人都想将真凶绳之于法。”
+            <div class="quote-src" style="font-size:18px; margin-top:18px;">—— 孙维 · 2013 年 4 月 18 日发帖</div>
+          </div>
+        </div>
+
+        <div id="c17-confirm" class="corner-chip amber" style="top:0; right:0;">
+          七年后交叉印证 · 组织协调坐实
+          <span class="chip-sub">2013.04 南都 / 天涯库 / 童宇峰</span>
+        </div>
+
+        <!-- 2013.05.08 Official Statement + 5 Ultra-Minimal Anchor Rows -->
+        <div id="c17-police" class="s17-police">
+          <div id="c17-wb" class="photo-frame" style="height:610px; background:#f2efe8; opacity:0;">
+            <div class="photo-inner contain" style="height:calc(100% - 52px);" data-layout-allow-overflow>
+              <img src="assets/images/weibo_police_statement_2013.jpg" alt="2013平安北京通报" />
+            </div>
+            <div class="photo-caption" style="font-size:17px; text-align:center;">@平安北京 · 2013.05.08 官方通报</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div id="p17-1" class="s17-pill-row hot"><span class="s17-idx">01</span><span>定性 · 刑事投毒依法立案</span></div>
+            <div id="p17-2" class="s17-pill-row"><span class="s17-idx">02</span><span>排查 · 130 余人 · 100 余家单位</span></div>
+            <div id="p17-3" class="s17-pill-row hot"><span class="s17-idx">03</span><span>灭失 · 近半年无监控，物证灭失</span></div>
+            <div id="p17-4" class="s17-pill-row hot"><span class="s17-idx">04</span><span>瓶颈 · 未获取直接证据</span></div>
+            <div id="p17-5" class="s17-pill-row"><span class="s17-idx">05</span><span>回应 · 依法公正，未受干扰</span></div>
+          </div>
+        </div>
+
+        <!-- 2013.05-06 Aftermath: Sanlian Cover + Dongdongcao Letter -->
+        <div id="c17-after" class="s17-after">
+          <div id="af-sanlian" class="photo-frame" style="background:#0c1118; opacity:0;">
+            <div class="photo-inner contain" style="height:calc(100% - 52px);" data-layout-allow-overflow>
+              <img src="assets/images/sanlian_cover_2013.jpg" alt="三联生活周刊2013封面" />
+            </div>
+            <div class="photo-caption" style="font-size:17px; text-align:center;">2013.05 《三联生活周刊》封面报道</div>
+          </div>
+          <div id="af-letter" class="photo-frame" style="background:#e9e1d0; opacity:0;">
+            <div class="photo-inner contain" style="height:calc(100% - 52px);" data-layout-allow-overflow>
+              <img src="assets/images/dongdongcao_letter_page1.jpg" alt="2013年6月底冬冬海外匿名信" />
+            </div>
+            <div class="photo-caption" style="font-size:17px; text-align:center;">2013.06 署名“冬冬”海外匿名信</div>
+          </div>
+        </div>
+
+        <div id="c17-lee" class="corner-chip blue" style="bottom:14px; left:50%; transform:translateX(-50%); text-align:center;">
+          李昌钰（2013 受访）：物证灭失冷案侦破“极其困难”
+        </div>
+
+        <div id="c17-2018" class="corner-chip amber" style="top:0; right:0;">
+          五年之后 · 2018
+          <span class="chip-sub">几根跨越大洋的头发</span>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s17"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 159.4;
+      const q = (sel) => root.querySelector(sel);
+
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D
+        ? window.CRT3D.mount(canvasEl, "ch5-s17-2013storm", { duration: D, ts: {"quote22":12.52,"act2":22.84,"act3":45.6,"b2":69.88,"act4":83.7,"p1":96.46,"p2":104.52,"p3":111.08,"p4":115.92,"p5":121.56,"act5":128.43,"hair":150.92} })
+        : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: function () { draw3d(clockState.t); } }, 0);
+      }
+
+      root.querySelectorAll(".kb-img").forEach(function (img) {
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.06, x: -8, y: -6, duration: D, ease: "none" }, 0);
+      });
+
+      const show = (sel, at, dur = 0.45) => {
+        const el = q(sel);
+        if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+      };
+      const hide = (sel, at, dur = 0.35) => {
+        const el = q(sel);
+        if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
+      };
+
+      // Phase pills
+      show("#b17-1", 0.35);
+      hide("#b17-1", 22.69);
+      show("#b17-2", 22.94);
+      hide("#b17-2", 45.45);
+      show("#b17-3", 45.7);
+      hide("#b17-3", 83.55);
+      show("#b17-4", 83.8);
+      hide("#b17-4", 128.28);
+      show("#b17-5", 128.53);
+
+      // Act 1: Fudan -> Sun Wei Outdoor Photo + 22-char Quote
+      show("#c17-fudan", 0.9, 0.55);
+      hide("#c17-fudan", 12.17);
+      tl.to(q("#c17-22"), { opacity: 1, duration: 0.35 }, 12.52);
+      show("#c17-img3", 12.62, 0.55);
+      show("#c17-q22", 17.14, 0.55);
+      hide("#c17-22", 22.59, 0.45);
+
+      // Act 2: Cross-verification anchor
+      show("#c17-confirm", 40.86);
+      hide("#c17-confirm", 45.4);
+
+      // Act 4: @平安北京 5-point pills synced to narration
+      tl.to(q("#c17-police"), { opacity: 1, duration: 0.35 }, 87.37);
+      show("#c17-wb", 87.47, 0.55);
+      show("#p17-1", 96.46);
+      show("#p17-2", 104.52);
+      show("#p17-3", 111.08);
+      show("#p17-4", 115.92);
+      show("#p17-5", 121.56);
+      hide("#c17-police", 128.18, 0.45);
+
+      // Act 5: Sanlian + Dongdongcao -> Li Changyu -> 2018 Hair Filament Teaser
+      tl.to(q("#c17-after"), { opacity: 1, duration: 0.35 }, 128.48000000000002);
+      show("#af-sanlian", 128.53, 0.5);
+      show("#af-letter", 132.34, 0.5);
+      show("#c17-lee", 138.51, 0.45);
+      hide("#c17-after", 150.57, 0.45);
+      hide("#c17-lee", 150.57, 0.35);
+
+      show("#c17-2018", 151.01999999999998, 0.55);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s17"] = tl;
+    })();
+  </script>
+</template>

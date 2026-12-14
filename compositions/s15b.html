@@ -1,0 +1,206 @@
+<template id="tpl-s15b">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #070a0f;
+    }
+    [data-composition-id="s15b"] .overlay-stage {
+      position: absolute;
+      top: 56px;
+      left: 76px;
+      right: 76px;
+      bottom: 172px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    [data-composition-id="s15b"] .phase-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 8px 18px;
+      background: rgba(9, 13, 20, 0.86);
+      border: 1px solid rgba(200, 75, 49, 0.65);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff9a85;
+      opacity: 0;
+    }
+    [data-composition-id="s15b"] .corner-chip {
+      position: absolute;
+      padding: 10px 20px;
+      background: rgba(9, 14, 22, 0.88);
+      border: 1px solid rgba(242, 237, 227, 0.24);
+      font-family: var(--font-sans);
+      font-size: 21px;
+      font-weight: 700;
+      color: #f4efe6;
+      letter-spacing: 0.05em;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+    }
+    [data-composition-id="s15b"] .corner-chip.crimson {
+      border-color: rgba(217, 75, 50, 0.8);
+      background: rgba(28, 12, 12, 0.9);
+      color: #ffd5cc;
+    }
+    [data-composition-id="s15b"] .corner-chip.blue {
+      border-color: rgba(76, 166, 255, 0.72);
+      background: rgba(10, 20, 34, 0.9);
+      color: #d7ecff;
+    }
+    [data-composition-id="s15b"] .corner-chip.amber {
+      border-color: rgba(240, 164, 77, 0.75);
+      background: rgba(28, 20, 10, 0.9);
+      color: #ffe2bd;
+    }
+    [data-composition-id="s15b"] .chip-sub {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 400;
+      color: #b4bfd0;
+      letter-spacing: 0.08em;
+    }
+    [data-composition-id="s15b"] .big-metric {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 18px 38px;
+      background: rgba(8, 11, 17, 0.82);
+      border: 1px solid rgba(217, 75, 50, 0.66);
+      opacity: 0;
+    }
+    [data-composition-id="s15b"] .big-metric-val {
+      font-family: var(--font-mono);
+      font-size: 86px;
+      font-weight: 700;
+      color: #ff7e66;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+    }
+    [data-composition-id="s15b"] .big-metric-lbl {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      color: #f2ede3;
+      letter-spacing: 0.12em;
+    }
+    [data-composition-id="s15b"] .center-quote {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 30px 48px;
+      background: rgba(9, 12, 18, 0.88);
+      border: 1px solid rgba(217, 75, 50, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+    }
+    [data-composition-id="s15b"] .duo-wrap {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1200px;
+      height: 540px;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 36px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s15b" data-width="1920" data-height="1080" data-duration="93.84">
+    <div class="scene-stage">
+      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+      <div class="scrim-vignette" data-layout-ignore></div>
+
+      <div class="overlay-stage">
+        <div id="b15b-1" class="phase-pill">1997.04 — 09 · 反击与毕业证风波</div>
+        <div id="b15b-2" class="phase-pill">1997.11 · 硬件证据缺口</div>
+        <div id="b15b-3" class="phase-pill">1998.08 · 程序悬置与风暴前夜</div>
+
+        <div id="c15b-rec" class="corner-chip crimson" style="top:0; right:0;">
+          REC ● 1997.04 实验楼录像
+          <span class="chip-sub">据孙维 2005 年声明</span>
+        </div>
+        <div id="c15b-lock" class="corner-chip amber" style="top:0; right:0;">
+          1997.05.06 · 整改上锁
+          <span class="chip-sub">06–09 月 · 毕业证缓发交涉</span>
+        </div>
+
+        <div id="c15b-gap" class="big-metric">
+          <div class="big-metric-val">&lt; 1%</div>
+          <div class="big-metric-lbl">硬件证据缺失</div>
+          <div class="chip-sub" style="margin-top:8px;">1997.11 朱明新 UCLA 公开信</div>
+        </div>
+
+        <div id="c15b-rel" class="corner-chip blue" style="bottom:16px; left:50%; transform:translateX(-50%); text-align:center;">
+          1998.08.25 约见 · 依法解除出境限制 · 多年答复“正在调查中”
+        </div>
+      </div>
+
+      <div class="crt-scanlines" data-layout-ignore></div>
+      <div class="crt-bezel" data-layout-ignore></div>
+      <div class="crt-corners" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s15b"]');
+      if (!root) return;
+      const tl = gsap.timeline({ paused: true });
+      const D = 93.84;
+      const q = (sel) => root.querySelector(sel);
+
+      const canvasEl = root.querySelector(".webgl-layer");
+      const draw3d = window.CRT3D
+        ? window.CRT3D.mount(canvasEl, "ch5-s15b-stalemate", { duration: D, ts: {"video":12.63,"lock":20.59,"diploma":25.91,"diplomaOk":29.18,"act2":32.7,"letter":37.86,"destroy":47.63,"gap":52.55,"act3":61.4,"release":71.26,"storm":84.83} })
+        : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: function () { draw3d(clockState.t); } }, 0);
+      }
+
+      const show = (sel, at, dur = 0.45) => {
+        const el = q(sel);
+        if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+      };
+      const hide = (sel, at, dur = 0.35) => {
+        const el = q(sel);
+        if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
+      };
+
+      show("#b15b-1", 0.35);
+      hide("#b15b-1", 32.550000000000004);
+      show("#b15b-2", 32.800000000000004);
+      hide("#b15b-2", 61.25);
+      show("#b15b-3", 61.5);
+
+      show("#c15b-rec", 12.63);
+      hide("#c15b-rec", 20.34);
+      show("#c15b-lock", 20.59);
+      hide("#c15b-lock", 32.5);
+
+      show("#c15b-gap", 52.55, 0.55);
+      hide("#c15b-gap", 61.15);
+
+      show("#c15b-rel", 64.29, 0.5);
+      hide("#c15b-rel", 85.23);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s15b"] = tl;
+    })();
+  </script>
+</template>
