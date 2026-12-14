@@ -49,11 +49,6 @@
       background: rgba(28, 12, 12, 0.9);
       color: #ffd5cc;
     }
-    [data-composition-id="s16b"] .corner-chip.blue {
-      border-color: rgba(76, 166, 255, 0.72);
-      background: rgba(10, 20, 34, 0.9);
-      color: #d7ecff;
-    }
     [data-composition-id="s16b"] .corner-chip.amber {
       border-color: rgba(240, 164, 77, 0.75);
       background: rgba(28, 20, 10, 0.9);
@@ -95,58 +90,953 @@
       color: #f2ede3;
       letter-spacing: 0.12em;
     }
-    [data-composition-id="s16b"] .center-quote {
+
+    /* Act 2A: Full-Bleed Cinematic CRT Night Illustration + Borderless Cards */
+    [data-composition-id="s16b"] .cine-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      z-index: 18;
+      opacity: 0;
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .cine-bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+      filter: contrast(1.05) saturate(0.95);
+    }
+    [data-composition-id="s16b"] .cine-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 9, 14, 0.58) 0%,
+        rgba(6, 9, 14, 0.08) 32%,
+        rgba(6, 9, 14, 0.16) 66%,
+        rgba(6, 9, 14, 0.9) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .cine-slate-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      max-width: 540px;
+      padding: 20px 28px;
+      background: rgba(8, 12, 19, 0.76);
+      border: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.58);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .cine-slate-kicker {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: #ff9a85;
+      margin-bottom: 6px;
+    }
+    [data-composition-id="s16b"] .cine-slate-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: #f6f1e7;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    [data-composition-id="s16b"] .cine-slate-body {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.56;
+      color: #cfd8e6;
+    }
+    [data-composition-id="s16b"] .cine-stat-stack {
+      position: absolute;
+      right: 0;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    [data-composition-id="s16b"] .cine-stat-strip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 24px;
+      background: rgba(9, 13, 21, 0.76);
+      border: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.52);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .cine-stat-num {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: #f0a44d;
+    }
+    [data-composition-id="s16b"] .cine-stat-txt {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: #f4efe6;
+      letter-spacing: 0.04em;
+    }
+    [data-composition-id="s16b"] .cine-niangzi-strip {
+      padding: 11px 22px;
+      background: rgba(24, 12, 13, 0.78);
+      border: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffb2a2;
+      letter-spacing: 0.06em;
+      opacity: 0;
+    }
+
+    /* =====================================================================
+       A+B HYBRID DOCUMENTARY CINEMA STAGE (loc 104.6s - 212.6s | 1746-1854s)
+       Zero PPT boxes, zero frames, pure filmic camera motion & live edits
+       ===================================================================== */
+    [data-composition-id="s16b"] .doc-film-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 22;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .film-shot {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    [data-composition-id="s16b"] .film-tag {
+      position: absolute;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.66);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 12;
+    }
+    [data-composition-id="s16b"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.85);
+    }
+
+    /* --- SHOT 1: Live Macro Document Edit (104.6s - 133.9s) --- */
+    [data-composition-id="s16b"] .s1-ambience {
+      position: absolute;
+      inset: -40px;
+      background: url("assets/images/s16b_emailgate_night.jpg") center/cover no-repeat;
+      filter: blur(16px) brightness(0.24) saturate(0.75);
+      transform: scale(1.08);
+    }
+    [data-composition-id="s16b"] .s1-lamp-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 62% 54% at 50% 45%,
+        rgba(245, 212, 162, 0.16) 0%,
+        rgba(22, 32, 48, 0.24) 48%,
+        rgba(4, 7, 11, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s1-camera-rig {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+    }
+    [data-composition-id="s16b"] .s1-manuscript {
+      position: relative;
+      width: 1240px;
+      padding: 66px 86px 76px;
+      background: linear-gradient(155deg, #efe8da 0%, #e4dac6 52%, #d8ccb3 100%);
+      color: #1c2026;
+      box-shadow:
+        0 46px 120px rgba(0, 0, 0, 0.86),
+        0 12px 32px rgba(0, 0, 0, 0.55),
+        inset 0 0 90px rgba(82, 62, 34, 0.14);
+      transform: rotateX(7deg) rotateY(-2.4deg) rotateZ(-0.8deg);
+      transform-origin: 50% 48%;
+      overflow: hidden;
+    }
+    /* Subtle paper ruled lines & warm spotlight wash */
+    [data-composition-id="s16b"] .s1-manuscript::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 69px,
+        rgba(32, 38, 48, 0.055) 70px
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s1-paper-light {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 66% 52% at 52% 46%,
+        rgba(255, 248, 232, 0.24) 0%,
+        rgba(20, 16, 10, 0.04) 54%,
+        rgba(12, 10, 8, 0.36) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s1-doc-meta {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid rgba(28, 32, 38, 0.18);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      color: #5c5346;
+    }
+    [data-composition-id="s16b"] .s1-ver-wrap {
+      position: relative;
+      height: 26px;
+      min-width: 240px;
+      text-align: right;
+    }
+    [data-composition-id="s16b"] .s1-ver-draft,
+    [data-composition-id="s16b"] .s1-ver-final {
+      position: absolute;
+      right: 0;
+      top: 0;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    [data-composition-id="s16b"] .s1-ver-draft {
+      color: #a8331e;
+    }
+    [data-composition-id="s16b"] .s1-ver-final {
+      color: #1f568d;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s1-context-line {
+      position: relative;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1.85;
+      color: rgba(28, 32, 38, 0.28);
+      filter: blur(0.6px);
+      user-select: none;
+    }
+    [data-composition-id="s16b"] .s1-focus-block {
+      position: relative;
+      margin: 22px 0;
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.92;
+      color: #171a20;
+      letter-spacing: 0.03em;
+    }
+    [data-composition-id="s16b"] .s1-token {
+      position: relative;
+      display: inline-block;
+      padding: 0 4px;
+    }
+    [data-composition-id="s16b"] .s1-hl {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 14%;
+      bottom: 12%;
+      background: rgba(212, 68, 42, 0.25);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 0;
+      border-radius: 2px;
+    }
+    [data-composition-id="s16b"] .s1-hl.blue {
+      background: rgba(45, 118, 196, 0.2);
+    }
+    [data-composition-id="s16b"] .s1-token-txt {
+      position: relative;
+      z-index: 1;
+    }
+    [data-composition-id="s16b"] .s1-strike {
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 52%;
+      height: 3.5px;
+      background: #c63522;
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 2;
+    }
+    [data-composition-id="s16b"] .s1-rev-inline {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      white-space: nowrap;
+      color: #1b5490;
+      font-weight: 700;
+      max-width: 0;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s1-rev-chip {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 0 6px;
+      background: rgba(45, 118, 196, 0.14);
+      border-bottom: 2px solid rgba(27, 84, 144, 0.65);
+    }
+    [data-composition-id="s16b"] .s1-insert-row {
+      position: relative;
+      margin-top: 10px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      font-size: 35px;
+    }
+    [data-composition-id="s16b"] .s1-typed-mask {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 0;
+      color: #164d85;
+      background: rgba(45, 118, 196, 0.11);
+      padding: 2px 0;
+      border-bottom: 2px solid rgba(27, 84, 144, 0.52);
+    }
+    [data-composition-id="s16b"] .s1-caret {
+      display: inline-block;
+      width: 3px;
+      height: 40px;
+      background: #1b5490;
+      margin-left: 3px;
+      opacity: 0;
+      vertical-align: middle;
+    }
+    [data-composition-id="s16b"] .s1-edge-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 78% 72% at 50% 47%,
+        rgba(6, 9, 14, 0) 44%,
+        rgba(6, 9, 14, 0.64) 84%,
+        rgba(4, 6, 10, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* --- SHOT 2: Secret Letter Shock & Focus-Pull Boundary (133.9s - 154.3s) --- */
+    [data-composition-id="s16b"] .s2-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s16b"] .s2-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: 42% 62%;
+      filter: contrast(1.08) saturate(0.78) brightness(0.76);
+    }
+    [data-composition-id="s16b"] .s2-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(6, 9, 14, 0.34) 0%,
+        rgba(6, 9, 14, 0.42) 48%,
+        rgba(6, 9, 14, 0.78) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(6, 9, 14, 0.54) 0%,
+        rgba(6, 9, 14, 0.08) 38%,
+        rgba(6, 9, 14, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s2-father-quote {
+      position: absolute;
+      top: 186px;
+      right: 112px;
+      max-width: 650px;
+      text-align: right;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s2-q-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      color: #f0a44d;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    [data-composition-id="s16b"] .s2-q-text {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.56;
+      color: #f6f1e7;
+      text-shadow: 0 4px 26px rgba(0, 0, 0, 0.92);
+      letter-spacing: 0.04em;
+    }
+    [data-composition-id="s16b"] .s2-q-sub {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      color: rgba(214, 222, 234, 0.86);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+    }
+    [data-composition-id="s16b"] .s2-boundary-center {
       position: absolute;
       left: 50%;
-      top: 48%;
+      top: 45%;
       transform: translate(-50%, -50%);
       text-align: center;
-      padding: 30px 48px;
-      background: rgba(9, 12, 18, 0.88);
-      border: 1px solid rgba(217, 75, 50, 0.65);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
-      opacity: 0;
-    }
-    [data-composition-id="s16b"] .duo-wrap {
-      position: absolute;
-      top: 92px;
-      left: 50%;
-      transform: translateX(-50%);
       width: 1200px;
-      height: 540px;
-      display: grid;
-      grid-template-columns: 0.94fr 1.06fr;
-      gap: 36px;
       opacity: 0;
     }
-    [data-composition-id="s16b"] .docs-duo {
+    [data-composition-id="s16b"] .s2-b-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.26em;
+      color: rgba(164, 198, 232, 0.85);
+      margin-bottom: 18px;
+    }
+    [data-composition-id="s16b"] .s2-b-headline {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.09em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s16b"] .s2-b-neq {
+      color: #e4634b;
+      margin: 0 18px;
+    }
+    [data-composition-id="s16b"] .s2-b-line {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242, 237, 227, 0.45), transparent);
+      margin: 22px auto 18px;
+    }
+    [data-composition-id="s16b"] .s2-b-sub {
+      font-family: var(--font-sans);
+      font-size: 23px;
+      color: rgba(212, 221, 234, 0.88);
+      letter-spacing: 0.06em;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    /* --- SHOT 3: 2006 Li Shusen Interview Office & Live Waveform (154.3s - 176.9s) --- */
+    [data-composition-id="s16b"] .s3-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: 72% 66%;
+      filter: contrast(1.06) saturate(0.72) brightness(0.68);
+    }
+    [data-composition-id="s16b"] .s3-scrim {
       position: absolute;
-      top: 86px;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 60% at 50% 44%, rgba(7, 11, 18, 0.34) 0%, rgba(5, 8, 13, 0.86) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.56) 0%, rgba(6, 9, 14, 0.16) 44%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s3-quote-stage {
+      position: absolute;
       left: 50%;
-      transform: translateX(-50%);
-      width: 1120px;
-      height: 550px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
+      top: 41%;
+      transform: translate(-50%, -50%);
+      width: 1320px;
+      text-align: center;
+    }
+    [data-composition-id="s16b"] .s3-q1 {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.96);
       opacity: 0;
+    }
+    [data-composition-id="s16b"] .s3-q2 {
+      margin-top: 22px;
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 700;
+      color: #ff9c87;
+      letter-spacing: 0.08em;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s3-attr {
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.18em;
+      color: rgba(240, 178, 108, 0.88);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s3-wave-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 214px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s3-wave-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      color: rgba(242, 237, 227, 0.72);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s16b"] .s3-rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e8563c;
+      box-shadow: 0 0 12px rgba(232, 86, 60, 0.95);
+    }
+    [data-composition-id="s16b"] #s16b-wave-canvas {
+      display: block;
+      width: 680px;
+      height: 76px;
+    }
+
+    /* --- SHOT 4: Documentary Rostrum-Camera Paper Macro Glide (176.9s - 212.5s) --- */
+    [data-composition-id="s16b"] .s4-desk-bg {
+      position: absolute;
+      inset: -30px;
+      background: url("assets/images/s15_case_archive_1995.jpg") center/cover no-repeat;
+      filter: blur(22px) brightness(0.22) saturate(0.6);
+      transform: scale(1.08);
+    }
+    [data-composition-id="s16b"] .s4-desk-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 50% 62% at 38% 46%,
+        rgba(246, 214, 165, 0.14) 0%,
+        rgba(12, 16, 24, 0.35) 52%,
+        rgba(4, 6, 10, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s4-rostrum {
+      position: absolute;
+      inset: 0;
+      perspective: 1500px;
+      overflow: hidden;
+    }
+    /* Paper Sheet 1: 2007 MPS Reply (400x491 -> 620x761) */
+    [data-composition-id="s16b"] .s4-sheet-2007 {
+      position: absolute;
+      left: 196px;
+      top: 108px;
+      width: 620px;
+      height: 761px;
+      transform-origin: 50% 45%;
+      opacity: 0;
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.88),
+        0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+    [data-composition-id="s16b"] .s4-sheet-2007 img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      filter: sepia(0.14) contrast(1.08) brightness(0.95);
+    }
+    /* Paper Sheet 2: 2008 Non-disclosure Notice (400x533 -> 600x800) */
+    [data-composition-id="s16b"] .s4-sheet-2008 {
+      position: absolute;
+      left: 208px;
+      top: 84px;
+      width: 600px;
+      height: 800px;
+      transform-origin: 50% 72%;
+      opacity: 0;
+      box-shadow:
+        0 42px 110px rgba(0, 0, 0, 0.9),
+        0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+    [data-composition-id="s16b"] .s4-sheet-2008 img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      filter: sepia(0.1) contrast(1.1) brightness(0.96);
+    }
+    [data-composition-id="s16b"] .s4-paper-sheen {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 72% 52% at 50% 42%,
+        rgba(255, 246, 224, 0.14) 0%,
+        rgba(10, 12, 16, 0.04) 55%,
+        rgba(5, 7, 10, 0.34) 100%
+      );
+      pointer-events: none;
+    }
+    /* Precision highlighter locked inside 2008 document coordinate space */
+    [data-composition-id="s16b"] .s4-check-hl {
+      position: absolute;
+      left: 19%;
+      top: 71.3%;
+      width: 63.5%;
+      height: 4.3%;
+      background: linear-gradient(90deg, rgba(217, 65, 42, 0.34), rgba(217, 65, 42, 0.22));
+      border-bottom: 2.5px solid rgba(208, 48, 28, 0.85);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s4-seal-ring {
+      position: absolute;
+      left: 59.5%;
+      top: 83.2%;
+      width: 39%;
+      height: 16%;
+      border: 2px solid rgba(217, 65, 42, 0.72);
+      border-radius: 50%;
+      box-shadow: 0 0 22px rgba(217, 65, 42, 0.42);
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* Borderless Right-Side Documentary Editorial Column */
+    [data-composition-id="s16b"] .s4-note-col {
+      position: absolute;
+      left: 960px;
+      right: 120px;
+      top: 250px;
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s4-note-2007,
+    [data-composition-id="s16b"] .s4-note-2008 {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s4-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: #f0a44d;
+      margin-bottom: 14px;
+    }
+    [data-composition-id="s16b"] .s4-title {
+      font-family: var(--font-serif);
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #f7f2e8;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+    }
+    [data-composition-id="s16b"] .s4-date-big {
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 62px;
+      font-weight: 700;
+      color: #ff8269;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s4-desc {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      line-height: 1.65;
+      color: rgba(214, 223, 236, 0.88);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+    }
+    [data-composition-id="s16b"] .s4-sub-mono {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: rgba(176, 188, 206, 0.74);
+      letter-spacing: 0.08em;
+    }
+
+    /* Part 4C: Focus-Pulled Legal Clarification (194.7s - 212.5s) */
+    [data-composition-id="s16b"] .s4-dark-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.72);
+      opacity: 0;
+      pointer-events: none;
+    }
+    [data-composition-id="s16b"] .s4-legal-stage {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: 1300px;
+      text-align: center;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s4-legal-main {
+      font-family: var(--font-serif);
+      font-size: 62px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.08em;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s16b"] .s4-legal-sub {
+      margin-top: 24px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: rgba(240, 178, 108, 0.9);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s4-legal-pair {
+      margin-top: 42px;
+      display: inline-flex;
+      gap: 68px;
+      align-items: center;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s4-legal-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: #f4efe6;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s16b"] .s4-bar-red {
+      width: 4px;
+      height: 36px;
+      background: #e5583d;
+      box-shadow: 0 0 12px rgba(229, 88, 61, 0.7);
+    }
+    [data-composition-id="s16b"] .s4-bar-amber {
+      width: 4px;
+      height: 36px;
+      background: #eca349;
+      box-shadow: 0 0 12px rgba(236, 163, 73, 0.65);
     }
   </style>
   <div id="root" data-composition-id="s16b" data-width="1920" data-height="1080" data-duration="224.01">
     <div class="scene-stage">
       <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <!-- Act 2A (46.2s - 62.3s): 2006 Winter Night CRT Study Illustration -->
+      <div id="s16b-bg-2a" class="cine-bg-layer" data-layout-ignore>
+        <img id="s16b-kb-2a" src="assets/images/s16b_emailgate_night.jpg" alt="2006年冬夜书房电脑与往来通信情景示意" />
+        <div class="cine-scrim"></div>
+      </div>
+
+      <!-- ================================================================
+           A+B HYBRID DOCUMENTARY CINEMA STAGE (104.6s - 212.6s | 1746-1854s)
+           ================================================================ -->
+      <div id="s16b-doc-stage" class="doc-film-stage" data-layout-ignore>
+
+        <!-- SHOT 1 (104.6s - 133.9s): Live Macro Document Edit (Draft -> Final) -->
+        <div id="s16b-shot-1" class="film-shot">
+          <div class="s1-ambience"></div>
+          <div class="s1-lamp-glow"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>2005.12 · 孙维声明文档比对 · 实时改稿还原</span>
+          </div>
+          <div class="s1-camera-rig">
+            <div id="s16b-manuscript" class="s1-manuscript">
+              <div class="s1-doc-meta">
+                <span>档案比对 · 声明稿件修订</span>
+                <div class="s1-ver-wrap">
+                  <span id="s1-ver-draft" class="s1-ver-draft">● 曝光初稿</span>
+                  <span id="s1-ver-final" class="s1-ver-final">● 公开发布定稿</span>
+                </div>
+              </div>
+              <div class="s1-context-line">……此前多年，我一直希望真相能够早日水落石出，也从未回避过相关调查。</div>
+              <div class="s1-focus-block">
+                <span class="s1-token">
+                  <span id="s1-hl-d1" class="s1-hl"></span>
+                  <span id="s1-hl-d1-blue" class="s1-hl blue"></span>
+                  <span class="s1-token-txt">97 年 3 月</span>
+                </span><span id="s1-day25" class="s1-token">
+                  <span id="s1-hl-d25" class="s1-hl"></span>
+                  <span class="s1-token-txt">25 日</span>
+                  <span id="s1-strike-d25" class="s1-strike"></span>
+                </span>，朱令家属致信北京市公安局长；<br />
+                <span id="s1-may97" class="s1-token">
+                  <span id="s1-hl-may" class="s1-hl"></span>
+                  <span class="s1-token-txt">97 年 5 月</span>
+                  <span id="s1-strike-may" class="s1-strike"></span>
+                </span><span id="s1-rev-soon" class="s1-rev-inline"><span class="s1-rev-chip">不久</span></span> 上书国家领导人……
+                <div class="s1-insert-row">
+                  <span id="s1-typed-mask" class="s1-typed-mask">“事后由于朱令家人广泛讲述，我们才听到”</span><span id="s1-caret" class="s1-caret"></span>
+                </div>
+              </div>
+              <div class="s1-context-line">以上情况我此前并不了解，现就网络流传的种种不实猜测作此澄清……</div>
+              <div class="s1-paper-light"></div>
+            </div>
+          </div>
+          <div class="s1-edge-vignette"></div>
+        </div>
+
+        <!-- SHOT 2 (133.9s - 154.3s): Secret Letter Shock & Focus-Pull Boundary -->
+        <div id="s16b-shot-2" class="film-shot">
+          <div id="s16b-s2-photo-wrap" class="s2-photo-wrap">
+            <img id="s16b-s2-photo" class="s2-photo" src="assets/images/s15_case_archive_1995.jpg" alt="档案桌与封存信件情景示意" />
+          </div>
+          <div class="s2-scrim"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>家属秘密信件 · 证据边界审视 · 情景示意</span>
+          </div>
+          <div id="s16b-s2-quote" class="s2-father-quote">
+            <div class="s2-q-kicker">吴承之 · 日后受访坦言</div>
+            <div class="s2-q-text">“对方竟知晓家属秘密写信的<br />确切年月日与内容”</div>
+            <div class="s2-q-sub">让他倍感震惊</div>
+          </div>
+          <div id="s16b-s2-boundary" class="s2-boundary-center">
+            <div class="s2-b-kicker">客观理性边界</div>
+            <div class="s2-b-headline">打听案情<span class="s2-b-neq">≠</span>投毒罪证</div>
+            <div class="s2-b-line"></div>
+            <div class="s2-b-sub">即便流转环节确有人透露风声，仍无法直接等同于投毒行为本身</div>
+          </div>
+        </div>
+
+        <!-- SHOT 3 (154.3s - 176.9s): 2006 Li Shusen Office & Live Waveform -->
+        <div id="s16b-shot-3" class="film-shot">
+          <img id="s16b-s3-photo" class="s3-photo" src="assets/images/s15_seismological_bureau.jpg" alt="2006年机关办公桌与电话情景示意" />
+          <div class="s3-scrim"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>2006 · 北京市公安局 14 处 · 办案人回应 · 情景示意</span>
+          </div>
+          <div class="s3-quote-stage">
+            <div id="s16b-s3-attr" class="s3-attr">李树森 · 北京市公安局 14 处 · 2006 年受访</div>
+            <div id="s16b-s3-q1" class="s3-q1">“这件事在调查工作中已有一定结论。”</div>
+            <div id="s16b-s3-q2" class="s3-q2">“这件事情很敏感。”</div>
+          </div>
+          <div id="s16b-s3-wave" class="s3-wave-wrap">
+            <canvas id="s16b-wave-canvas" width="680" height="76"></canvas>
+            <div class="s3-wave-meta">
+              <span class="s3-rec-dot"></span>
+              <span>2006 · 记者追访实录纪要</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOT 4 (176.9s - 212.5s): 2007/2008 Archival Paper Rostrum Glide + 2024 Clarification -->
+        <div id="s16b-shot-4" class="film-shot">
+          <div class="s4-desk-bg"></div>
+          <div class="s4-desk-spotlight"></div>
+          <div class="film-tag" style="left:960px;">
+            <span class="film-tag-dot"></span>
+            <span>2007 — 2008 · 历史档案原件审视</span>
+          </div>
+          <div id="s16b-s4-rostrum" class="s4-rostrum">
+            <!-- 2007 MPS Reply -->
+            <div id="s16b-sheet-2007" class="s4-sheet-2007">
+              <img src="assets/images/public_security_reply.jpg" alt="2007公安部复函第1页" />
+              <div class="s4-paper-sheen"></div>
+            </div>
+            <!-- 2008 Non-disclosure Notice -->
+            <div id="s16b-sheet-2008" class="s4-sheet-2008">
+              <img src="assets/images/info_nondisclosure_notice.jpg" alt="2008政府信息不予公开告知书" />
+              <div id="s16b-check-hl" class="s4-check-hl"></div>
+              <div id="s16b-seal-ring" class="s4-seal-ring"></div>
+              <div class="s4-paper-sheen"></div>
+            </div>
+            <!-- Right Editorial Notes -->
+            <div class="s4-note-col">
+              <div id="s16b-note-2007" class="s4-note-2007">
+                <div class="s4-kicker">2007 · 公安部复函（公办查[2007]040014号）</div>
+                <div class="s4-title">迟来九年的意外消息</div>
+                <div id="s16b-date-1998" class="s4-date-big">1998.08.25</div>
+                <div class="s4-desc">此案在北京市公安局内部，九年前就已被称“结办”</div>
+                <div class="s4-sub-mono">注：图示为复函第 1 页，“结办”表述载于第 2 页</div>
+              </div>
+              <div id="s16b-note-2008" class="s4-note-2008">
+                <div class="s4-kicker">2008.05.30 · 市公安局（2008）第 2 号-不告</div>
+                <div class="s4-title">政府信息不予公开告知书</div>
+                <div class="s4-desc" style="margin-top:24px;">家属依法申请信息公开，复函勾选：<br /><span style="color:#ff9b86; font-weight:700;">“法律、法规及相关规定不予公开的其他情形”</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 4C: Focus-Pulled 2024 Legal Boundary -->
+          <div id="s16b-s4-veil" class="s4-dark-veil"></div>
+          <div id="s16b-s4-legal" class="s4-legal-stage">
+            <div class="s4-legal-main">“结办”<span class="s2-b-neq">≠</span>解除犯罪嫌疑</div>
+            <div id="s16b-legal-sub" class="s4-legal-sub">2024 · 北京市检察院当面答复明确（据家属转述）</div>
+            <div id="s16b-legal-pair" class="s4-legal-pair">
+              <div class="s4-legal-item"><span class="s4-bar-red"></span>没有解除孙维犯罪嫌疑人的手续</div>
+              <div class="s4-legal-item"><span class="s4-bar-amber"></span>有解除出境限制的手续</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
       <div class="scrim-vignette" data-layout-ignore></div>
 
       <div class="overlay-stage">
         <div id="b16b-1" class="phase-pill">2006.01.29 · “邮件门”爆发</div>
         <div id="b16b-2" class="phase-pill">《回帖纲要》· 九类角色与纪律</div>
-        <div id="b16b-3" class="phase-pill">初稿 vs 定稿 · 关键日期修改</div>
-        <div id="b16b-4" class="phase-pill">2006 · 办案人回应</div>
-        <div id="b16b-5" class="phase-pill">2007 — 2008 · 九年后方知“结办”</div>
 
         <div id="c16b-hack" class="corner-chip crimson" style="top:0; right:0;">
           黑客“追铊” · 截获数十封邮件
-          <span class="chip-sub">同盟察觉后集体改换 Gmail</span>
+          <span class="chip-sub">同盟察觉后集体改换谷歌邮箱</span>
         </div>
 
         <div id="c16b-org" class="corner-chip amber" style="top:0; right:0;">
@@ -154,39 +1044,20 @@
           <span class="chip-sub">9 类发帖角色 · 统一口径</span>
         </div>
 
-        <div id="c16b-diff" class="corner-chip blue" style="bottom:14px; left:50%; transform:translateX(-50%); text-align:center;">
-          97.3.25 → 97.3 · 打听案情 ≠ 投毒罪证
+        <!-- Act 2A Borderless Film Slate & Highlight Strips -->
+        <div id="s16b-slate-2a" class="cine-slate-right">
+          <div class="cine-slate-kicker">2006.01.29 · 往来通信曝光 · 情景示意</div>
+          <div class="cine-slate-title">并非零散自发，而是紧密协同</div>
+          <div class="cine-slate-body">从曝光的《回帖纲要》与往来通信看，2005 年底的声援并非零散自发，而是由核心小组统一协调的组织行动。</div>
         </div>
-
-        <!-- 2006 Li Shusen Two Quotes -->
-        <div id="c16b-lss" class="center-quote">
-          <div id="lss-line1" style="font-family:var(--font-serif); font-size:40px; font-weight:700; color:#f6f1e7; opacity:0;">
-            “这件事在调查工作中已有一定结论。”
+        <div class="cine-stat-stack">
+          <div id="s16b-note-2a" class="cine-stat-strip">
+            <span class="cine-stat-num">5–6 人</span>
+            <span class="cine-stat-txt">以孙维为核心 · 亲密同学协同配合</span>
           </div>
-          <div id="lss-line2" style="font-family:var(--font-serif); font-size:36px; font-weight:700; color:#ff9680; margin-top:14px; opacity:0;">
-            “这件事情很敏感。”
+          <div id="s16b-note-2b" class="cine-niangzi-strip">
+            往来邮件内彼此互称：“娘子们”
           </div>
-          <div class="chip-sub" style="margin-top:16px; font-size:17px;">—— 李树森（北京市公安局 14 处 · 2006 年受访）</div>
-        </div>
-
-        <!-- 2007公安部复函 + 2008不予公开告知书 -->
-        <div id="c16b-docs" class="docs-duo">
-          <div id="doc-2007" class="photo-frame" style="background:#e9e1d0; opacity:0;">
-            <div class="photo-inner contain" style="height:calc(100% - 62px);" data-layout-allow-overflow>
-              <img src="assets/images/public_security_reply.jpg" alt="2007公安部复函第1页" />
-            </div>
-            <div class="photo-caption" style="font-size:16px; text-align:center;">2007 公安部复函（第 1 页 · “98.8.25 结办”见第 2 页）</div>
-          </div>
-          <div id="doc-2008" class="photo-frame" style="background:#e9e1d0; opacity:0;">
-            <div class="photo-inner contain" style="height:calc(100% - 62px);" data-layout-allow-overflow>
-              <img src="assets/images/info_nondisclosure_notice.jpg" alt="2008政府信息不予公开告知书" />
-            </div>
-            <div class="photo-caption" style="font-size:16px; text-align:center;">2008.05 政府信息不予公开告知书</div>
-          </div>
-        </div>
-
-        <div id="c16b-law" class="corner-chip crimson" style="bottom:14px; left:50%; transform:translateX(-50%); text-align:center;">
-          “结办” ≠ 解除犯罪嫌疑 · 2024 检方当面答复明确
         </div>
 
         <div id="c16b-2013" class="big-metric" style="border-color:rgba(255,90,61,0.85);">
@@ -212,10 +1083,67 @@
       const draw3d = window.CRT3D
         ? window.CRT3D.mount(canvasEl, "ch5-s16b-emailgate", { duration: D, ts: {"hack":22.91,"gmail":33.2,"act2":46.62,"roles":62.43,"rules":79.43,"act3":105.12,"diff":123.93,"act4":154.41,"lss":163.54,"act5":176.83,"docs2008":188.55,"spark2013":214.89} })
         : null;
-      const clockState = { t: 0 };
-      if (draw3d) {
-        tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: function () { draw3d(clockState.t); } }, 0);
+
+      // Deterministic documentary audio waveform for Shot 3 (154.3s - 176.9s)
+      const waveCanvas = q("#s16b-wave-canvas");
+      const waveCtx = waveCanvas ? waveCanvas.getContext("2d") : null;
+      function drawWave(t) {
+        if (!waveCtx) return;
+        const w = waveCanvas.width;
+        const h = waveCanvas.height;
+        waveCtx.clearRect(0, 0, w, h);
+        if (t < 162.5 || t > 177.5) return;
+
+        // Voice energy envelope synced to narration cues (163.5s intro, 169.5s quote 1, 174.9s quote 2)
+        let energy = 0.24;
+        if (t >= 163.5 && t < 169.2) energy = 0.42 + 0.16 * Math.sin((t - 163.5) * 4.2);
+        else if (t >= 169.2 && t < 174.3) energy = 0.88 + 0.12 * Math.sin((t - 169.2) * 7.8);
+        else if (t >= 174.3 && t < 174.85) energy = 0.22;
+        else if (t >= 174.85 && t <= 176.6) energy = 0.96;
+        else if (t > 176.6) energy = 0.15;
+
+        const bars = 46;
+        const gap = 8;
+        const barW = 5;
+        const totalW = bars * barW + (bars - 1) * gap;
+        const startX = (w - totalW) * 0.5;
+        const midY = h * 0.5;
+
+        // Hairline center baseline
+        waveCtx.fillStyle = "rgba(242, 237, 227, 0.16)";
+        waveCtx.fillRect(startX - 18, midY - 0.5, totalW + 36, 1);
+
+        for (let i = 0; i < bars; i++) {
+          const norm = (i / (bars - 1)) * 2 - 1; // -1..1
+          const windowShape = Math.exp(-norm * norm * 2.6);
+          const harmonic =
+            0.46 +
+            0.32 * Math.sin(t * 9.5 + i * 0.72) +
+            0.22 * Math.cos(t * 14.3 - i * 1.15);
+          const amp = Math.max(4, Math.abs(harmonic) * windowShape * energy * (h * 0.86));
+          const x = startX + i * (barW + gap);
+          const isHot = t >= 174.85;
+          waveCtx.fillStyle = isHot
+            ? `rgba(255, 132, 108, ${0.42 + 0.52 * windowShape})`
+            : `rgba(242, 198, 138, ${0.38 + 0.54 * windowShape})`;
+          waveCtx.fillRect(x, midY - amp * 0.5, barW, amp);
+        }
       }
+
+      const clockState = { t: 0 };
+      tl.to(
+        clockState,
+        {
+          t: D,
+          duration: D,
+          ease: "none",
+          onUpdate: function () {
+            if (draw3d) draw3d(clockState.t);
+            drawWave(clockState.t);
+          },
+        },
+        0
+      );
 
       const show = (sel, at, dur = 0.45) => {
         const el = q(sel);
@@ -226,39 +1154,178 @@
         if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
       };
 
-      // Phase pills
+      // Acts 1 & 2 (unchanged)
       show("#b16b-1", 0.35);
-      hide("#b16b-1", 46.47);
-      show("#b16b-2", 46.72);
-      hide("#b16b-2", 104.97);
-      show("#b16b-3", 105.22);
-      hide("#b16b-3", 154.26);
-      show("#b16b-4", 154.51);
-      hide("#b16b-4", 176.68);
-      show("#b16b-5", 176.93);
+      hide("#b16b-1", 46.35);
+      show("#b16b-2", 62.15);
+      hide("#b16b-2", 104.55);
 
-      // Act 1-3 minimal corner badges
+      // Act 2A (46.2s - 62.3s): Full-bleed CRT Night Illustration + Slow Ken Burns + Borderless Cards
+      tl.fromTo(q("#s16b-bg-2a"), { opacity: 0 }, { opacity: 1, duration: 0.65, ease: "power1.inOut" }, 46.2);
+      tl.fromTo(q("#s16b-kb-2a"), { scale: 1.0, x: 0 }, { scale: 1.08, x: -16, duration: 16.4, ease: "none" }, 46.2);
+      show("#s16b-slate-2a", 46.8, 0.55);
+      show("#s16b-note-2a", 53.45, 0.5);
+      show("#s16b-note-2b", 59.15, 0.5);
+      hide("#s16b-slate-2a", 61.55, 0.45);
+      hide("#s16b-note-2a", 61.55, 0.4);
+      hide("#s16b-note-2b", 61.55, 0.4);
+      tl.to(q("#s16b-bg-2a"), { opacity: 0, duration: 0.65, ease: "power1.inOut" }, 61.65);
+
       show("#c16b-hack", 22.91);
-      hide("#c16b-hack", 46.419999999999995);
-      show("#c16b-org", 53.29);
-      hide("#c16b-org", 104.92);
-      show("#c16b-diff", 143.48);
-      hide("#c16b-diff", 154.21);
+      hide("#c16b-hack", 46.35);
+      show("#c16b-org", 62.2);
+      hide("#c16b-org", 104.55);
 
-      // Act 4: Li Shusen
-      show("#c16b-lss", 169.26, 0.45);
-      show("#lss-line1", 169.56, 0.45);
-      show("#lss-line2", 174.75, 0.45);
-      hide("#c16b-lss", 176.58);
+      // =====================================================================
+      // A+B HYBRID DOCUMENTARY CINEMA SEQUENCE (104.6s - 212.6s | 1746-1854s)
+      // =====================================================================
+      tl.fromTo(q("#s16b-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 104.6);
 
-      // Act 5: 2007/2008 Archival Docs + Legal Boundary -> 2013 Spark
-      tl.to(q("#c16b-docs"), { opacity: 1, duration: 0.35 }, 176.93);
-      show("#doc-2007", 177.13, 0.55);
-      show("#doc-2008", 188.55, 0.55);
-      show("#c16b-law", 194.73, 0.45);
-      hide("#c16b-docs", 210.8, 0.45);
-      hide("#c16b-law", 210.8, 0.35);
+      // --- SHOT 1 (104.6s - 133.9s): Live Macro Document Edit ---
+      tl.fromTo(q("#s16b-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 104.6);
+      // Continuous subtle camera glide & push-in across the manuscript
+      tl.fromTo(
+        q("#s16b-manuscript"),
+        { scale: 0.94, y: 24, rotateX: 8.5, rotateY: -3.2, rotateZ: -1.1 },
+        { scale: 1.12, y: -12, rotateX: 3.5, rotateY: 1.2, rotateZ: 0.3, duration: 29.4, ease: "none" },
+        104.6
+      );
+      // 114.86s: "初稿中精准写着：97年3月25日，朱令家属致信北京市公安局长"
+      tl.to(q("#s1-hl-d1"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 115.2);
+      tl.to(q("#s1-hl-d25"), { scaleX: 1, duration: 0.42, ease: "power2.out" }, 115.72);
+      // 121.05s: "97年5月上书国家领导人"
+      tl.to(q("#s1-hl-may"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, 121.0);
+      // 123.84s: "而在正式定稿中，确切日期被改模糊成了‘97年3月’与‘不久’"
+      tl.to(q("#s1-ver-draft"), { opacity: 0, duration: 0.35 }, 123.85);
+      tl.to(q("#s1-ver-final"), { opacity: 1, duration: 0.45 }, 124.05);
+      tl.to(q("#s1-hl-d1"), { opacity: 0, duration: 0.35 }, 124.2);
+      tl.to(q("#s1-hl-d1-blue"), { scaleX: 1, duration: 0.45, ease: "power2.out" }, 124.3);
+      tl.to(q("#s1-strike-d25"), { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 124.45);
+      tl.to(q("#s1-day25"), { opacity: 0.38, duration: 0.45 }, 124.85);
+      // Replace "97年5月" -> "不久"
+      tl.to(q("#s1-strike-may"), { scaleX: 1, duration: 0.42, ease: "power2.inOut" }, 126.45);
+      tl.to(q("#s1-may97"), { opacity: 0.38, duration: 0.4 }, 126.85);
+      tl.to(q("#s1-rev-soon"), { opacity: 1, maxWidth: 120, duration: 0.5, ease: "power2.out" }, 126.95);
+      // 129.25s: "并添上一句‘事后由于朱令家人广泛讲述，我们才听到’" -> Live typing reveal!
+      const typedEl = q("#s1-typed-mask");
+      const typedFullW = typedEl && typedEl.scrollWidth > 100 ? typedEl.scrollWidth + 6 : 742;
+      tl.to(q("#s1-caret"), { opacity: 1, duration: 0.15 }, 129.25);
+      tl.fromTo(
+        typedEl,
+        { width: 0 },
+        { width: typedFullW, duration: 3.35, ease: "none" },
+        129.3
+      );
+      // Subtle caret blink after typing finishes
+      tl.to(q("#s1-caret"), { opacity: 0, duration: 0.12 }, 133.05);
+      tl.to(q("#s1-caret"), { opacity: 1, duration: 0.12 }, 133.35);
+      // Cross-dissolve out of Shot 1
+      tl.to(q("#s16b-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 133.55);
 
+      // --- SHOT 2 (133.8s - 154.3s): Secret Letter Shock + Focus-Pull Boundary ---
+      tl.fromTo(q("#s16b-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 133.75);
+      tl.fromTo(
+        q("#s16b-s2-photo"),
+        { scale: 1.12, x: 26, y: 12 },
+        { scale: 1.25, x: -24, y: -12, duration: 20.8, ease: "none" },
+        133.75
+      );
+      show("#s16b-s2-quote", 134.5, 0.65);
+      // 143.43s: Cinematic Focus-Pull for objective evidence boundary
+      hide("#s16b-s2-quote", 142.85, 0.5);
+      tl.to(
+        q("#s16b-s2-photo"),
+        { filter: "blur(10px) contrast(1.08) saturate(0.55) brightness(0.36)", duration: 1.15, ease: "power2.inOut" },
+        143.1
+      );
+      tl.fromTo(
+        q("#s16b-s2-boundary"),
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" },
+        143.55
+      );
+      tl.to(q("#s16b-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 153.85);
+
+      // --- SHOT 3 (154.1s - 176.9s): 2006 Li Shusen Office & Live Audio Waveform ---
+      tl.fromTo(q("#s16b-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 154.05);
+      tl.fromTo(
+        q("#s16b-s3-photo"),
+        { scale: 1.04, x: 20, y: 8 },
+        { scale: 1.22, x: -28, y: -14, duration: 23.2, ease: "none" },
+        154.05
+      );
+      // 163.45s: Waveform enters as Li Shusen interview begins
+      tl.fromTo(
+        q("#s16b-s3-wave"),
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" },
+        163.35
+      );
+      // 169.50s & 174.96s: Two borderless documentary quotes synced to narration
+      show("#s16b-s3-attr", 169.25, 0.45);
+      show("#s16b-s3-q1", 169.45, 0.55);
+      show("#s16b-s3-q2", 174.85, 0.45);
+      tl.to(q("#s16b-shot-3"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 176.45);
+
+      // --- SHOT 4 (176.7s - 212.5s): 2007/2008 Archival Paper Rostrum Glide + 2024 Legal Clarification ---
+      tl.fromTo(q("#s16b-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 176.7);
+
+      // Part 4A (176.9s - 188.5s): 2007 MPS Reply Macro Paper Glide
+      tl.fromTo(
+        q("#s16b-sheet-2007"),
+        { opacity: 0, x: -36, y: 42, scale: 0.98, rotateX: 12, rotateY: 5, rotateZ: -2.4 },
+        { opacity: 1, x: 0, y: 20, scale: 1.03, rotateX: 10, rotateY: 4, rotateZ: -1.8, duration: 0.85, ease: "power2.out" },
+        176.85
+      );
+      tl.to(
+        q("#s16b-sheet-2007"),
+        { y: -38, scale: 1.15, rotateX: 6.5, rotateY: 2.2, rotateZ: -0.9, duration: 11.2, ease: "none" },
+        177.7
+      );
+      show("#s16b-note-2007", 177.35, 0.6);
+      show("#s16b-date-1998", 182.25, 0.55);
+
+      // Part 4B (188.5s - 194.7s): 2008 Non-disclosure Notice Paper Slide & Checkbox Macro Zoom
+      tl.to(q("#s16b-sheet-2007"), { opacity: 0, x: -80, duration: 0.7, ease: "power2.inOut" }, 188.35);
+      hide("#s16b-note-2007", 188.25, 0.45);
+
+      tl.fromTo(
+        q("#s16b-sheet-2008"),
+        { opacity: 0, x: 48, y: 36, scale: 0.98, rotateX: 11, rotateY: -4.5, rotateZ: 2.0 },
+        { opacity: 1, x: 0, y: 12, scale: 1.04, rotateX: 9, rotateY: -3.2, rotateZ: 1.3, duration: 0.8, ease: "power2.out" },
+        188.55
+      );
+      // Smooth rostrum push-in onto the checked line & bottom-right official seal
+      tl.to(
+        q("#s16b-sheet-2008"),
+        { y: -64, scale: 1.2, rotateX: 4.5, rotateY: -1.2, rotateZ: 0.4, duration: 5.8, ease: "power1.inOut" },
+        189.35
+      );
+      show("#s16b-note-2008", 188.95, 0.55);
+      tl.to(q("#s16b-check-hl"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 190.45);
+      tl.fromTo(q("#s16b-seal-ring"), { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 192.1);
+
+      // Part 4C (194.7s - 212.5s): Focus-Pull to 2024 Legal Clarification
+      hide("#s16b-note-2008", 194.45, 0.45);
+      tl.to(
+        q("#s16b-s4-rostrum"),
+        { filter: "blur(9px)", duration: 1.05, ease: "power2.inOut" },
+        194.6
+      );
+      tl.to(q("#s16b-s4-veil"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 194.6);
+      tl.fromTo(
+        q("#s16b-s4-legal"),
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" },
+        194.85
+      );
+      show("#s16b-legal-sub", 199.3, 0.55);
+      show("#s16b-legal-pair", 205.55, 0.6);
+
+      // Dissolve cleanly out of cinema stage back to dark vault for 2013 Spark (214.89s)
+      tl.to(q("#s16b-doc-stage"), { opacity: 0, duration: 1.05, ease: "power1.inOut" }, 211.2);
+
+      // 2013 Spring Spark (unchanged)
       show("#c16b-2013", 214.89, 0.55);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));

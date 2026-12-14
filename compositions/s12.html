@@ -6,107 +6,768 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #080a0d;
+      background: #06090e;
     }
 
-    [data-composition-id="s12"] .s12-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Compact Header (74px, matches S06/S08 language) */
-    [data-composition-id="s12"] .s12-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 14px;
-      height: 74px;
-      flex-shrink: 0;
-    }
-
-    [data-composition-id="s12"] .s12-status-wrap {
-      position: relative;
-      width: 420px;
-      height: 48px;
-    }
-
-    [data-composition-id="s12"] .s12-status-pill {
+    /* =====================================================================
+       A+B HYBRID DOCUMENTARY CINEMA STAGE (loc 3.15s - 59.23s | 17:43-18:39)
+       Zero PPT boxes, zero frames, pure Chinese, continuous filmic motion
+       ===================================================================== */
+    [data-composition-id="s12"] .doc-film-stage {
       position: absolute;
-      right: 0;
-      bottom: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
-      font-family: var(--font-sans);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      background: rgba(12, 17, 25, 0.92);
-      border: 1px solid rgba(240, 164, 77, 0.58);
-      color: #f6c98e;
-      white-space: nowrap;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 22;
       opacity: 0;
-      visibility: hidden;
+      overflow: hidden;
+      pointer-events: none;
     }
-    [data-composition-id="s12"] .s12-status-pill.crimson {
-      border-color: rgba(232, 92, 68, 0.78);
-      background: rgba(58, 16, 12, 0.9);
-      color: #ff9c8a;
-      box-shadow: 0 0 24px rgba(200, 75, 49, 0.22);
-    }
-    [data-composition-id="s12"] .s12-status-pill.blue {
-      border-color: rgba(88, 158, 224, 0.7);
-      background: rgba(14, 28, 44, 0.92);
-      color: #9ed0ff;
-    }
-    [data-composition-id="s12"] .s12-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* Main 1752 x 720 Stage strictly above bottom captions */
-    [data-composition-id="s12"] .s12-stage {
-      position: relative;
-      width: 1752px;
-      height: 720px;
-      flex-shrink: 0;
-      background: linear-gradient(180deg, rgba(13, 18, 26, 0.96) 0%, rgba(9, 13, 19, 0.98) 100%);
-      border: 1px solid rgba(242, 237, 227, 0.22);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+    [data-composition-id="s12"] .film-shot {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
       overflow: hidden;
     }
-
-    [data-composition-id="s12"] .s12-svg {
+    [data-composition-id="s12"] .film-tag {
       position: absolute;
-      inset: 0;
-      width: 1752px;
-      height: 720px;
-      display: block;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.66);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 14;
+    }
+    [data-composition-id="s12"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.88);
     }
 
-    /* Subtle Black-Hole Ending Vignette Overlay inside Stage */
-    [data-composition-id="s12"] .s12-void-vignette {
+    /* ---------------------------------------------------------------------
+       SHOT 1 (3.15s - 13.05s): Dorm Corridor Slow-Push + Focus-Pull Axioms
+       --------------------------------------------------------------------- */
+    [data-composition-id="s12"] .s1-photo-wrap {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 46% 68% at 47% 54%, rgba(200, 75, 49, 0.1) 0%, rgba(5, 7, 11, 0.34) 68%, rgba(4, 6, 10, 0.64) 100%);
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s12"] .s1-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: 42% 48%;
+      filter: contrast(1.06) saturate(0.84) brightness(0.76);
+    }
+    [data-composition-id="s12"] .s1-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 44%, rgba(6, 9, 14, 0.24) 0%, rgba(5, 8, 13, 0.84) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.56) 0%, rgba(6, 9, 14, 0.14) 38%, rgba(6, 9, 14, 0.92) 100%);
       pointer-events: none;
+    }
+    [data-composition-id="s12"] .s1-axiom-stage {
+      position: absolute;
+      left: 50%;
+      top: 43%;
+      transform: translate(-50%, -50%);
+      width: 1280px;
+      text-align: center;
+      z-index: 10;
+    }
+    [data-composition-id="s12"] .s1-axiom-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.28em;
+      color: #f0a44d;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s1-axiom-title {
+      font-family: var(--font-serif);
+      font-size: 70px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.11em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s1-axiom-rule {
+      width: 180px;
+      height: 1.5px;
+      margin: 24px auto 0;
+      background: linear-gradient(90deg, transparent, rgba(240, 164, 77, 0.8), transparent);
+      transform-origin: center center;
+      transform: scaleX(0);
+    }
+
+    [data-composition-id="s12"] .s1-nine-stage {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: 1300px;
+      text-align: center;
+      opacity: 0;
+      z-index: 11;
+    }
+    [data-composition-id="s12"] .s1-nine-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.26em;
+      color: rgba(255, 146, 122, 0.9);
+      margin-bottom: 16px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s12"] .s1-nine-headline {
+      font-family: var(--font-serif);
+      font-size: 68px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.1em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s12"] .s1-nine-accent {
+      color: #ff7e66;
+    }
+    [data-composition-id="s12"] .s1-nine-sub {
+      margin-top: 16px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: rgba(214, 223, 236, 0.88);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+    }
+    /* Minimal borderless hairline 9-day scrub bar */
+    [data-composition-id="s12"] .s1-scrub-wrap {
+      margin: 42px auto 0;
+      width: 780px;
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s1-scrub-dates {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      color: rgba(242, 237, 227, 0.84);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s12"] .s1-scrub-mid {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      color: #ff8c73;
+    }
+    [data-composition-id="s12"] .s1-scrub-track {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background: rgba(242, 237, 227, 0.18);
+    }
+    [data-composition-id="s12"] .s1-scrub-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #f0a44d 0%, #e0563c 55%, #6ba8e5 100%);
+      box-shadow: 0 0 14px rgba(224, 86, 60, 0.65);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* ---------------------------------------------------------------------
+       SHOT 2 (12.60s - 27.30s): Night Office Phone + Reporting Chain + Wave
+       --------------------------------------------------------------------- */
+    [data-composition-id="s12"] .s2-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: 72% 58%;
+      filter: contrast(1.06) saturate(0.8) brightness(0.74);
+    }
+    [data-composition-id="s12"] .s2-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.88) 0%, rgba(6, 9, 14, 0.66) 46%, rgba(6, 9, 14, 0.24) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.52) 0%, rgba(6, 9, 14, 0.08) 38%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s2-editorial {
+      position: absolute;
+      left: 112px;
+      top: 148px;
+      width: 780px;
+      z-index: 10;
+    }
+    [data-composition-id="s12"] .s2-date-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.2em;
+      color: #f0a44d;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s2-headline {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+      text-shadow: 0 5px 28px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    /* Borderless vertical progression rail */
+    [data-composition-id="s12"] .s2-chain {
+      position: relative;
+      margin-top: 44px;
+      padding-left: 34px;
+    }
+    [data-composition-id="s12"] .s2-rail {
+      position: absolute;
+      left: 5px;
+      top: 17px;
+      bottom: 62px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(240, 164, 77, 0.78) 0%, rgba(217, 83, 58, 0.85) 100%);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+    [data-composition-id="s12"] .s2-step {
+      position: relative;
+      margin-bottom: 34px;
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s2-step:last-child {
+      margin-bottom: 0;
+    }
+    [data-composition-id="s12"] .s2-step-dot {
+      position: absolute;
+      left: -34px;
+      top: 11px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f0a44d;
+      box-shadow: 0 0 14px rgba(240, 164, 77, 0.82);
+    }
+    [data-composition-id="s12"] .s2-step-dot.crimson {
+      background: #e8563c;
+      box-shadow: 0 0 16px rgba(232, 86, 60, 0.92);
+    }
+    [data-composition-id="s12"] .s2-step-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: #f6f1e7;
+      letter-spacing: 0.05em;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s12"] .s2-step-title.crimson {
+      color: #ff9c87;
+    }
+    [data-composition-id="s12"] .s2-step-sub {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.5;
+      color: rgba(210, 220, 234, 0.84);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s12"] .s2-source-note {
+      margin-top: 26px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: rgba(182, 194, 212, 0.72);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
       opacity: 0;
     }
 
-    /* Minimal Footer strictly above subtitle safe zone */
-    [data-composition-id="s12"] .s12-footer {
+    /* Deterministic Night Call Waveform (bottom-center above subtitle safe zone) */
+    [data-composition-id="s12"] .s2-wave-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 206px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      z-index: 12;
+    }
+    [data-composition-id="s12"] #s12-wave-canvas {
+      display: block;
+      width: 680px;
+      height: 70px;
+    }
+    [data-composition-id="s12"] .s2-wave-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      color: rgba(242, 237, 227, 0.72);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s12"] .s2-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.9);
+    }
+
+    /* ---------------------------------------------------------------------
+       SHOT 3 (26.90s - 44.65s): Live Macro Archival Record Edit & Stamp
+       --------------------------------------------------------------------- */
+    [data-composition-id="s12"] .s3-ambience {
+      position: absolute;
+      inset: -40px;
+      background: url("assets/images/s12_dorm114_corridor.jpg") center/cover no-repeat;
+      filter: blur(18px) brightness(0.24) saturate(0.7);
+      transform: scale(1.08);
+    }
+    [data-composition-id="s12"] .s3-lamp-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 62% 54% at 50% 45%,
+        rgba(245, 212, 162, 0.16) 0%,
+        rgba(22, 32, 48, 0.24) 48%,
+        rgba(4, 7, 11, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s3-camera-rig {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+      padding-bottom: 72px;
+    }
+    [data-composition-id="s12"] .s3-manuscript {
+      position: relative;
+      width: 1240px;
+      padding: 62px 84px 70px;
+      background: linear-gradient(155deg, #efe8da 0%, #e4dac6 52%, #d8ccb3 100%);
+      color: #1c2026;
+      box-shadow:
+        0 46px 120px rgba(0, 0, 0, 0.86),
+        0 12px 32px rgba(0, 0, 0, 0.55),
+        inset 0 0 90px rgba(82, 62, 34, 0.14);
+      transform-origin: 50% 48%;
+      overflow: hidden;
+    }
+    [data-composition-id="s12"] .s3-manuscript::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 69px,
+        rgba(32, 38, 48, 0.055) 70px
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s3-paper-light {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 66% 52% at 52% 46%,
+        rgba(255, 248, 232, 0.24) 0%,
+        rgba(20, 16, 10, 0.04) 54%,
+        rgba(12, 10, 8, 0.36) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s3-doc-meta {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(28, 32, 38, 0.18);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      color: #5c5346;
+    }
+    [data-composition-id="s12"] .s3-ver-wrap {
+      position: relative;
+      height: 26px;
+      min-width: 280px;
+      text-align: right;
+    }
+    [data-composition-id="s12"] .s3-ver-req,
+    [data-composition-id="s12"] .s3-ver-refuse {
+      position: absolute;
+      right: 0;
+      top: 0;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    [data-composition-id="s12"] .s3-ver-req {
+      color: #1f568d;
+    }
+    [data-composition-id="s12"] .s3-ver-refuse {
+      color: #a8331e;
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s3-context-line {
+      position: relative;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.8;
+      color: rgba(28, 32, 38, 0.34);
+      user-select: none;
+    }
+    [data-composition-id="s12"] .s3-focus-block {
+      position: relative;
+      margin: 22px 0 18px;
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.92;
+      color: #171a20;
+      letter-spacing: 0.03em;
+    }
+    [data-composition-id="s12"] .s3-token {
+      position: relative;
+      display: inline-block;
+      padding: 0 5px;
+    }
+    [data-composition-id="s12"] .s3-hl {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 14%;
+      bottom: 12%;
+      background: rgba(212, 68, 42, 0.25);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 0;
+      border-radius: 2px;
+    }
+    [data-composition-id="s12"] .s3-hl.blue {
+      background: rgba(45, 118, 196, 0.22);
+    }
+    [data-composition-id="s12"] .s3-token-txt {
+      position: relative;
+      z-index: 1;
+    }
+    [data-composition-id="s12"] .s3-strike {
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 52%;
+      height: 3.5px;
+      background: #c63522;
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 2;
+    }
+    [data-composition-id="s12"] .s3-reply-label {
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      color: #6b5240;
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s3-insert-row {
+      position: relative;
       margin-top: 8px;
-      height: 24px;
-      font-size: 15px;
-      color: #a6b4c8;
-      flex-shrink: 0;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-serif);
+      font-size: 35px;
+      font-weight: 700;
+    }
+    [data-composition-id="s12"] .s3-typed-mask {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 0;
+      color: #8f2d1c;
+      background: rgba(212, 68, 42, 0.11);
+      padding: 2px 0;
+      border-bottom: 2px solid rgba(168, 51, 30, 0.55);
+    }
+    [data-composition-id="s12"] .s3-caret {
+      display: inline-block;
+      width: 3px;
+      height: 38px;
+      background: #a8331e;
+      margin-left: 3px;
+      opacity: 0;
+      vertical-align: middle;
+    }
+    /* Authentic red archival ink stamp pressed directly on parchment */
+    [data-composition-id="s12"] .s3-ink-stamp {
+      position: absolute;
+      right: 78px;
+      bottom: 44px;
+      padding: 10px 26px;
+      border: 4px solid rgba(186, 42, 26, 0.88);
+      color: rgba(186, 42, 26, 0.9);
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      padding-right: 18px;
+      background: rgba(186, 42, 26, 0.05);
+      box-shadow: inset 0 0 0 1.5px rgba(186, 42, 26, 0.42);
+      transform: rotate(-7deg);
+      opacity: 0;
+      z-index: 6;
+    }
+    [data-composition-id="s12"] .s3-edge-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 78% 72% at 50% 47%,
+        rgba(6, 9, 14, 0) 44%,
+        rgba(6, 9, 14, 0.64) 84%,
+        rgba(4, 6, 10, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* ---------------------------------------------------------------------
+       SHOT 4 (44.25s - 59.23s): 2013 Police Statement Rostrum Glide + Finale
+       --------------------------------------------------------------------- */
+    [data-composition-id="s12"] .s4-desk-bg {
+      position: absolute;
+      inset: -30px;
+      background: url("assets/images/s15_case_archive_1995.jpg") center/cover no-repeat;
+      filter: blur(22px) brightness(0.22) saturate(0.6);
+      transform: scale(1.08);
+    }
+    [data-composition-id="s12"] .s4-desk-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 52% 62% at 36% 46%,
+        rgba(246, 214, 165, 0.14) 0%,
+        rgba(12, 16, 24, 0.36) 52%,
+        rgba(4, 6, 10, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s4-rostrum {
+      position: absolute;
+      inset: 0;
+      perspective: 1500px;
+      overflow: hidden;
+    }
+    /* Unframed 2013 Beijing Police Official Statement (662x824 -> 608x757) */
+    [data-composition-id="s12"] .s4-sheet-police {
+      position: absolute;
+      left: 204px;
+      top: 96px;
+      width: 608px;
+      height: 757px;
+      transform-origin: 50% 28%;
+      opacity: 0;
+      box-shadow:
+        0 42px 110px rgba(0, 0, 0, 0.9),
+        0 10px 28px rgba(0, 0, 0, 0.66);
+    }
+    [data-composition-id="s12"] .s4-sheet-police img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      filter: sepia(0.14) contrast(1.08) brightness(0.95);
+    }
+    [data-composition-id="s12"] .s4-paper-sheen {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 72% 52% at 50% 34%,
+        rgba(255, 246, 224, 0.14) 0%,
+        rgba(10, 12, 16, 0.04) 55%,
+        rgba(5, 7, 10, 0.34) 100%
+      );
+      pointer-events: none;
+    }
+    /* Precision percentage-locked highlights inside archival sheet */
+    [data-composition-id="s12"] .s4-hl-diag {
+      position: absolute;
+      left: 35.0%;
+      top: 17.8%;
+      width: 58.6%;
+      height: 3.6%;
+      background: rgba(45, 118, 196, 0.24);
+      border-bottom: 2px solid rgba(36, 98, 168, 0.72);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s4-hl-may5 {
+      position: absolute;
+      left: 4.2%;
+      top: 21.9%;
+      width: 67.2%;
+      height: 3.8%;
+      background: linear-gradient(90deg, rgba(217, 65, 42, 0.34), rgba(217, 65, 42, 0.22));
+      border-bottom: 2.5px solid rgba(208, 48, 28, 0.88);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s4-hl-case {
+      position: absolute;
+      left: 65.8%;
+      top: 25.8%;
+      width: 21.6%;
+      height: 3.7%;
+      background: linear-gradient(90deg, rgba(217, 65, 42, 0.32), rgba(217, 65, 42, 0.2));
+      border-bottom: 2.5px solid rgba(208, 48, 28, 0.86);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* Borderless Right-Side Documentary Editorial Column */
+    [data-composition-id="s12"] .s4-note-col {
+      position: absolute;
+      left: 960px;
+      right: 120px;
+      top: 212px;
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s4-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: #f0a44d;
+      margin-bottom: 14px;
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s4-title {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.36;
+      color: #f7f2e8;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.92);
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s4-milestone {
+      margin-top: 34px;
+      opacity: 0;
+    }
+    [data-composition-id="s12"] .s4-date-big {
+      font-family: var(--font-mono);
+      font-size: 58px;
+      font-weight: 700;
+      color: #ff8269;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.92);
+    }
+    [data-composition-id="s12"] .s4-date-big.blue {
+      font-size: 48px;
+      color: #9ecaff;
+    }
+    [data-composition-id="s12"] .s4-desc {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      line-height: 1.6;
+      color: rgba(214, 223, 236, 0.9);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+    }
+    [data-composition-id="s12"] .s4-divider {
+      width: 88px;
+      height: 1px;
+      background: rgba(242, 237, 227, 0.28);
+      margin: 28px 0 24px;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* Part 4B: Focus-Pulled Dark Void Finale (52.0s - 59.23s) */
+    [data-composition-id="s12"] .s4-dark-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 74% 64% at 50% 45%, rgba(5, 8, 13, 0.76) 0%, rgba(3, 5, 9, 0.92) 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    [data-composition-id="s12"] .s4-finale-stage {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: 1320px;
+      text-align: center;
+      opacity: 0;
+      z-index: 12;
+    }
+    [data-composition-id="s12"] .s4-finale-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.24em;
+      color: rgba(255, 146, 122, 0.9);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s12"] .s4-finale-main {
+      font-family: var(--font-serif);
+      font-size: 66px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.1em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s12"] .s4-finale-rule {
+      width: 160px;
+      height: 1.5px;
+      margin: 26px auto 22px;
+      background: linear-gradient(90deg, transparent, rgba(229, 88, 61, 0.85), transparent);
+      transform-origin: center center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s12"] .s4-finale-sub {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      color: rgba(214, 223, 236, 0.88);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+      opacity: 0;
     }
   </style>
 
@@ -120,554 +781,175 @@
         <div class="chapter-sub">1995.04.28 — 05.07 · 报案、失窃与制度漏洞</div>
       </div>
 
-      <div class="content-zone s12-wrap">
-        <!-- Top Compact Header -->
-        <div class="s12-header s12-chrome">
-          <div>
-            <div class="kicker" style="margin-bottom:4px; color:#e86b52;">黄金取证窗口 · 1995.04.28 — 05.07</div>
-            <div class="card-h2" style="margin-bottom:0; font-size:32px;">九天真空：现场冷却与报案滞后</div>
+      <!-- ================================================================
+           A+B HYBRID DOCUMENTARY CINEMA STAGE (3.15s - 59.23s | 17:43-18:39)
+           ================================================================ -->
+      <div id="s12-doc-stage" class="doc-film-stage" data-layout-ignore>
+
+        <!-- SHOT 1 (3.15s - 13.05s): Dorm Corridor Slow-Push + Focus-Pull -->
+        <div id="s12-shot-1" class="film-shot">
+          <div class="s1-photo-wrap">
+            <img id="s12-s1-photo" class="s1-photo" src="assets/images/s12_dorm114_corridor.jpg" alt="1995年高校宿舍昏暗走廊情景示意" />
           </div>
-          <div class="s12-status-wrap">
-            <div class="s12-status-pill s12-st-1"><span class="s12-dot"></span>刑侦黄金窗口 · 9 天</div>
-            <div class="s12-status-pill s12-st-2"><span class="s12-dot"></span>04.28 晚 · 报案停在校内</div>
-            <div class="s12-status-pill crimson s12-st-3"><span class="s12-dot"></span>114 宿舍 · 未予封存</div>
-            <div class="s12-status-pill blue s12-st-4"><span class="s12-dot"></span>05.05 — 05.07 · 市局正式立案</div>
-            <div class="s12-status-pill crimson s12-st-5"><span class="s12-dot"></span>五一真空带 · 现场已冷</div>
+          <div class="s1-scrim"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1995.04.28 — 05.07 · 刑侦黄金窗口审视 · 情景示意</span>
+          </div>
+
+          <div id="s12-s1-axiom" class="s1-axiom-stage">
+            <div id="s12-s1-kicker" class="s1-axiom-kicker">刑侦铁律</div>
+            <div id="s12-s1-title" class="s1-axiom-title">时间越长，现场越冷</div>
+            <div id="s12-s1-rule" class="s1-axiom-rule"></div>
+          </div>
+
+          <div id="s12-s1-nine" class="s1-nine-stage">
+            <div class="s1-nine-kicker">最致命的伤痕</div>
+            <div class="s1-nine-headline">确诊后的<span class="s1-nine-accent">九天</span></div>
+            <div class="s1-nine-sub">从口头确诊到正式立案，整整九天未予封存</div>
+            <div id="s12-s1-scrub" class="s1-scrub-wrap">
+              <div class="s1-scrub-dates">
+                <span>1995.04.28 · 确诊</span>
+                <span class="s1-scrub-mid">黄金取证窗口持续冷却</span>
+                <span>1995.05.07 · 立案</span>
+              </div>
+              <div class="s1-scrub-track">
+                <div id="s12-s1-fill" class="s1-scrub-fill"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Main 1752 x 720 Graphic Stage -->
-        <div class="s12-stage s12-chrome">
-          <svg
-            class="s12-svg"
-            viewBox="0 0 1752 720"
-            preserveAspectRatio="xMidYMid meet"
-            role="img"
-            aria-label="1995年4月28日至5月7日朱令案确诊后九天未封存真空期与报案滞后图谱"
-          >
-            <defs>
-              <!-- Thermal vertical bar gradient (Hot -> Cold) -->
-              <linearGradient id="s12-therm-bar" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ff6b45" />
-                <stop offset="42%" stop-color="#e6953e" />
-                <stop offset="76%" stop-color="#6b8db3" />
-                <stop offset="100%" stop-color="#3c6ea3" />
-              </linearGradient>
+        <!-- SHOT 2 (12.60s - 27.30s): Night Office Phone + Reporting Chain + Waveform -->
+        <div id="s12-shot-2" class="film-shot">
+          <img id="s12-s2-photo" class="s2-photo" src="assets/images/s12_night_phone_desk.jpg" alt="1995年深夜办公桌与座机电话情景示意" />
+          <div class="s2-scrim"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1995.04.28 晚 · 校内报案链条 · 情景示意</span>
+          </div>
 
-              <!-- Thermal decay stroke gradient (Horizontal Hot -> Cold) -->
-              <linearGradient id="s12-curve-grad" x1="205" y1="0" x2="1591" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ff744d" />
-                <stop offset="14%" stop-color="#f09242" />
-                <stop offset="34%" stop-color="#d85848" />
-                <stop offset="62%" stop-color="#6e86b0" />
-                <stop offset="100%" stop-color="#4e8fd1" />
-              </linearGradient>
+          <div class="s2-editorial">
+            <div id="s12-s2-kicker" class="s2-date-kicker">1995.04.28 晚 · 拿到口头确诊结果</div>
+            <div id="s12-s2-headline" class="s2-headline">家属连夜通过校内渠道报案</div>
 
-              <!-- Thermal under-curve area gradient -->
-              <linearGradient id="s12-area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#e8623f" stop-opacity="0.28" />
-                <stop offset="55%" stop-color="#9e4d54" stop-opacity="0.12" />
-                <stop offset="100%" stop-color="#3a75b5" stop-opacity="0.02" />
-              </linearGradient>
+            <div class="s2-chain">
+              <div id="s12-s2-rail" class="s2-rail"></div>
 
-              <!-- Vacuum red band vertical gradient -->
-              <linearGradient id="s12-vac-band" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#c84b31" stop-opacity="0.22" />
-                <stop offset="50%" stop-color="#c84b31" stop-opacity="0.14" />
-                <stop offset="100%" stop-color="#c84b31" stop-opacity="0.06" />
-              </linearGradient>
+              <div id="s12-s2-step1" class="s2-step">
+                <span class="s2-step-dot"></span>
+                <div class="s2-step-title">朱令舅妈（同为清华教师）</div>
+                <div class="s2-step-sub">当晚得知化验口头结果后，第一时间联系校方</div>
+              </div>
 
-              <!-- Diagonal crimson hazard stripe pattern for unsealed May Day void -->
-              <pattern id="s12-red-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="14" stroke="#e0533c" stroke-width="5" stroke-opacity="0.28" />
-              </pattern>
+              <div id="s12-s2-step2" class="s2-step">
+                <span class="s2-step-dot"></span>
+                <div class="s2-step-title">化学系副系主任 · 薛芳渝</div>
+                <div class="s2-step-sub">接报后向校领导请示情况</div>
+              </div>
 
-              <!-- Yellow seal tape diagonal stripe pattern -->
-              <pattern id="s12-yellow-stripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-                <line x1="0" y1="0" x2="0" y2="16" stroke="#18140d" stroke-width="6" stroke-opacity="0.22" />
-              </pattern>
+              <div id="s12-s2-step3" class="s2-step">
+                <span class="s2-step-dot crimson"></span>
+                <div class="s2-step-title crimson">校领导 → 校保卫处</div>
+                <div class="s2-step-sub">报案流程至此止步于校内，当晚未移交市公安局</div>
+              </div>
+            </div>
 
-              <!-- Glow filters -->
-              <filter id="s12-glow-hot" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3.5" result="b" />
-                <feMerge>
-                  <feMergeNode in="b" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-              <filter id="s12-glow-red" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="5" result="b" />
-                <feMerge>
-                  <feMergeNode in="b" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
+            <div id="s12-s2-src" class="s2-source-note">档案依据：《新民周刊》报道</div>
+          </div>
 
-              <!-- Clip paths for dynamic reveals -->
-              <clipPath id="s12-clip-area">
-                <rect class="s12-clip-area-rect" x="205" y="64" width="0" height="172" />
-              </clipPath>
-              <clipPath id="s12-clip-seal">
-                <rect class="s12-clip-seal-rect" x="436" y="602" width="0" height="72" />
-              </clipPath>
-              <clipPath id="s12-clip-vac">
-                <rect class="s12-clip-vac-rect" x="436" y="56" width="0" height="378" />
-              </clipPath>
-            </defs>
-
-            <!-- =========================================================
-                 BACKGROUND COLUMN GUIDES (10 days: x=128..1668, 154px/day)
-                 ========================================================= -->
-            <g stroke="rgba(242,237,227,0.055)" stroke-width="1">
-              <line x1="282" y1="56" x2="282" y2="434" />
-              <line x1="436" y1="56" x2="436" y2="434" />
-              <line x1="590" y1="56" x2="590" y2="434" />
-              <line x1="744" y1="56" x2="744" y2="434" />
-              <line x1="898" y1="56" x2="898" y2="434" />
-              <line x1="1052" y1="56" x2="1052" y2="434" />
-              <line x1="1206" y1="56" x2="1206" y2="434" />
-              <line x1="1360" y1="56" x2="1360" y2="434" />
-              <line x1="1514" y1="56" x2="1514" y2="434" />
-            </g>
-
-            <!-- =========================================================
-                 VACUUM ZONE BACKDROP (04.30 — 05.04 · x: 436..1206)
-                 Reveals dramatically when seal is refused at 41.2s
-                 ========================================================= -->
-            <g class="s12-vac-backdrop" clip-path="url(#s12-clip-vac)">
-              <rect x="436" y="58" width="770" height="374" fill="url(#s12-vac-band)" />
-              <rect x="436" y="58" width="770" height="374" fill="url(#s12-red-stripes)" />
-              <line x1="436" y1="58" x2="436" y2="432" stroke="#e8583c" stroke-width="2" stroke-dasharray="6 5" opacity="0.85" />
-              <line x1="1206" y1="58" x2="1206" y2="432" stroke="#e8583c" stroke-width="2" stroke-dasharray="6 5" opacity="0.85" />
-            </g>
-
-            <!-- =========================================================
-                 BAND A: FORENSIC SCENE "WARMTH" DECAY METER (y: 26..234)
-                 ========================================================= -->
-            <!-- Section label + live deterministic Day/Hour counter -->
-            <text x="128" y="42" fill="#b4c0d1" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">
-              刑侦铁律 · 现场“余温”定性衰减
-            </text>
-
-            <!-- Live Day Counter Pill (top-right of Band A) -->
-            <g class="s12-meter-readout" opacity="0">
-              <rect x="1282" y="18" width="386" height="36" rx="2" fill="rgba(10,14,21,0.92)" stroke="rgba(242,237,227,0.22)" stroke-width="1" />
-              <text class="s12-day-num" x="1302" y="42" fill="#f0a44d" font-family="ArchiveMono, ArchiveSans, monospace" font-size="19" font-weight="700">DAY 00 / 09</text>
-              <line x1="1444" y1="26" x2="1444" y2="46" stroke="rgba(242,237,227,0.22)" stroke-width="1" />
-              <text class="s12-temp-txt" x="1462" y="42" fill="#ff987d" font-family="ArchiveSans, sans-serif" font-size="17" font-weight="700">黄金窗口开启</text>
-            </g>
-
-            <!-- Thermal Vertical Scale Bar (Left of Band A) -->
-            <g class="s12-therm-scale" opacity="0.35">
-              <rect x="104" y="68" width="8" height="162" rx="4" fill="url(#s12-therm-bar)" />
-              <text x="94" y="78" text-anchor="end" fill="#ff896b" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700">热</text>
-              <text x="94" y="153" text-anchor="end" fill="#9fb0c7" font-family="ArchiveSans, sans-serif" font-size="14">衰减</text>
-              <text x="94" y="229" text-anchor="end" fill="#7fb9f0" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700">冷</text>
-            </g>
-
-            <!-- Horizontal Reference Lines for Band A -->
-            <g stroke="rgba(242,237,227,0.1)" stroke-width="1">
-              <line x1="128" y1="74" x2="1668" y2="74" stroke-dasharray="4 6" />
-              <line x1="128" y1="150" x2="1668" y2="150" stroke-dasharray="4 6" />
-              <line x1="128" y1="226" x2="1668" y2="226" stroke="rgba(242,237,227,0.22)" />
-            </g>
-
-            <!-- Ghost reference slope (appears at 5.5s on "时间越长，现场越冷") -->
-            <path
-              class="s12-ghost-curve"
-              d="M 205 78 C 460 92 780 185 1591 224"
-              fill="none"
-              stroke="rgba(166,184,210,0.26)"
-              stroke-width="2"
-              stroke-dasharray="6 8"
-              opacity="0"
-            />
-
-            <!-- Under-curve translucent area fill -->
-            <path
-              clip-path="url(#s12-clip-area)"
-              d="M 205 78 C 265 80 315 84 359 94 C 425 110 462 142 513 162 C 578 186 624 195 667 202 C 745 212 860 216 975 218 C 1075 220 1185 221 1283 222 C 1390 223 1495 224 1591 224 L 1591 226 L 205 226 Z"
-              fill="url(#s12-area-grad)"
-            />
-
-            <!-- Active Thermal Decay Curve Segments -->
-            <!-- Seg 1: 04.28 -> 04.29 (Still Warm) -->
-            <path
-              class="s12-cseg s12-cseg-1"
-              d="M 205 78 C 265 80 315 84 359 94"
-              fill="none"
-              stroke="url(#s12-curve-grad)"
-              stroke-width="5"
-              stroke-linecap="round"
-              filter="url(#s12-glow-hot)"
-            />
-            <!-- Seg 2: 04.29 -> 05.04 (Steep Plunge across Unsealed Holiday) -->
-            <path
-              class="s12-cseg s12-cseg-2"
-              d="M 359 94 C 425 110 462 142 513 162 C 578 186 624 195 667 202 C 745 212 860 216 975 218 C 1055 219 1100 220 1129 221"
-              fill="none"
-              stroke="url(#s12-curve-grad)"
-              stroke-width="5.5"
-              stroke-linecap="round"
-              filter="url(#s12-glow-hot)"
-            />
-            <!-- Seg 3: 05.04 -> 05.05 (Report to Police) -->
-            <path
-              class="s12-cseg s12-cseg-3"
-              d="M 1129 221 C 1185 221 1235 222 1283 222"
-              fill="none"
-              stroke="url(#s12-curve-grad)"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-            <!-- Seg 4: 05.05 -> 05.07 (Formal Case Filing - Cold) -->
-            <path
-              class="s12-cseg s12-cseg-4"
-              d="M 1283 222 C 1390 223 1495 224 1591 224"
-              fill="none"
-              stroke="url(#s12-curve-grad)"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-
-            <!-- Key Curve Nodes -->
-            <g class="s12-cnode-0" opacity="0">
-              <circle cx="205" cy="78" r="15" fill="rgba(255,116,77,0.26)" />
-              <circle cx="205" cy="78" r="7" fill="#ff744d" stroke="#0c1118" stroke-width="2.5" />
-              <text x="205" y="116" text-anchor="middle" fill="#ffc2ae" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">热现场 · 刚确诊</text>
-            </g>
-
-            <g class="s12-cnode-1" opacity="0">
-              <circle cx="359" cy="94" r="14" fill="rgba(240,146,66,0.28)" />
-              <circle cx="359" cy="94" r="7" fill="#f09242" stroke="#0c1118" stroke-width="2.5" />
-            </g>
-
-            <!-- Steep Plunge Callout in Open Sky above Vacuum Band (x: 560..1120, y: 76..140) -->
-            <g class="s12-plunge-callout" opacity="0">
-              <rect x="616" y="76" width="410" height="62" rx="3" fill="rgba(42,12,10,0.88)" stroke="rgba(232,88,60,0.78)" stroke-width="1.5" />
-              <text x="821" y="103" text-anchor="middle" fill="#ff9682" font-family="ArchiveSerif, serif" font-size="22" font-weight="700" letter-spacing="2">校庆 · 五一无人封存真空带</text>
-              <text x="821" y="127" text-anchor="middle" fill="#d8b9b2" font-family="ArchiveMono, ArchiveSans, monospace" font-size="15">04.30 — 05.04 · 现场迅速变冷</text>
-              <line x1="821" y1="138" x2="821" y2="196" stroke="#e8583c" stroke-width="1.8" stroke-dasharray="4 4" />
-              <polygon points="821,203 815,193 827,193" fill="#e8583c" />
-            </g>
-
-            <g class="s12-cnode-7" opacity="0">
-              <circle cx="1283" cy="222" r="13" fill="rgba(78,143,209,0.28)" />
-              <circle cx="1283" cy="222" r="6.5" fill="#6cb4f5" stroke="#0c1118" stroke-width="2" />
-              <text x="1283" y="198" text-anchor="middle" fill="#9ed0ff" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">市局接报</text>
-            </g>
-
-            <g class="s12-cnode-9" opacity="0">
-              <circle cx="1591" cy="224" r="15" fill="rgba(78,143,209,0.34)" />
-              <circle cx="1591" cy="224" r="7.5" fill="#8cc8ff" stroke="#ffffff" stroke-width="2" />
-              <text x="1591" y="198" text-anchor="middle" fill="#dceeff" font-family="ArchiveSans, sans-serif" font-size="17" font-weight="700">正式立案 · 现场已冷</text>
-            </g>
-
-            <!-- =========================================================
-                 9-DAY SPAN BRACKET (between Band A & Band B, y: 244..264)
-                 ========================================================= -->
-            <g class="s12-span-bracket" opacity="0">
-              <line class="s12-span-line" x1="205" y1="254" x2="1591" y2="254" stroke="#e8684e" stroke-width="2" />
-              <line x1="205" y1="246" x2="205" y2="262" stroke="#e8684e" stroke-width="2.5" />
-              <line x1="1591" y1="246" x2="1591" y2="262" stroke="#e8684e" stroke-width="2.5" />
-              <rect x="724" y="238" width="348" height="30" rx="2" fill="#131924" stroke="rgba(232,104,78,0.65)" stroke-width="1.2" />
-              <text x="898" y="259" text-anchor="middle" fill="#ff9e8a" font-family="ArchiveMono, ArchiveSans, monospace" font-size="16" font-weight="700" letter-spacing="1">
-                确诊至立案 · 整整 9 天（216 小时）
-              </text>
-            </g>
-
-            <!-- =========================================================
-                 BAND B: 10-DAY ARCHIVAL CALENDAR MATRIX (y: 274..426)
-                 Each tile: width=142px, height=148px, centered in 154px col
-                 ========================================================= -->
-            <g class="s12-cal-grid">
-              <!-- D0: 04.28 周五 -->
-              <g class="s12-day s12-day-0" opacity="0.34">
-                <rect class="s12-day-bg" x="134" y="278" width="142" height="148" rx="3" fill="#101620" stroke="rgba(242,237,227,0.2)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="134" y="278" width="142" height="32" rx="2" fill="rgba(240,164,77,0.16)" />
-                <text x="148" y="299" fill="#d9c6b0" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周五</text>
-                <text x="262" y="299" text-anchor="end" fill="#f0a44d" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D0</text>
-                <text x="205" y="356" text-anchor="middle" fill="#f4efe6" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">04.28</text>
-                <rect class="s12-day-tag-bg" x="150" y="378" width="110" height="30" rx="2" fill="rgba(240,164,77,0.18)" stroke="rgba(240,164,77,0.5)" stroke-width="1" />
-                <text x="205" y="399" text-anchor="middle" fill="#ffd294" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">确诊 · 报校</text>
-              </g>
-
-              <!-- D1: 04.29 周六 -->
-              <g class="s12-day s12-day-1" opacity="0.34">
-                <rect class="s12-day-bg" x="288" y="278" width="142" height="148" rx="3" fill="#101620" stroke="rgba(242,237,227,0.2)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="288" y="278" width="142" height="32" rx="2" fill="rgba(232,92,68,0.18)" />
-                <text x="302" y="299" fill="#e6b8ae" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周六</text>
-                <text x="416" y="299" text-anchor="end" fill="#ff8b73" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D1</text>
-                <text x="359" y="356" text-anchor="middle" fill="#f4efe6" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">04.29</text>
-                <rect class="s12-day1-tag-bg" x="304" y="378" width="110" height="30" rx="2" fill="rgba(232,92,68,0.22)" stroke="rgba(232,92,68,0.65)" stroke-width="1" />
-                <text class="s12-day1-tag-txt" x="359" y="399" text-anchor="middle" fill="#ffb0a0" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">请求封存</text>
-              </g>
-
-              <!-- D2: 04.30 周日 (校庆) -->
-              <g class="s12-day s12-day-vac s12-day-2" opacity="0.34">
-                <rect class="s12-day-bg" x="442" y="278" width="142" height="148" rx="3" fill="#141218" stroke="rgba(232,92,68,0.26)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="442" y="278" width="142" height="32" rx="2" fill="rgba(200,75,49,0.22)" />
-                <text x="456" y="299" fill="#e0b0a8" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周日</text>
-                <text x="570" y="299" text-anchor="end" fill="#ff846b" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D2</text>
-                <text x="513" y="356" text-anchor="middle" fill="#f4deda" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">04.30</text>
-                <rect x="458" y="378" width="110" height="30" rx="2" fill="rgba(200,75,49,0.24)" stroke="rgba(232,88,60,0.58)" stroke-width="1" />
-                <text x="513" y="399" text-anchor="middle" fill="#ff9e8c" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">校庆 · 未封</text>
-              </g>
-
-              <!-- D3: 05.01 周一 (五一) -->
-              <g class="s12-day s12-day-vac s12-day-3" opacity="0.34">
-                <rect class="s12-day-bg" x="596" y="278" width="142" height="148" rx="3" fill="#141218" stroke="rgba(232,92,68,0.26)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="596" y="278" width="142" height="32" rx="2" fill="rgba(200,75,49,0.26)" />
-                <text x="610" y="299" fill="#e0b0a8" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周一</text>
-                <text x="724" y="299" text-anchor="end" fill="#ff846b" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D3</text>
-                <text x="667" y="356" text-anchor="middle" fill="#f4deda" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">05.01</text>
-                <rect x="612" y="378" width="110" height="30" rx="2" fill="rgba(200,75,49,0.28)" stroke="rgba(232,88,60,0.65)" stroke-width="1" />
-                <text x="667" y="399" text-anchor="middle" fill="#ff9e8c" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">五一 · 未封</text>
-              </g>
-
-              <!-- D4: 05.02 周二 -->
-              <g class="s12-day s12-day-vac s12-day-4" opacity="0.34">
-                <rect class="s12-day-bg" x="750" y="278" width="142" height="148" rx="3" fill="#141218" stroke="rgba(232,92,68,0.26)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="750" y="278" width="142" height="32" rx="2" fill="rgba(200,75,49,0.26)" />
-                <text x="764" y="299" fill="#e0b0a8" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周二</text>
-                <text x="878" y="299" text-anchor="end" fill="#ff846b" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D4</text>
-                <text x="821" y="356" text-anchor="middle" fill="#f4deda" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">05.02</text>
-                <rect x="766" y="378" width="110" height="30" rx="2" fill="rgba(200,75,49,0.26)" stroke="rgba(232,88,60,0.62)" stroke-width="1" />
-                <text x="821" y="399" text-anchor="middle" fill="#ff9e8c" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">假期 · 未封</text>
-              </g>
-
-              <!-- D5: 05.03 周三 -->
-              <g class="s12-day s12-day-vac s12-day-5" opacity="0.34">
-                <rect class="s12-day-bg" x="904" y="278" width="142" height="148" rx="3" fill="#141218" stroke="rgba(232,92,68,0.26)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="904" y="278" width="142" height="32" rx="2" fill="rgba(200,75,49,0.24)" />
-                <text x="918" y="299" fill="#e0b0a8" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周三</text>
-                <text x="1032" y="299" text-anchor="end" fill="#ff846b" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D5</text>
-                <text x="975" y="356" text-anchor="middle" fill="#f4deda" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">05.03</text>
-                <rect x="920" y="378" width="110" height="30" rx="2" fill="rgba(200,75,49,0.24)" stroke="rgba(232,88,60,0.58)" stroke-width="1" />
-                <text x="975" y="399" text-anchor="middle" fill="#ff9e8c" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">无人封存</text>
-              </g>
-
-              <!-- D6: 05.04 周四 -->
-              <g class="s12-day s12-day-vac s12-day-6" opacity="0.34">
-                <rect class="s12-day-bg" x="1058" y="278" width="142" height="148" rx="3" fill="#141218" stroke="rgba(232,92,68,0.26)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="1058" y="278" width="142" height="32" rx="2" fill="rgba(200,75,49,0.22)" />
-                <text x="1072" y="299" fill="#e0b0a8" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周四</text>
-                <text x="1186" y="299" text-anchor="end" fill="#ff846b" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D6</text>
-                <text x="1129" y="356" text-anchor="middle" fill="#f4deda" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">05.04</text>
-                <rect x="1074" y="378" width="110" height="30" rx="2" fill="rgba(200,75,49,0.22)" stroke="rgba(232,88,60,0.56)" stroke-width="1" />
-                <text x="1129" y="399" text-anchor="middle" fill="#ff9e8c" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">无人封存</text>
-              </g>
-
-              <!-- D7: 05.05 周五 (报市局) -->
-              <g class="s12-day s12-day-7" opacity="0.34">
-                <rect class="s12-day-bg" x="1212" y="278" width="142" height="148" rx="3" fill="#0e1622" stroke="rgba(88,158,224,0.34)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="1212" y="278" width="142" height="32" rx="2" fill="rgba(58,132,204,0.22)" />
-                <text x="1226" y="299" fill="#b4d4f5" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周五</text>
-                <text x="1340" y="299" text-anchor="end" fill="#8cc8ff" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D7</text>
-                <text x="1283" y="356" text-anchor="middle" fill="#edf4fc" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">05.05</text>
-                <rect x="1228" y="378" width="110" height="30" rx="2" fill="rgba(58,132,204,0.24)" stroke="rgba(108,180,245,0.62)" stroke-width="1" />
-                <text x="1283" y="399" text-anchor="middle" fill="#b8ddff" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">报市局</text>
-              </g>
-
-              <!-- D8: 05.06 周六 -->
-              <g class="s12-day s12-day-8" opacity="0.34">
-                <rect class="s12-day-bg" x="1366" y="278" width="142" height="148" rx="3" fill="#0f1520" stroke="rgba(242,237,227,0.18)" stroke-width="1.5" />
-                <rect class="s12-day-hdr" x="1366" y="278" width="142" height="32" rx="2" fill="rgba(120,145,175,0.16)" />
-                <text x="1380" y="299" fill="#a8b8cc" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周六</text>
-                <text x="1494" y="299" text-anchor="end" fill="#9fb0c7" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D8</text>
-                <text x="1437" y="356" text-anchor="middle" fill="#dde4ee" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">05.06</text>
-                <rect x="1382" y="378" width="110" height="30" rx="2" fill="rgba(120,145,175,0.14)" stroke="rgba(159,176,199,0.34)" stroke-width="1" />
-                <text x="1437" y="399" text-anchor="middle" fill="#b5c3d6" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">受理核查</text>
-              </g>
-
-              <!-- D9: 05.07 周日 (正式立案) -->
-              <g class="s12-day s12-day-9" opacity="0.34">
-                <rect class="s12-day-bg" x="1520" y="278" width="142" height="148" rx="3" fill="#0d1a2a" stroke="rgba(108,180,245,0.58)" stroke-width="1.8" />
-                <rect class="s12-day-hdr" x="1520" y="278" width="142" height="32" rx="2" fill="rgba(58,132,204,0.34)" />
-                <text x="1534" y="299" fill="#d4e8ff" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">周日</text>
-                <text x="1648" y="299" text-anchor="end" fill="#a6d6ff" font-family="ArchiveMono, monospace" font-size="14" font-weight="700">D9</text>
-                <text x="1591" y="356" text-anchor="middle" fill="#ffffff" font-family="ArchiveMono, monospace" font-size="33" font-weight="700">05.07</text>
-                <rect x="1536" y="378" width="110" height="30" rx="2" fill="rgba(58,132,204,0.38)" stroke="#8cc8ff" stroke-width="1.2" />
-                <text x="1591" y="399" text-anchor="middle" fill="#ffffff" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">正式立案</text>
-              </g>
-            </g>
-
-            <!-- Divider between Calendar and Bottom Action Tracks -->
-            <line x1="128" y1="450" x2="1668" y2="450" stroke="rgba(242,237,227,0.12)" stroke-width="1" />
-
-            <!-- =========================================================
-                 BAND C · ROW 1: REPORTING CHAIN BOTTLENECK (y: 468..558)
-                 ========================================================= -->
-            <text x="114" y="518" text-anchor="end" fill="#9fb0c7" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700">报案</text>
-            <text x="114" y="538" text-anchor="end" fill="#9fb0c7" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700">链路</text>
-
-            <!-- Node 1: 家属 / 舅妈 -->
-            <g class="s12-pipe-n1" opacity="0.18">
-              <rect x="128" y="476" width="154" height="74" rx="3" fill="rgba(22,26,35,0.92)" stroke="rgba(240,164,77,0.65)" stroke-width="1.5" />
-              <text x="205" y="508" text-anchor="middle" fill="#f6efe5" font-family="ArchiveSans, sans-serif" font-size="21" font-weight="700">家属 · 舅妈</text>
-              <text x="205" y="534" text-anchor="middle" fill="#f0a44d" font-family="ArchiveMono, ArchiveSans, monospace" font-size="14" font-weight="700">04.28 晚</text>
-            </g>
-
-            <!-- Arrow 1->2 -->
-            <g class="s12-pipe-a1" opacity="0">
-              <line x1="286" y1="513" x2="322" y2="513" stroke="#f0a44d" stroke-width="2.5" />
-              <polygon points="328,513 317,507 317,519" fill="#f0a44d" />
-            </g>
-
-            <!-- Node 2: 化学系 -->
-            <g class="s12-pipe-n2" opacity="0.18">
-              <rect x="330" y="476" width="166" height="74" rx="3" fill="rgba(22,26,35,0.92)" stroke="rgba(240,164,77,0.62)" stroke-width="1.5" />
-              <text x="413" y="508" text-anchor="middle" fill="#f6efe5" font-family="ArchiveSans, sans-serif" font-size="21" font-weight="700">化学系</text>
-              <text x="413" y="534" text-anchor="middle" fill="#d9c6b0" font-family="ArchiveSans, sans-serif" font-size="14">副系主任薛芳渝</text>
-            </g>
-
-            <!-- Arrow 2->3 -->
-            <g class="s12-pipe-a2" opacity="0">
-              <line x1="500" y1="513" x2="536" y2="513" stroke="#f0a44d" stroke-width="2.5" />
-              <polygon points="542,513 531,507 531,519" fill="#f0a44d" />
-            </g>
-
-            <!-- Node 3: 校领导 -->
-            <g class="s12-pipe-n3" opacity="0.18">
-              <rect x="544" y="476" width="154" height="74" rx="3" fill="rgba(22,26,35,0.92)" stroke="rgba(240,164,77,0.58)" stroke-width="1.5" />
-              <text x="621" y="508" text-anchor="middle" fill="#f6efe5" font-family="ArchiveSans, sans-serif" font-size="21" font-weight="700">校领导</text>
-              <text x="621" y="534" text-anchor="middle" fill="#d9c6b0" font-family="ArchiveSans, sans-serif" font-size="14">逐级请示</text>
-            </g>
-
-            <!-- Arrow 3->4 -->
-            <g class="s12-pipe-a3" opacity="0">
-              <line x1="702" y1="513" x2="738" y2="513" stroke="#f0a44d" stroke-width="2.5" />
-              <polygon points="744,513 733,507 733,519" fill="#f0a44d" />
-            </g>
-
-            <!-- Node 4: 校保卫处 -->
-            <g class="s12-pipe-n4" opacity="0.18">
-              <rect x="746" y="476" width="174" height="74" rx="3" fill="rgba(34,22,18,0.94)" stroke="rgba(232,104,78,0.72)" stroke-width="1.6" />
-              <text x="833" y="508" text-anchor="middle" fill="#fff0eb" font-family="ArchiveSans, sans-serif" font-size="21" font-weight="700">校保卫处</text>
-              <text x="833" y="534" text-anchor="middle" fill="#ff9e8a" font-family="ArchiveSans, sans-serif" font-size="14" font-weight="700">止步校内</text>
-            </g>
-
-            <!-- Campus Boundary Barrier + 7-Day Delay Bridge (x: 926..1208) -->
-            <g class="s12-campus-wall" opacity="0">
-              <line x1="944" y1="466" x2="944" y2="554" stroke="#e8583c" stroke-width="2.5" stroke-dasharray="6 4" />
-              <rect x="960" y="476" width="230" height="32" rx="2" fill="rgba(54,16,13,0.9)" stroke="rgba(232,88,60,0.78)" stroke-width="1.3" />
-              <text x="1075" y="497" text-anchor="middle" fill="#ff9c8a" font-family="ArchiveSans, sans-serif" font-size="15.5" font-weight="700">校内滞留 · 7 天未报市局</text>
-            </g>
-
-            <!-- Delayed Connection Line to Police (draws cleanly below badge at y=528) -->
-            <g class="s12-pipe-bridge" opacity="0">
-              <line x1="924" y1="528" x2="1200" y2="528" stroke="#6cb4f5" stroke-width="3" stroke-dasharray="8 5" />
-              <polygon points="1210,528 1197,521 1197,535" fill="#6cb4f5" />
-            </g>
-
-            <!-- Node 5: 北京市公安局 (aligned under 05.05) -->
-            <g class="s12-pipe-n5" opacity="0.18">
-              <rect x="1212" y="476" width="196" height="74" rx="3" fill="rgba(14,26,42,0.94)" stroke="rgba(108,180,245,0.68)" stroke-width="1.6" />
-              <text x="1310" y="508" text-anchor="middle" fill="#edf5ff" font-family="ArchiveSans, sans-serif" font-size="21" font-weight="700">北京市公安局</text>
-              <text x="1310" y="534" text-anchor="middle" fill="#8cc8ff" font-family="ArchiveMono, ArchiveSans, monospace" font-size="14" font-weight="700">05.05 正式接报</text>
-            </g>
-
-            <!-- Arrow 5->6 -->
-            <g class="s12-pipe-a5" opacity="0">
-              <line x1="1412" y1="513" x2="1450" y2="513" stroke="#8cc8ff" stroke-width="2.5" />
-              <polygon points="1458,513 1446,507 1446,519" fill="#8cc8ff" />
-            </g>
-
-            <!-- Node 6: 市局 14 处立案 (aligned under 05.07) -->
-            <g class="s12-pipe-n6" opacity="0.18">
-              <rect x="1460" y="476" width="208" height="74" rx="3" fill="rgba(16,34,56,0.96)" stroke="#8cc8ff" stroke-width="1.8" />
-              <text x="1564" y="508" text-anchor="middle" fill="#ffffff" font-family="ArchiveSans, sans-serif" font-size="21" font-weight="700">市局 14 处立案</text>
-              <text x="1564" y="534" text-anchor="middle" fill="#b4dbff" font-family="ArchiveMono, ArchiveSans, monospace" font-size="14" font-weight="700">05.07 正式立案</text>
-            </g>
-
-            <!-- =========================================================
-                 BAND C · ROW 2: ROOM 114 SEAL REQUEST vs REFUSAL (y: 576..692)
-                 ========================================================= -->
-            <text x="114" y="632" text-anchor="end" fill="#9fb0c7" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700">现场</text>
-            <text x="114" y="652" text-anchor="end" fill="#9fb0c7" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700">状态</text>
-
-            <!-- Left Module: Room 114 Door Status Indicator (x: 128..420) -->
-            <g class="s12-room-box" opacity="0.22">
-              <rect class="s12-room-border" x="128" y="596" width="292" height="84" rx="3" fill="rgba(16,20,28,0.94)" stroke="rgba(242,237,227,0.24)" stroke-width="1.6" />
-              <!-- Crisp Minimal Door Icon -->
-              <g transform="translate(152, 612)">
-                <rect x="0" y="0" width="36" height="52" rx="2" fill="none" stroke="#d9c6b0" stroke-width="2.2" />
-                <line class="s12-door-leaf" x1="36" y1="0" x2="22" y2="8" stroke="#d9c6b0" stroke-width="2" />
-                <line class="s12-door-leaf" x1="22" y1="8" x2="22" y2="52" stroke="#d9c6b0" stroke-width="2" />
-                <circle cx="28" cy="30" r="2.5" fill="#f0a44d" />
-              </g>
-              <text x="208" y="630" fill="#f4efe6" font-family="ArchiveSerif, serif" font-size="23" font-weight="700">6 号楼 114 室</text>
-              <text class="s12-room-status-txt" x="208" y="659" fill="#f0a44d" font-family="ArchiveMono, ArchiveSans, monospace" font-size="16" font-weight="700">04.29 晨 · 申请封存</text>
-            </g>
-
-            <!-- Center Module (aligned directly under 04.30-05.04 vacuum: x: 436..1206) -->
-            <!-- Track Frame -->
-            <rect x="436" y="596" width="770" height="84" rx="3" fill="rgba(12,16,23,0.9)" stroke="rgba(242,237,227,0.16)" stroke-width="1.4" />
-
-            <!-- Yellow Seal Tape (extends across during 30.1s..33.8s) -->
-            <g class="s12-seal-tape" clip-path="url(#s12-clip-seal)">
-              <rect x="444" y="608" width="754" height="60" rx="2" fill="#d99a32" />
-              <rect x="444" y="608" width="754" height="60" rx="2" fill="url(#s12-yellow-stripes)" />
-              <text x="821" y="646" text-anchor="middle" fill="#17120a" font-family="ArchiveSans, sans-serif" font-size="22" font-weight="700" letter-spacing="2">
-                家属请求：迁出室友 · 封存 114 宿舍 · 查封化验
-              </text>
-            </g>
-
-            <!-- Refused Red Hazard Bar (replaces/overlays yellow tape at 41.2s) -->
-            <g class="s12-unsealed-bar" opacity="0">
-              <rect x="444" y="608" width="754" height="60" rx="2" fill="rgba(68,17,13,0.94)" stroke="#e8583c" stroke-width="1.8" />
-              <rect x="444" y="608" width="754" height="60" rx="2" fill="url(#s12-red-stripes)" />
-              <text x="572" y="646" text-anchor="middle" fill="#ffaba0" font-family="ArchiveSans, sans-serif" font-size="20" font-weight="700" letter-spacing="1.5">
-                现场敞开 · 无人封存
-              </text>
-              <text x="1074" y="645" text-anchor="middle" fill="#e6b0a6" font-family="ArchiveMono, monospace" font-size="16" font-weight="700">
-                UNSEALED · 04.29—05.05
-              </text>
-            </g>
-
-            <!-- Two Brief Refusal Reason Chips (cleanly above Row 2 frame, zero overlap) -->
-            <g class="s12-reason-1" opacity="0">
-              <rect x="488" y="562" width="174" height="26" rx="2" fill="#231618" stroke="rgba(232,92,68,0.72)" stroke-width="1.2" />
-              <text x="575" y="580" text-anchor="middle" fill="#ffb8ac" font-family="ArchiveSans, sans-serif" font-size="14.5" font-weight="700">理由 ① 校庆不便安排</text>
-            </g>
-            <g class="s12-reason-2" opacity="0">
-              <rect x="974" y="562" width="184" height="26" rx="2" fill="#231618" stroke="rgba(232,92,68,0.72)" stroke-width="1.2" />
-              <text x="1066" y="580" text-anchor="middle" fill="#ffb8ac" font-family="ArchiveSans, sans-serif" font-size="14.5" font-weight="700">理由 ② 女生五一旅游</text>
-            </g>
-
-            <!-- Dramatic Red Archival Stamp: 未予封存 (slams down at 41.2s!) -->
-            <g class="s12-stamp" transform="translate(821, 638)" opacity="0">
-              <g transform="rotate(-4.5)">
-                <rect x="-108" y="-29" width="216" height="58" rx="3" fill="rgba(34,7,6,0.92)" stroke="#eb4b34" stroke-width="3.6" filter="url(#s12-glow-red)" />
-                <rect x="-100" y="-22" width="200" height="44" rx="1" fill="none" stroke="rgba(235,75,52,0.55)" stroke-width="1.2" />
-                <text x="0" y="10" text-anchor="middle" fill="#ff6e57" font-family="ArchiveSerif, serif" font-size="33" font-weight="700" letter-spacing="8">未予封存</text>
-              </g>
-            </g>
-
-            <!-- Right Module: Final Concise Key Takeaway Box (x: 1226..1668) -->
-            <g class="s12-summary-box" opacity="0">
-              <rect x="1226" y="596" width="442" height="84" rx="3" fill="rgba(30,13,13,0.92)" stroke="rgba(232,92,68,0.68)" stroke-width="1.6" />
-              <g>
-                <text x="1250" y="626" fill="#c9b4b0" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700">首次发病 → 接报</text>
-                <text x="1250" y="660" fill="#f6efe5" font-family="ArchiveSerif, serif" font-size="26" font-weight="700">近半年</text>
-              </g>
-              <line x1="1434" y1="610" x2="1434" y2="666" stroke="rgba(232,92,68,0.38)" stroke-width="1.2" />
-              <g>
-                <text x="1456" y="626" fill="#ff9e8a" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700">确诊 → 正式立案</text>
-                <text x="1456" y="660" fill="#ff745c" font-family="ArchiveSerif, serif" font-size="26" font-weight="700">9 天未封存</text>
-              </g>
-            </g>
-          </svg>
-
-          <!-- Final Subtle Black-Hole Ending Vignette -->
-          <div class="s12-void-vignette"></div>
+          <div id="s12-s2-wave" class="s2-wave-wrap">
+            <canvas id="s12-wave-canvas" width="680" height="70"></canvas>
+            <div class="s2-wave-meta">
+              <span class="s2-rec-dot"></span>
+              <span>1995.04.28 晚 · 校内逐级通报纪要</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Minimal Archival Footer -->
-        <div class="s12-footer s12-chrome">
-          <span>注：上方曲线为“时间越长，现场越冷”定性示意，非实测数值；1995 年 4 月 30 日为清华校庆日。</span>
-          <span>档案依据：《新民周刊》· 2013 年北京警方官方通报 · 家属公开受访记录</span>
+        <!-- SHOT 3 (26.90s - 44.65s): Live Macro Archival Record Edit & Red Stamp -->
+        <div id="s12-shot-3" class="film-shot">
+          <div class="s3-ambience"></div>
+          <div class="s3-lamp-glow"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1995.04.29 晨 · 封存请求与回绝 · 纪要还原</span>
+          </div>
+
+          <div class="s3-camera-rig">
+            <div id="s12-manuscript" class="s3-manuscript">
+              <div class="s3-doc-meta">
+                <span>纪要还原 · 6 号楼 114 室现场处置</span>
+                <div class="s3-ver-wrap">
+                  <span id="s3-ver-req" class="s3-ver-req">● 家属紧急请求</span>
+                  <span id="s3-ver-refuse" class="s3-ver-refuse">● 最终处置：未予封存</span>
+                </div>
+              </div>
+
+              <div class="s3-context-line">1995 年 4 月 29 日清晨，朱令舅妈再次致电校方，反复强调保护宿舍现场：</div>
+
+              <div class="s3-focus-block">
+                强烈要求：<span id="s3-tok-move" class="s3-token"><span id="s3-hl-move" class="s3-hl blue"></span><span class="s3-token-txt">迁出室友</span><span id="s3-st-move" class="s3-strike"></span></span>、<span id="s3-tok-seal" class="s3-token"><span id="s3-hl-seal" class="s3-hl"></span><span class="s3-token-txt">封存 114 宿舍</span><span id="s3-st-seal" class="s3-strike"></span></span>、<br /><span id="s3-tok-test" class="s3-token"><span id="s3-hl-test" class="s3-hl"></span><span class="s3-token-txt">查封物品化验</span><span id="s3-st-test" class="s3-strike"></span></span>。
+              </div>
+
+              <div id="s3-reply-label" class="s3-reply-label">校方回应（据家属受访转述）：</div>
+              <div class="s3-insert-row">
+                <span id="s3-typed-mask" class="s3-typed-mask">“马上校庆不好安排，班里女生五一旅游不在宿舍”</span><span id="s3-caret" class="s3-caret"></span>
+              </div>
+
+              <div id="s3-stamp" class="s3-ink-stamp">未予封存</div>
+              <div class="s3-paper-light"></div>
+            </div>
+          </div>
+
+          <div class="s3-edge-vignette"></div>
         </div>
+
+        <!-- SHOT 4 (44.25s - 59.23s): 2013 Police Statement Rostrum Glide + Finale -->
+        <div id="s12-shot-4" class="film-shot">
+          <div class="s4-desk-bg"></div>
+          <div class="s4-desk-spotlight"></div>
+          <div class="film-tag" style="left:960px;">
+            <span class="film-tag-dot"></span>
+            <span>2013.05.08 · 北京警方官方通报原件审视</span>
+          </div>
+
+          <div id="s12-s4-rostrum" class="s4-rostrum">
+            <div id="s12-sheet-police" class="s4-sheet-police">
+              <img src="assets/images/s12_police_statement_2013_clean.jpg" alt="2013年北京警方官方通报原件" />
+              <div id="s4-hl-diag" class="s4-hl-diag"></div>
+              <div id="s4-hl-may5" class="s4-hl-may5"></div>
+              <div id="s4-hl-case" class="s4-hl-case"></div>
+              <div class="s4-paper-sheen"></div>
+            </div>
+
+            <div id="s12-s4-notes" class="s4-note-col">
+              <div id="s4-kicker" class="s4-kicker">2013 年 · 北京警方官方通报</div>
+              <div id="s4-title" class="s4-title">迟来七天的正式报案</div>
+
+              <div id="s4-m1" class="s4-milestone">
+                <div class="s4-date-big">1995.05.05</div>
+                <div class="s4-desc">清华大学保卫部正式向北京市公安局报案</div>
+              </div>
+
+              <div id="s4-div" class="s4-divider"></div>
+
+              <div id="s4-m2" class="s4-milestone" style="margin-top:0;">
+                <div class="s4-date-big blue">1995.05.07</div>
+                <div class="s4-desc">北京市公安局认定投毒犯罪事实，正式立案侦查</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="s12-s4-veil" class="s4-dark-veil"></div>
+          <div id="s12-s4-finale" class="s4-finale-stage">
+            <div class="s4-finale-kicker">1995.04.29 — 05.05 · 横跨五一假期 · 无人封存</div>
+            <div class="s4-finale-main">黄金九天，现场冷却</div>
+            <div id="s4-finale-rule" class="s4-finale-rule"></div>
+            <div id="s4-finale-sub" class="s4-finale-sub">就在无人封存的短短几天里，这起案件滑向了最深的黑洞</div>
+          </div>
+        </div>
+
       </div>
 
       <div class="crt-scanlines" data-layout-ignore></div>
@@ -682,271 +964,250 @@
       if (!root) return;
       const tl = gsap.timeline({ paused: true });
       const D = 59.23;
+      const q = (sel) => root.querySelector(sel);
 
       // Chapter 4 Title Card (0.0 -> 3.6s)
-      const chCard = root.querySelector(".ch-card");
+      const chCard = q(".ch-card");
       if (chCard) {
         tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
         tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
         tl.set(chCard, { pointerEvents: "none", visibility: "hidden" }, 3.6);
       }
 
-      // Main Chrome Fade-in
-      tl.fromTo(
-        root.querySelectorAll(".s12-chrome"),
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" },
-        3.35
-      );
+      // Deterministic documentary audio waveform for Shot 2 (12.6s - 27.3s)
+      const waveCanvas = q("#s12-wave-canvas");
+      const waveCtx = waveCanvas ? waveCanvas.getContext("2d") : null;
+      function drawWave(t) {
+        if (!waveCtx) return;
+        const w = waveCanvas.width;
+        const h = waveCanvas.height;
+        waveCtx.clearRect(0, 0, w, h);
+        if (t < 12.6 || t > 27.6) return;
 
-      // Helper: prepare SVG stroke path
-      function prepPath(sel) {
-        const el = root.querySelector(sel);
-        if (!el) return null;
-        const len = el.getTotalLength();
-        el.style.strokeDasharray = len;
-        el.style.strokeDashoffset = len;
-        return { el: el, len: len };
-      }
+        // Energy envelope aligned precisely to narration beats:
+        // 12.88-15.23 (result), 15.55-21.38 (aunt -> Xue Fangyu), 22.03-23.30 (Xinmin Weekly), 23.61-26.54 (leaders -> security office)
+        let energy = 0.22;
+        if (t >= 12.88 && t < 15.23) energy = 0.72 + 0.16 * Math.sin((t - 12.88) * 6.4);
+        else if (t >= 15.55 && t < 21.38) energy = 0.84 + 0.14 * Math.sin((t - 15.55) * 7.2);
+        else if (t >= 22.03 && t < 23.30) energy = 0.62 + 0.15 * Math.sin((t - 22.03) * 5.8);
+        else if (t >= 23.61 && t <= 26.54) energy = 0.92 + 0.08 * Math.sin((t - 23.61) * 8.4);
+        else if (t > 26.54) energy = 0.16;
 
-      function drawSeg(seg, at, dur, ease) {
-        if (!seg) return;
-        tl.to(seg.el, { strokeDashoffset: 0, duration: dur, ease: ease || "power1.inOut" }, at);
-      }
+        const bars = 46;
+        const gap = 8;
+        const barW = 5;
+        const totalW = bars * barW + (bars - 1) * gap;
+        const startX = (w - totalW) * 0.5;
+        const midY = h * 0.5;
 
-      function switchStatus(sel, at, hideAt) {
-        const el = root.querySelector(sel);
-        if (!el) return;
-        tl.fromTo(el, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power2.out" }, at);
-        if (typeof hideAt === "number") {
-          tl.to(el, { autoAlpha: 0, y: -6, duration: 0.28, ease: "power2.in" }, hideAt);
+        waveCtx.fillStyle = "rgba(242, 237, 227, 0.16)";
+        waveCtx.fillRect(startX - 18, midY - 0.5, totalW + 36, 1);
+
+        const isStalled = t >= 23.61;
+        for (let i = 0; i < bars; i++) {
+          const norm = (i / (bars - 1)) * 2 - 1;
+          const windowShape = Math.exp(-norm * norm * 2.6);
+          const harmonic =
+            0.46 +
+            0.32 * Math.sin(t * 9.2 + i * 0.74) +
+            0.22 * Math.cos(t * 13.8 - i * 1.12);
+          const amp = Math.max(4, Math.abs(harmonic) * windowShape * energy * (h * 0.86));
+          const x = startX + i * (barW + gap);
+          waveCtx.fillStyle = isStalled
+            ? `rgba(255, 132, 108, ${0.42 + 0.52 * windowShape})`
+            : `rgba(242, 198, 138, ${0.38 + 0.54 * windowShape})`;
+          waveCtx.fillRect(x, midY - amp * 0.5, barW, amp);
         }
       }
 
-      const cseg1 = prepPath(".s12-cseg-1");
-      const cseg2 = prepPath(".s12-cseg-2");
-      const cseg3 = prepPath(".s12-cseg-3");
-      const cseg4 = prepPath(".s12-cseg-4");
-      const spanLine = prepPath(".s12-span-line");
-
-      const clipArea = root.querySelector(".s12-clip-area-rect");
-      const clipSeal = root.querySelector(".s12-clip-seal-rect");
-      const clipVac = root.querySelector(".s12-clip-vac-rect");
-      const dayNumEl = root.querySelector(".s12-day-num");
-      const tempTxtEl = root.querySelector(".s12-temp-txt");
-      const roomStatusTxt = root.querySelector(".s12-room-status-txt");
-      const day1TagTxt = root.querySelector(".s12-day1-tag-txt");
-
-      // Pure deterministic readout updater driven by master clock (100% seek-safe!)
-      const clock = { t: 0 };
-      function updateDynamicText(t) {
-        if (dayNumEl && tempTxtEl) {
-          let day = 0;
-          let label = "黄金窗口开启";
-          let color = "#ff987d";
-          if (t < 12.8) {
-            day = 0;
-            label = "黄金窗口开启";
-            color = "#f0a44d";
-          } else if (t < 27.2) {
-            day = 0;
-            label = "热现场 · 刚确诊";
-            color = "#ff8566";
-          } else if (t < 41.2) {
-            const p = Math.min(1, Math.max(0, (t - 27.2) / 1.4));
-            day = Math.round(p);
-            label = "尚有余温 · 待封存";
-            color = "#f0a44d";
-          } else if (t < 46.5) {
-            const p = Math.min(1, Math.max(0, (t - 41.2) / 2.8));
-            day = 1 + Math.round(p * 5);
-            label = "未封存 · 急剧冷却";
-            color = "#ff7860";
-          } else if (t < 50.3) {
-            day = 7;
-            label = "接报已滞后 7 天";
-            color = "#8cc8ff";
-          } else {
-            const p = Math.min(1, Math.max(0, (t - 50.3) / 0.8));
-            day = 7 + Math.round(p * 2);
-            label = "现场已冷 · 216H";
-            color = "#7fb9f0";
-          }
-          dayNumEl.textContent = "DAY 0" + day + " / 09";
-          tempTxtEl.textContent = label;
-          tempTxtEl.setAttribute("fill", color);
-        }
-
-        if (roomStatusTxt) {
-          if (t >= 41.2) {
-            roomStatusTxt.textContent = "状态：未予封存（敞开）";
-            roomStatusTxt.setAttribute("fill", "#ff7860");
-          } else if (t >= 28.0) {
-            roomStatusTxt.textContent = "04.29 晨 · 强烈请求封存";
-            roomStatusTxt.setAttribute("fill", "#f0a44d");
-          } else {
-            roomStatusTxt.textContent = "04.28 晚 · 待采取措施";
-            roomStatusTxt.setAttribute("fill", "#a6b4c8");
-          }
-        }
-
-        if (day1TagTxt) {
-          if (t >= 41.2) {
-            day1TagTxt.textContent = "未予封存";
-            day1TagTxt.setAttribute("fill", "#ff846b");
-          } else {
-            day1TagTxt.textContent = "请求封存";
-            day1TagTxt.setAttribute("fill", "#ffd294");
-          }
-        }
-      }
-
+      const clockState = { t: 0 };
       tl.to(
-        clock,
+        clockState,
         {
           t: D,
           duration: D,
           ease: "none",
           onUpdate: function () {
-            updateDynamicText(clock.t);
-          }
+            drawWave(clockState.t);
+          },
         },
         0
       );
 
-      // =====================================================================
-      // BEAT 0 (3.84s -> 12.6s): "刑侦有一句铁律：时间越长，现场越冷。而朱令案最致命的伤痕，就刻在确诊后的九天里。"
-      // =====================================================================
-      switchStatus(".s12-st-1", 3.9, 12.6);
-      tl.to(root.querySelector(".s12-therm-scale"), { opacity: 1, duration: 0.6 }, 4.2);
-      tl.to(root.querySelector(".s12-meter-readout"), { opacity: 1, duration: 0.5 }, 4.5);
-      tl.to(root.querySelector(".s12-ghost-curve"), { opacity: 1, duration: 1.4, ease: "power2.out" }, 5.5);
+      const show = (sel, at, dur = 0.55) => {
+        const el = q(sel);
+        if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+      };
+      const hide = (sel, at, dur = 0.45) => {
+        const el = q(sel);
+        if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
+      };
 
-      // 8.03s: 9-day span bracket draws across
-      tl.to(root.querySelector(".s12-span-bracket"), { opacity: 1, duration: 0.4 }, 8.05);
-      drawSeg(spanLine, 8.1, 2.4, "power2.inOut");
-      // Subtle scan pulse across all 10 day tiles
-      tl.to(
-        root.querySelectorAll(".s12-day"),
-        { opacity: 0.58, duration: 0.25, stagger: 0.14, yoyo: true, repeat: 1 },
-        8.2
-      );
+      // Master Cinema Stage Enters as Chapter 4 Title Card Fades Out (3.15s)
+      tl.fromTo(q("#s12-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
 
       // =====================================================================
-      // BEAT 1 (12.88s -> 26.8s): 04.28 晚确诊 -> 舅妈 -> 化学系 -> 校领导 -> 校保卫处 (止步校内)
+      // SHOT 1 (3.15s - 13.05s): Dorm Corridor Slow-Push + Focus-Pull Axioms
       // =====================================================================
-      switchStatus(".s12-st-2", 12.85, 41.0);
-      tl.to(root.querySelector(".s12-day-0"), { opacity: 1, duration: 0.45 }, 12.85);
-      tl.to(root.querySelector(".s12-cnode-0"), { opacity: 1, duration: 0.45 }, 12.95);
-      tl.to(root.querySelector(".s12-pipe-n1"), { opacity: 1, duration: 0.45 }, 13.4);
-
-      // 16.5s: 化学系副系主任薛芳渝
-      tl.to(root.querySelector(".s12-pipe-a1"), { opacity: 1, duration: 0.35 }, 16.6);
-      tl.to(root.querySelector(".s12-pipe-n2"), { opacity: 1, duration: 0.45 }, 17.2);
-
-      // 23.4s: 请示校领导 -> 校保卫处
-      tl.to(root.querySelector(".s12-pipe-a2"), { opacity: 1, duration: 0.3 }, 23.3);
-      tl.to(root.querySelector(".s12-pipe-n3"), { opacity: 1, duration: 0.4 }, 23.7);
-      tl.to(root.querySelector(".s12-pipe-a3"), { opacity: 1, duration: 0.3 }, 24.8);
-      tl.to(root.querySelector(".s12-pipe-n4"), { opacity: 1, duration: 0.45 }, 25.2);
-      // Campus boundary wall drops in
+      tl.fromTo(q("#s12-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
       tl.fromTo(
-        root.querySelector(".s12-campus-wall"),
-        { opacity: 0, x: -10 },
-        { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" },
-        25.8
+        q("#s12-s1-photo"),
+        { scale: 1.04, x: 18, y: 8 },
+        { scale: 1.18, x: -18, y: -8, duration: 10.2, ease: "none" },
+        3.15
       );
-
-      // =====================================================================
-      // BEAT 2 (27.19s -> 44.3s): 04.29 晨强烈请求封存 114 -> 校庆/五一旅游理由 -> 未予封存 -> 五一真空带断崖变冷
-      // =====================================================================
-      tl.to(root.querySelector(".s12-day-1"), { opacity: 1, duration: 0.45 }, 27.2);
-      drawSeg(cseg1, 27.25, 1.5, "power1.inOut");
-      if (clipArea) tl.to(clipArea, { attr: { width: 154 }, duration: 1.5, ease: "power1.inOut" }, 27.25);
-      tl.to(root.querySelector(".s12-cnode-1"), { opacity: 1, duration: 0.35 }, 28.6);
-
-      // Room 114 box lights up & Yellow Seal Tape slides across (30.1s -> 33.8s)
-      tl.to(root.querySelector(".s12-room-box"), { opacity: 1, duration: 0.45 }, 28.0);
-      if (clipSeal) {
-        tl.to(clipSeal, { attr: { width: 770 }, duration: 3.4, ease: "power2.inOut" }, 30.1);
-      }
-
-      // Refusal reasons pop in on voiceover cues ("马上校庆不好安排" ~37.5s, "班里女生五一旅游" ~39.6s)
-      tl.fromTo(root.querySelector(".s12-reason-1"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 37.3);
-      tl.fromTo(root.querySelector(".s12-reason-2"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 39.6);
-
-      // 41.2s CLIMAX: "没有封存现场" — Red Stamp slams down, yellow tape breaks to red hazard, thermal curve plunges!
-      switchStatus(".s12-st-3", 41.2, 46.4);
-      tl.to(root.querySelector(".s12-seal-tape"), { opacity: 0.14, duration: 0.3 }, 41.2);
-      tl.to(root.querySelector(".s12-unsealed-bar"), { opacity: 1, duration: 0.35 }, 41.2);
-      tl.to(root.querySelector(".s12-room-border"), { attr: { stroke: "#e8583c" }, duration: 0.35 }, 41.2);
-      tl.fromTo(
-        root.querySelector(".s12-stamp"),
-        { opacity: 0, scale: 1.55, transformOrigin: "center center" },
-        { opacity: 1, scale: 1.0, duration: 0.34, ease: "power3.in" },
-        41.15
-      );
-
-      // Sweep crimson vacuum backdrop + cascade light up 04.30 -> 05.04 + plunge curve
-      if (clipVac) tl.to(clipVac, { attr: { width: 770 }, duration: 2.6, ease: "power2.inOut" }, 41.35);
+      // 3.84s: "刑侦有一句铁律"
+      show("#s12-s1-kicker", 3.84, 0.5);
+      // 5.49s: "时间越长，现场越冷"
+      show("#s12-s1-title", 5.45, 0.65);
+      tl.to(q("#s12-s1-rule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 5.75);
+      // 8.03s: "而朱令案最致命的伤痕，就刻在确诊后的九天里" -> Focus-Pull!
+      hide("#s12-s1-axiom", 7.8, 0.45);
       tl.to(
-        root.querySelectorAll(".s12-day-vac"),
-        { opacity: 1, duration: 0.38, stagger: 0.42 },
-        41.4
+        q("#s12-s1-photo"),
+        { filter: "blur(9px) contrast(1.08) saturate(0.58) brightness(0.36)", duration: 1.05, ease: "power2.inOut" },
+        7.9
       );
-      drawSeg(cseg2, 41.35, 2.8, "power2.out");
-      if (clipArea) tl.to(clipArea, { attr: { width: 924 }, duration: 2.8, ease: "power2.out" }, 41.35);
       tl.fromTo(
-        root.querySelector(".s12-plunge-callout"),
-        { opacity: 0, y: -10 },
-        { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" },
-        42.6
+        q("#s12-s1-nine"),
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" },
+        8.05
       );
+      show("#s12-s1-scrub", 8.45, 0.55);
+      tl.to(q("#s12-s1-fill"), { scaleX: 1, duration: 3.4, ease: "power1.inOut" }, 8.65);
+      // Cross-dissolve out of Shot 1
+      tl.to(q("#s12-shot-1"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 12.5);
 
       // =====================================================================
-      // BEAT 3 (44.58s -> 51.88s): 05.05 报市局 -> 05.07 正式立案
+      // SHOT 2 (12.60s - 27.30s): Night Office Phone + Reporting Chain + Wave
       // =====================================================================
-      switchStatus(".s12-st-4", 46.5, 52.0);
-      tl.to(root.querySelector(".s12-day-7"), { opacity: 1, duration: 0.45 }, 46.8);
-      drawSeg(cseg3, 46.8, 1.4, "none");
-      if (clipArea) tl.to(clipArea, { attr: { width: 1078 }, duration: 1.4, ease: "none" }, 46.8);
-      tl.to(root.querySelector(".s12-cnode-7"), { opacity: 1, duration: 0.4 }, 47.9);
-
-      // Bridge crosses 7-day campus gap to Police
-      tl.to(root.querySelector(".s12-campus-wall"), { opacity: 0.55, duration: 0.4 }, 46.8);
-      tl.to(root.querySelector(".s12-pipe-bridge"), { opacity: 1, duration: 0.5 }, 47.0);
-      tl.to(root.querySelector(".s12-pipe-n5"), { opacity: 1, duration: 0.45 }, 47.5);
-
-      // 50.3s: 05.07 正式立案
-      tl.to(root.querySelector(".s12-day-8"), { opacity: 0.86, duration: 0.35 }, 50.1);
-      tl.to(root.querySelector(".s12-day-9"), { opacity: 1, duration: 0.45 }, 50.35);
-      drawSeg(cseg4, 50.2, 1.3, "none");
-      if (clipArea) tl.to(clipArea, { attr: { width: 1386 }, duration: 1.3, ease: "none" }, 50.2);
-      tl.to(root.querySelector(".s12-cnode-9"), { opacity: 1, duration: 0.4 }, 51.0);
-      tl.to(root.querySelector(".s12-pipe-a5"), { opacity: 1, duration: 0.3 }, 50.4);
-      tl.to(root.querySelector(".s12-pipe-n6"), { opacity: 1, duration: 0.45 }, 50.6);
+      tl.fromTo(q("#s12-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 12.6);
       tl.fromTo(
-        root.querySelector(".s12-summary-box"),
-        { opacity: 0, x: 14 },
-        { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" },
-        51.1
+        q("#s12-s2-photo"),
+        { scale: 1.04, x: -12, y: 6 },
+        { scale: 1.17, x: 18, y: -10, duration: 15.0, ease: "none" },
+        12.6
       );
+      // 12.88s: "4 月 28 日晚拿到口头结果"
+      show("#s12-s2-kicker", 12.88, 0.5);
+      show("#s12-s2-headline", 13.15, 0.55);
+      tl.fromTo(q("#s12-s2-wave"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.25);
+
+      // 15.55s: "朱家立刻通过同为清华教师的朱令舅妈"
+      tl.to(q("#s12-s2-rail"), { scaleY: 0.36, duration: 0.65, ease: "power2.out" }, 15.55);
+      show("#s12-s2-step1", 15.55, 0.55);
+      // 18.48s: "找到化学系副系主任薛芳渝报案"
+      tl.to(q("#s12-s2-rail"), { scaleY: 0.72, duration: 0.65, ease: "power2.out" }, 18.48);
+      show("#s12-s2-step2", 18.48, 0.55);
+      // 22.03s: "据《新民周刊》报道"
+      show("#s12-s2-src", 22.05, 0.45);
+      // 23.61s: "薛芳渝请示校领导后报告了校保卫处"
+      tl.to(q("#s12-s2-rail"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 23.6);
+      show("#s12-s2-step3", 23.6, 0.55);
+
+      // Cross-dissolve out of Shot 2
+      tl.to(q("#s12-shot-2"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 26.75);
 
       // =====================================================================
-      // BEAT 4 (52.20s -> 59.23s): 收束 — 焦点锁向五一无人封存真空带，滑向黑洞
+      // SHOT 3 (26.90s - 44.65s): Live Macro Archival Record Edit & Stamp
       // =====================================================================
-      switchStatus(".s12-st-5", 52.2, null);
+      tl.fromTo(q("#s12-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 26.9);
+      tl.fromTo(
+        q("#s12-manuscript"),
+        { scale: 0.94, y: 22, rotateX: 8.2, rotateY: -2.8, rotateZ: -0.9 },
+        { scale: 1.1, y: -12, rotateX: 3.4, rotateY: 1.0, rotateZ: 0.25, duration: 17.8, ease: "none" },
+        26.9
+      );
+      // 30.10s: "强烈要求迁出室友、封存 114 宿舍"
+      tl.to(q("#s3-hl-move"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, 30.55);
+      tl.to(q("#s3-hl-seal"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, 31.65);
+      // 33.54s: "查封物品化验"
+      tl.to(q("#s3-hl-test"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 33.5);
+
+      // 35.22s: "可据她后来受访转述，校方以马上校庆不好安排，班里女生五一旅游不在宿舍为由"
+      show("#s3-reply-label", 35.25, 0.45);
+      const typedEl = q("#s3-typed-mask");
+      const fullW = typedEl && typedEl.scrollWidth > 100 ? typedEl.scrollWidth + 6 : 796;
+      const part1W = Math.round(fullW * 0.465);
+      tl.to(q("#s3-caret"), { opacity: 1, duration: 0.15 }, 36.85);
+      // Part 1: "“马上校庆不好安排，" (36.90s -> 39.20s)
+      tl.fromTo(typedEl, { width: 0 }, { width: part1W, duration: 2.3, ease: "none" }, 36.9);
+      // Part 2: "班里女生五一旅游不在宿舍”" (39.60s -> 41.35s)
+      tl.to(typedEl, { width: fullW, duration: 1.75, ease: "none" }, 39.6);
+
+      // 41.45s: "没有封存现场" -> Switch badge, slash through seal requests, press red ink stamp!
+      tl.to(q("#s3-caret"), { opacity: 0, duration: 0.18 }, 41.45);
+      tl.to(q("#s3-ver-req"), { opacity: 0, duration: 0.3 }, 41.4);
+      tl.to(q("#s3-ver-refuse"), { opacity: 1, duration: 0.4 }, 41.55);
+      tl.to(q("#s3-st-move"), { scaleX: 1, duration: 0.32, ease: "power2.inOut" }, 41.45);
+      tl.to(q("#s3-st-seal"), { scaleX: 1, duration: 0.36, ease: "power2.inOut" }, 41.58);
+      tl.to(q("#s3-st-test"), { scaleX: 1, duration: 0.34, ease: "power2.inOut" }, 41.72);
       tl.to(
-        root.querySelectorAll(".s12-day-0, .s12-day-7, .s12-day-8, .s12-day-9"),
-        { opacity: 0.48, duration: 1.2, ease: "power2.inOut" },
-        52.6
+        root.querySelectorAll("#s3-tok-move, #s3-tok-seal, #s3-tok-test"),
+        { opacity: 0.38, duration: 0.4 },
+        41.9
+      );
+      tl.fromTo(
+        q("#s3-stamp"),
+        { opacity: 0, scale: 1.5, rotate: -10 },
+        { opacity: 0.92, scale: 1.0, rotate: -7, duration: 0.36, ease: "power3.in" },
+        41.65
+      );
+
+      // Cross-dissolve out of Shot 3
+      tl.to(q("#s12-shot-3"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 44.1);
+
+      // =====================================================================
+      // SHOT 4 (44.25s - 59.23s): 2013 Police Statement Rostrum Glide + Finale
+      // =====================================================================
+      tl.fromTo(q("#s12-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 44.25);
+
+      // Archival sheet rostrum entry & continuous macro push-in
+      tl.fromTo(
+        q("#s12-sheet-police"),
+        { opacity: 0, x: -34, y: 36, scale: 0.98, rotateX: 11, rotateY: 4.5, rotateZ: -2.0 },
+        { opacity: 1, x: 0, y: 14, scale: 1.04, rotateX: 9, rotateY: 3.2, rotateZ: -1.3, duration: 0.85, ease: "power2.out" },
+        44.3
       );
       tl.to(
-        root.querySelectorAll(".s12-pipe-n1, .s12-pipe-n2, .s12-pipe-n3, .s12-pipe-n4, .s12-pipe-n5, .s12-pipe-n6"),
-        { opacity: 0.5, duration: 1.2, ease: "power2.inOut" },
-        52.6
+        q("#s12-sheet-police"),
+        { y: -22, scale: 1.18, rotateX: 4.5, rotateY: 1.2, rotateZ: -0.35, duration: 14.2, ease: "none" },
+        45.15
       );
-      tl.to(root.querySelector(".s12-void-vignette"), { opacity: 1, duration: 2.2, ease: "power2.inOut" }, 53.0);
+
+      // 44.58s: "据北京警方 2013 年通报"
+      show("#s4-kicker", 44.58, 0.5);
+      show("#s4-title", 44.85, 0.55);
+      tl.to(q("#s4-hl-diag"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 45.35);
+
+      // 46.89s: "直到 5 月 5 日清华保卫部才正式向市局报案"
+      tl.to(q("#s4-hl-may5"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 46.9);
+      show("#s4-m1", 47.0, 0.55);
+
+      // 50.42s: "5 月 7 日正式立案"
+      tl.to(q("#s4-hl-case"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 50.42);
+      tl.to(q("#s4-div"), { scaleX: 1, duration: 0.45, ease: "power2.out" }, 50.38);
+      show("#s4-m2", 50.45, 0.55);
+
+      // 52.20s - 59.23s: Focus-Pull into the Dark Void Finale
+      hide("#s12-s4-notes", 51.95, 0.5);
+      tl.to(
+        q("#s12-s4-rostrum"),
+        { filter: "blur(10px)", duration: 1.05, ease: "power2.inOut" },
+        52.05
+      );
+      tl.to(q("#s12-s4-veil"), { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 52.05);
+      tl.fromTo(
+        q("#s12-s4-finale"),
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" },
+        52.35
+      );
+      tl.to(q("#s4-finale-rule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 53.2);
+      show("#s4-finale-sub", 55.3, 0.65);
+      // Continuous subtle breathing push-in through the end of the scene (zero static freeze)
+      tl.to(q("#s12-s4-finale"), { scale: 1.035, duration: 6.0, ease: "none" }, 53.2);
 
       // Ensure timeline spans full duration
       tl.set(root, {}, Math.max(0.1, D - 0.05));

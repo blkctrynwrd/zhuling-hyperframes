@@ -7048,13 +7048,16 @@
 
         roleTiles.forEach((rt) => {
           const rev = ch5Smooth(ts.roles - 1.0 + rt.idx * 1.0, ts.roles + rt.idx * 1.0 + 0.8, t);
+          const tileOp = rev * (1 - rulesU * 0.85);
+          rt.grp.visible = tileOp > 0.01;
           rt.grp.scale.setScalar(ch5Lerp(0.65, 1.0, rev));
           rt.grp.position.z = ch5Lerp(-2.5, -0.8, rev) - rulesU * 2.8;
-          rt.tag.mat.opacity = rev * (1 - rulesU * 0.85);
+          rt.tag.mat.opacity = tileOp;
           rt.grp.rotation.y = Math.sin(t * 0.6 + rt.idx) * 0.08;
         });
         ruleBars.forEach((rb) => {
           const rv = ch5Smooth(ts.rules + rb.i * 3.0, ts.rules + rb.i * 3.0 + 1.0, t);
+          rb.tag.mesh.visible = rv > 0.01;
           rb.tag.mat.opacity = rv;
           rb.tag.mesh.position.x = ch5Lerp(1.6, 0, easeInOut(rv));
         });

@@ -119,10 +119,118 @@
       gap: 36px;
       opacity: 0;
     }
+    /* Direction 1: Full-Bleed Cinematic Illustrations + Borderless Editorial Cards */
+    [data-composition-id="s15"] .cine-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      z-index: 18;
+      opacity: 0;
+      pointer-events: none;
+    }
+    [data-composition-id="s15"] .cine-bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+      filter: contrast(1.04) saturate(0.95);
+    }
+    [data-composition-id="s15"] .cine-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 9, 14, 0.62) 0%,
+        rgba(6, 9, 14, 0.08) 32%,
+        rgba(6, 9, 14, 0.16) 64%,
+        rgba(6, 9, 14, 0.9) 100%
+      );
+      pointer-events: none;
+    }
+    [data-composition-id="s15"] .cine-slate {
+      position: absolute;
+      top: 0;
+      left: 0;
+      max-width: 560px;
+      padding: 20px 28px;
+      background: rgba(8, 12, 18, 0.74);
+      border: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.56);
+      opacity: 0;
+    }
+    [data-composition-id="s15"] .cine-slate-kicker {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: #f0b26e;
+      margin-bottom: 6px;
+    }
+    [data-composition-id="s15"] .cine-slate-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: #f6f1e7;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    [data-composition-id="s15"] .cine-slate-body {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.56;
+      color: #cfd8e6;
+    }
+    [data-composition-id="s15"] .cine-callout {
+      position: absolute;
+      left: 0;
+      bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 22px;
+      background: rgba(8, 12, 18, 0.74);
+      border: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+    }
+    [data-composition-id="s15"] .cine-callout-tag {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: #ff9a85;
+      letter-spacing: 0.1em;
+    }
+    [data-composition-id="s15"] .cine-callout-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(242, 237, 227, 0.24);
+    }
+    [data-composition-id="s15"] .cine-callout-txt {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: #f2ede3;
+      letter-spacing: 0.04em;
+    }
   </style>
   <div id="root" data-composition-id="s15" data-width="1920" data-height="1080" data-duration="137.72">
     <div class="scene-stage">
       <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <!-- Act 0A (3.2s - 17.6s): 1995-1998 Investigation Archive Room Illustration -->
+      <div id="s15-bg-0a" class="cine-bg-layer" data-layout-ignore>
+        <img id="s15-kb-0a" src="assets/images/s15_case_archive_1995.jpg" alt="1995至1998年案卷室情景示意" />
+        <div class="cine-scrim"></div>
+      </div>
+
+      <!-- Act 0B (17.4s - 39.8s): 1995 Autumn State Seismological Bureau Illustration -->
+      <div id="s15-bg-0b" class="cine-bg-layer" data-layout-ignore>
+        <img id="s15-kb-0b" src="assets/images/s15_seismological_bureau.jpg" alt="1995年夏秋国家地震局办公室情景示意" />
+        <div class="cine-scrim"></div>
+      </div>
 
       <div class="chapter-overlay ch-card">
         <div class="chapter-num">第五章</div>
@@ -138,6 +246,30 @@
         <div id="s15-b2" class="phase-pill">1995 · 七人接触拓扑</div>
         <div id="s15-b3" class="phase-pill">1995 末 — 1997.02 · 一层窗户纸</div>
         <div id="s15-b4" class="phase-pill">1997.03.25 — 04.02 · 八小时突审</div>
+
+        <!-- Act 0A Borderless Film Slate & Callout -->
+        <div id="s15-slate-0a" class="cine-slate">
+          <div class="cine-slate-kicker">1995 — 1998 · 三年侦查顿挫 · 情景示意</div>
+          <div class="cine-slate-title">从实验室线索到法庭铁证</div>
+          <div class="cine-slate-body">毒源虽已指向实验室，但要把侦查线索转化为法庭上的定罪铁证，远比想象中艰难。</div>
+        </div>
+        <div id="s15-note-0a" class="cine-callout">
+          <span class="cine-callout-tag">关键三年</span>
+          <span class="cine-callout-sep"></span>
+          <span class="cine-callout-txt">1995 至 1998 年 · 侦查写满令人费解的顿挫</span>
+        </div>
+
+        <!-- Act 0B Borderless Film Slate & Callout -->
+        <div id="s15-slate-0b" class="cine-slate">
+          <div class="cine-slate-kicker">1995 夏秋 · 国家地震局 · 情景示意</div>
+          <div class="cine-slate-title">警方首次侧面摸排两家关系</div>
+          <div class="cine-slate-body">吴承之从单位领导处得知，警方悄悄打听他在特殊年代是否与孙维父亲有过过节。</div>
+        </div>
+        <div id="s15-note-0b" class="cine-callout">
+          <span class="cine-callout-tag">核查结果</span>
+          <span class="cine-callout-sep"></span>
+          <span class="cine-callout-txt">两家互不相识 · 无历史过节 → 视线转向 114 室室友孙维</span>
+        </div>
 
         <div id="s15-c1" class="corner-chip amber" style="top:0; right:0;">
           1995 夏秋 · 走访地震局
@@ -219,8 +351,28 @@
         if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
       };
 
-      // Phase pills
-      show("#s15-b1", 3.9);
+      // Act 0A (3.0s - 17.8s): Full-bleed Archive Room Illustration + Slow Ken Burns + Borderless Slate
+      tl.set(q("#s15-bg-0a"), { opacity: 1 }, 2.9);
+      tl.fromTo(q("#s15-kb-0a"), { scale: 1.0, x: 0 }, { scale: 1.075, x: -14, duration: 15.6, ease: "none" }, 2.9);
+      show("#s15-slate-0a", 3.85, 0.55);
+      show("#s15-note-0a", 10.7, 0.5);
+      hide("#s15-slate-0a", 17.15, 0.4);
+      hide("#s15-note-0a", 17.15, 0.4);
+      tl.to(q("#s15-bg-0a"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 17.55);
+
+      // Act 0B (17.35s - 39.9s): Full-bleed Seismological Bureau Illustration + Slow Ken Burns + Borderless Slate
+      tl.fromTo(q("#s15-bg-0b"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 17.35);
+      tl.fromTo(q("#s15-kb-0b"), { scale: 1.0, x: 0 }, { scale: 1.075, x: 14, duration: 22.8, ease: "none" }, 17.35);
+      show("#s15-slate-0b", 17.8, 0.55);
+      show("#s15-note-0b", 23.8, 0.5);
+      hide("#s15-slate-0b", 28.0, 0.4);
+      hide("#s15-note-0b", 28.0, 0.4);
+      // Softly dim backdrop behind Sun Wei archival portraits (28.4 - 39.8s), then clear before 3D topology
+      tl.to(q("#s15-bg-0b"), { opacity: 0.22, duration: 0.65, ease: "power2.inOut" }, 28.25);
+      tl.to(q("#s15-bg-0b"), { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 39.65);
+
+      // Phase pills (begin cleanly at portrait beat so Act 0A/0B remain 100% borderless)
+      show("#s15-b1", 28.45);
       hide("#s15-b1", 40.08);
       show("#s15-b2", 40.33);
       hide("#s15-b2", 76.63);
@@ -229,7 +381,7 @@
       show("#s15-b4", 113.89999999999999);
 
       // Act 1: 1995 夏秋 & Portraits
-      show("#s15-c1", 17.67);
+      show("#s15-c1", 28.55);
       hide("#s15-c1", 40.029999999999994);
       tl.to(q("#s15-duo"), { opacity: 1, duration: 0.35 }, 28.4);
       show("#s15-img1", 28.5, 0.55);

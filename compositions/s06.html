@@ -6,217 +6,773 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #080a0d;
+      background: #06090e;
     }
 
-    [data-composition-id="s06"] .s06-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    [data-composition-id="s06"] .s06-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 14px;
-      height: 74px;
-      flex-shrink: 0;
-    }
-
-    [data-composition-id="s06"] .s06-status-wrap {
-      position: relative;
-      width: 380px;
-      height: 48px;
-    }
-
-    [data-composition-id="s06"] .s06-status-pill {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
-      font-family: var(--font-sans);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      background: rgba(12, 17, 25, 0.92);
-      border: 1px solid rgba(240, 164, 77, 0.55);
-      color: #f6c98e;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s06"] .s06-status-pill.crimson {
-      border-color: rgba(232, 92, 68, 0.72);
-      background: rgba(54, 18, 14, 0.88);
-      color: #ff9c8a;
-    }
-    [data-composition-id="s06"] .s06-status-pill.blue {
-      border-color: rgba(88, 158, 224, 0.65);
-      background: rgba(14, 28, 44, 0.9);
-      color: #9ed0ff;
-    }
-    [data-composition-id="s06"] .s06-status-pill.green {
-      border-color: rgba(66, 232, 136, 0.78);
-      background: rgba(10, 38, 24, 0.92);
-      color: #6ef5aa;
-      box-shadow: 0 0 28px rgba(66, 232, 136, 0.2);
-    }
-
-    [data-composition-id="s06"] .s06-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* Exact 1752 x 720 stage matching SVG viewBox 1:1 (stays strictly above bottom captions) */
-    [data-composition-id="s06"] .s06-chart-stage {
-      position: relative;
-      width: 1752px;
-      height: 720px;
-      flex-shrink: 0;
-      background: linear-gradient(180deg, rgba(13, 18, 26, 0.96) 0%, rgba(9, 13, 19, 0.98) 100%);
-      border: 1px solid rgba(242, 237, 227, 0.22);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
-      overflow: hidden;
-    }
-
-    [data-composition-id="s06"] .s06-svg {
+    /* =====================================================================
+       A+B HYBRID DOCUMENTARY CINEMA STAGE (loc 3.15s - 80.58s | 08:39-09:55)
+       Zero PPT boxes, zero frames, pure Chinese, continuous filmic motion
+       ===================================================================== */
+    [data-composition-id="s06"] .doc-film-stage {
       position: absolute;
       inset: 0;
-      width: 1752px;
-      height: 720px;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 22;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    [data-composition-id="s06"] .film-shot {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    [data-composition-id="s06"] .film-tag {
+      position: absolute;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.66);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 16;
+    }
+    [data-composition-id="s06"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.88);
+    }
+    [data-composition-id="s06"] .film-tag-dot.amber {
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
+    }
+    [data-composition-id="s06"] .film-tag-dot.green {
+      background: #5ef09e;
+      box-shadow: 0 0 10px rgba(94, 240, 158, 0.88);
+    }
+
+    [data-composition-id="s06"] .shot-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s06"] .shot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    /* Single-Focus Spotlight Anchor (upper-left open sky, zero overlap with curve) */
-    [data-composition-id="s06"] .s06-focus-card {
+    /* ---------------------------------------------------------------------
+       SHOT 1 (3.15s - 24.45s): 1994.10 Brief Blindness & Glasses Macro
+       --------------------------------------------------------------------- */
+    [data-composition-id="s06"] .s1-photo {
+      transform-origin: 68% 62%;
+      filter: contrast(1.06) saturate(0.86) brightness(0.82);
+    }
+    [data-composition-id="s06"] .s1-scrim {
       position: absolute;
-      left: 126px;
-      top: 106px;
-      width: 470px;
-      padding: 20px 24px;
-      background: rgba(11, 16, 24, 0.94);
-      border: 1px solid rgba(242, 237, 227, 0.24);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.9) 0%, rgba(6, 9, 14, 0.68) 40%, rgba(6, 9, 14, 0.14) 76%, rgba(6, 9, 14, 0.24) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.46) 0%, rgba(6, 9, 14, 0.06) 36%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    /* Subjective optic blackout / tunnel scotoma overlay */
+    [data-composition-id="s06"] .s1-scotoma {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 42% 38% at 66% 58%,
+        rgba(4, 6, 10, 0.14) 0%,
+        rgba(4, 6, 10, 0.72) 52%,
+        rgba(3, 5, 8, 0.96) 100%
+      );
       opacity: 0;
-      visibility: hidden;
+      pointer-events: none;
+      z-index: 6;
+    }
+    [data-composition-id="s06"] #s06-optic-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 8;
+    }
+    [data-composition-id="s06"] .s1-editorial {
+      position: absolute;
+      left: 108px;
+      top: 176px;
+      width: 720px;
       z-index: 12;
     }
-    [data-composition-id="s06"] .s06-focus-card.amber {
-      border-color: rgba(240, 164, 77, 0.62);
-    }
-    [data-composition-id="s06"] .s06-focus-card.crimson {
-      border-color: rgba(226, 86, 62, 0.72);
-    }
-    [data-composition-id="s06"] .s06-focus-card.blue {
-      border-color: rgba(88, 158, 224, 0.65);
-    }
-    [data-composition-id="s06"] .s06-focus-card.green {
-      border-color: rgba(66, 232, 136, 0.78);
-      background: rgba(9, 26, 18, 0.94);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72), 0 0 32px rgba(66, 232, 136, 0.16);
-    }
-
-    [data-composition-id="s06"] .s06-fc-date {
+    [data-composition-id="s06"] .s1-kicker {
       font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 17px;
+      letter-spacing: 0.22em;
       color: #f0a44d;
-      margin-bottom: 6px;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+      opacity: 0;
     }
-    [data-composition-id="s06"] .s06-focus-card.crimson .s06-fc-date {
-      color: #ff846b;
+    [data-composition-id="s06"] .s1-title {
+      font-family: var(--font-serif);
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.96);
+      opacity: 0;
     }
-    [data-composition-id="s06"] .s06-focus-card.blue .s06-fc-date {
-      color: #8cc8ff;
+    [data-composition-id="s06"] .s1-rule {
+      width: 148px;
+      height: 1.5px;
+      margin: 26px 0 32px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.85), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
     }
-    [data-composition-id="s06"] .s06-focus-card.green .s06-fc-date {
-      color: #5ef09e;
+    [data-composition-id="s06"] .s1-note-group {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 30px;
+      opacity: 0;
     }
-
-    [data-composition-id="s06"] .s06-fc-title {
+    [data-composition-id="s06"] .s1-note-bar {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(240, 164, 77, 0.82), rgba(164, 198, 232, 0.55));
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+    [data-composition-id="s06"] .s1-note-head {
       font-family: var(--font-serif);
       font-size: 30px;
       font-weight: 700;
-      line-height: 1.26;
       color: #f4efe6;
-      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.95);
     }
-    [data-composition-id="s06"] .s06-fc-sub {
+    [data-composition-id="s06"] .s1-note-sub {
+      margin-top: 8px;
       font-family: var(--font-sans);
-      font-size: 19px;
-      line-height: 1.48;
-      color: #cfd8e6;
+      font-size: 21px;
+      line-height: 1.5;
+      color: rgba(210, 221, 236, 0.86);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s06"] .s1-swap-row {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s1-old-lens {
+      position: relative;
+      color: rgba(216, 222, 232, 0.65);
+    }
+    [data-composition-id="s06"] .s1-strike {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 2.5px;
+      background: #d9533a;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s06"] .s1-arrow {
+      color: rgba(240, 164, 77, 0.85);
+      font-family: var(--font-sans);
+      font-weight: 400;
+    }
+    [data-composition-id="s06"] .s1-new-glasses {
+      color: #f7dcb2;
     }
 
-    /* 12.11 Stage Photo Spotlight (occupies the same upper-left anchor during Beat 4) */
-    [data-composition-id="s06"] .s06-photo-card {
+    /* ---------------------------------------------------------------------
+       SHOT 2 (23.85s - 40.05s): 1994.11.24 21st Birthday Dinner Table
+       --------------------------------------------------------------------- */
+    [data-composition-id="s06"] .s2-photo {
+      transform-origin: 64% 72%;
+      filter: contrast(1.05) saturate(0.92) brightness(0.84);
+    }
+    [data-composition-id="s06"] .s2-scrim {
       position: absolute;
-      left: 126px;
-      top: 102px;
-      width: 468px;
-      height: 282px;
-      padding: 10px;
-      background: #0d1219;
-      border: 1px solid rgba(232, 92, 68, 0.74);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.86) 0%, rgba(6, 9, 14, 0.56) 40%, rgba(6, 9, 14, 0.1) 76%, rgba(6, 9, 14, 0.28) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.5) 0%, rgba(6, 9, 14, 0.08) 38%, rgba(6, 9, 14, 0.9) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s06"] .s2-chill-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 66% 62% at 62% 66%,
+        rgba(12, 18, 28, 0.08) 0%,
+        rgba(32, 12, 12, 0.34) 68%,
+        rgba(6, 9, 14, 0.68) 100%
+      );
       opacity: 0;
-      visibility: hidden;
-      z-index: 14;
+      pointer-events: none;
+      z-index: 6;
     }
-    [data-composition-id="s06"] .s06-photo-card .photo-inner {
-      width: 100%;
-      height: 100%;
-    }
-    [data-composition-id="s06"] .s06-photo-card .photo-caption {
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      padding: 8px 14px;
-      font-size: 17px;
-      line-height: 1.35;
-      background: rgba(7, 10, 15, 0.9);
-      white-space: nowrap;
-    }
-
-    /* Transient 11.24 Reporting-Date Note (appears briefly only in Beat 2) */
-    [data-composition-id="s06"] .s06-footnote-toast {
+    [data-composition-id="s06"] .s2-editorial {
       position: absolute;
-      left: 126px;
-      top: 282px;
-      width: 470px;
-      padding: 9px 14px;
-      background: rgba(235, 227, 211, 0.95);
-      border: 1px solid #bfb39c;
-      color: #1c2028;
+      left: 108px;
+      top: 156px;
+      width: 700px;
+      z-index: 12;
+    }
+    [data-composition-id="s06"] .s2-storm-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.24em;
+      color: rgba(255, 146, 122, 0.88);
+      margin-bottom: 14px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s2-date-hero {
+      font-family: var(--font-mono);
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f0a44d;
+      line-height: 1.08;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s2-title {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.08em;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s2-rule {
+      width: 170px;
+      height: 1.5px;
+      margin: 24px 0 26px;
+      background: linear-gradient(90deg, rgba(217, 83, 58, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s06"] .s2-detail {
       font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.45;
+      font-size: 24px;
+      line-height: 1.62;
+      color: rgba(226, 232, 240, 0.9);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.96);
       opacity: 0;
-      visibility: hidden;
+    }
+    [data-composition-id="s06"] .s2-crisis {
+      margin-top: 22px;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 700;
+      color: #ff846b;
+      letter-spacing: 0.06em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s2-footnote {
+      position: absolute;
+      left: 108px;
+      top: 794px;
+      width: 680px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      color: rgba(190, 200, 216, 0.7);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+      opacity: 0;
       z-index: 12;
     }
 
-    [data-composition-id="s06"] .s06-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* ---------------------------------------------------------------------
+       SHOT 3 (39.45s - 48.20s): 1994.12.05-08 Spreading Pain & Hair Loss
+       --------------------------------------------------------------------- */
+    [data-composition-id="s06"] .s3-photo {
+      transform-origin: 70% 54%;
+      filter: contrast(1.08) saturate(0.82) brightness(0.8);
+    }
+    [data-composition-id="s06"] .s3-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.92) 0%, rgba(6, 9, 14, 0.72) 38%, rgba(6, 9, 14, 0.12) 72%, rgba(6, 9, 14, 0.24) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.06) 36%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s06"] .s3-editorial {
+      position: absolute;
+      left: 108px;
+      top: 154px;
+      width: 640px;
+      z-index: 12;
+    }
+    [data-composition-id="s06"] .s3-phase-a {
+      transition: none;
+    }
+    [data-composition-id="s06"] .s3-date {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #ff8269;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s3-headline {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+      text-shadow: 0 5px 28px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    /* Frameless SVG pain-propagation tree */
+    [data-composition-id="s06"] .s3-spread-svg {
+      display: block;
+      margin-top: 22px;
+      width: 560px;
+      height: 214px;
+      overflow: visible;
+    }
+    [data-composition-id="s06"] .s3-phase-b {
+      margin-top: 28px;
+      padding-top: 24px;
+      position: relative;
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s3-b-divider {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 240px;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(255, 130, 105, 0.78), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s06"] .s3-b-date {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #f0a44d;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s06"] .s3-b-title {
+      font-family: var(--font-serif);
+      font-size: 44px;
+      font-weight: 700;
+      color: #fff0e8;
+      letter-spacing: 0.06em;
+      text-shadow: 0 5px 28px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s06"] .s3-b-sub {
       margin-top: 8px;
-      height: 24px;
+      font-family: var(--font-sans);
+      font-size: 21px;
+      color: rgba(212, 222, 236, 0.85);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+
+    /* ---------------------------------------------------------------------
+       SHOT 4 (47.60s - 58.25s): Real 1994.12.11 Archival Footage + Dec 12 Exit
+       --------------------------------------------------------------------- */
+    [data-composition-id="s06"] .s4-media-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 42% 48%;
+    }
+    [data-composition-id="s06"] .s4-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.14) contrast(1.08) saturate(0.86) brightness(0.84);
+    }
+    [data-composition-id="s06"] .s4-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(270deg, rgba(6, 9, 14, 0.88) 0%, rgba(6, 9, 14, 0.62) 38%, rgba(6, 9, 14, 0.12) 72%, rgba(6, 9, 14, 0.34) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.5) 0%, rgba(6, 9, 14, 0.06) 36%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s06"] .s4-editorial-right {
+      position: absolute;
+      left: 1120px;
+      top: 238px;
+      width: 680px;
+      z-index: 12;
+    }
+    [data-composition-id="s06"] .s4-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s4-title {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s4-rule {
+      width: 164px;
+      height: 1.5px;
+      margin: 24px 0 24px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.85), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s06"] .s4-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: var(--font-sans);
+      font-size: 23px;
+      line-height: 1.5;
+      color: rgba(232, 237, 245, 0.92);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s4-meta-em {
+      color: #ff9c87;
+      font-weight: 700;
+    }
+    /* Dec 12 Focus-Pull Cold Exit Overlay */
+    [data-composition-id="s06"] .s4-cold-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 66% 58% at 50% 44%,
+        rgba(8, 14, 24, 0.52) 0%,
+        rgba(5, 8, 14, 0.9) 100%
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    [data-composition-id="s06"] .s4-exit-center {
+      position: absolute;
+      left: 50%;
+      top: 43%;
+      transform: translate(-50%, -50%);
+      width: 1120px;
+      text-align: center;
+      opacity: 0;
+      z-index: 14;
+    }
+    [data-composition-id="s06"] .s4-exit-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.28em;
+      color: rgba(164, 198, 232, 0.92);
+      margin-bottom: 16px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s06"] .s4-exit-title {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.12em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s06"] .s4-exit-rule {
+      width: 210px;
+      height: 1.5px;
+      margin: 24px auto 0;
+      background: linear-gradient(90deg, transparent, rgba(140, 196, 245, 0.85), transparent);
+      transform-origin: center center;
+      transform: scaleX(0);
+    }
+
+    /* ---------------------------------------------------------------------
+       SHOT 5 (57.65s - 69.05s): 1994.12.23 Tongren Hospital Ward
+       --------------------------------------------------------------------- */
+    [data-composition-id="s06"] .s5-photo {
+      transform-origin: 72% 56%;
+      filter: contrast(1.06) saturate(0.78) brightness(0.76);
+    }
+    [data-composition-id="s06"] .s5-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 46% 62% at 39% 46%, rgba(6, 9, 14, 0.72) 0%, rgba(6, 9, 14, 0.24) 68%, rgba(6, 9, 14, 0.42) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.5) 0%, rgba(6, 9, 14, 0.08) 36%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    /* Composition-aware placement: cleanly between IV stand (left 0..400) and bed/window (right 960..1920) */
+    [data-composition-id="s06"] .s5-editorial {
+      position: absolute;
+      left: 432px;
+      top: 146px;
+      width: 680px;
+      z-index: 12;
+    }
+    [data-composition-id="s06"] .s5-date {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: rgba(164, 198, 232, 0.92);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s5-headline {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+      text-shadow: 0 5px 28px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s5-log {
+      position: relative;
+      margin-top: 38px;
+      padding-left: 32px;
+    }
+    [data-composition-id="s06"] .s5-rail {
+      position: absolute;
+      left: 5px;
+      top: 14px;
+      bottom: 24px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(140, 196, 245, 0.82) 0%, rgba(217, 83, 58, 0.85) 100%);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+    [data-composition-id="s06"] .s5-item {
+      position: relative;
+      margin-bottom: 34px;
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s5-item:last-child {
+      margin-bottom: 0;
+    }
+    [data-composition-id="s06"] .s5-dot {
+      position: absolute;
+      left: -32px;
+      top: 11px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #8cc4f5;
+      box-shadow: 0 0 14px rgba(140, 196, 245, 0.85);
+    }
+    [data-composition-id="s06"] .s5-dot.crimson {
+      background: #e8563c;
+      box-shadow: 0 0 16px rgba(232, 86, 60, 0.92);
+    }
+    [data-composition-id="s06"] .s5-item-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: #f6f1e7;
+      letter-spacing: 0.05em;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s06"] .s5-item-title.crimson {
+      color: #ff9c87;
+    }
+    [data-composition-id="s06"] .s5-item-sub {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.5;
+      color: rgba(212, 222, 236, 0.86);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s06"] #s06-ward-trace {
+      display: block;
+      margin-top: 34px;
+      width: 520px;
+      height: 54px;
+      opacity: 0;
+    }
+
+    /* ---------------------------------------------------------------------
+       SHOT 6 (68.45s - 80.58s): Recovery Curve over Dawn Window + Jan 23 Finale
+       --------------------------------------------------------------------- */
+    [data-composition-id="s06"] .s6-photo {
+      transform-origin: 62% 76%;
+      filter: contrast(1.06) saturate(0.88) brightness(0.82);
+    }
+    [data-composition-id="s06"] .s6-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 9, 14, 0.62) 0%, rgba(6, 9, 14, 0.36) 46%, rgba(6, 9, 14, 0.08) 70%, rgba(6, 9, 14, 0.88) 100%),
+        linear-gradient(90deg, rgba(6, 9, 14, 0.56) 0%, rgba(6, 9, 14, 0.24) 56%, rgba(6, 9, 14, 0.14) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s06"] #s06-motes-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 6;
+    }
+    /* Frameless floating turning-point trajectory over upper shadowed wall (kept cleanly left of bright window) */
+    [data-composition-id="s06"] .s6-curve-layer {
+      position: absolute;
+      left: 88px;
+      top: 112px;
+      width: 1030px;
+      height: 520px;
+      z-index: 10;
+    }
+    [data-composition-id="s06"] .s6-curve-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.22em;
+      color: #6ef5aa;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s6-curve-title {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.96);
+      margin-bottom: 10px;
+      opacity: 0;
+    }
+    [data-composition-id="s06"] .s6-curve-svg {
+      display: block;
+      width: 1010px;
+      height: 390px;
+      overflow: visible;
+    }
+    [data-composition-id="s06"] .s6-curve-note {
+      margin-top: 4px;
+      font-family: var(--font-sans);
       font-size: 15px;
-      color: #a6b4c8;
-      flex-shrink: 0;
+      letter-spacing: 0.06em;
+      color: rgba(186, 198, 214, 0.62);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    /* Finale focus-pull statement (upper-center, keeping sunlit notebook & glasses visible below) */
+    [data-composition-id="s06"] .s6-finale-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 9, 14, 0.78) 0%,
+        rgba(6, 9, 14, 0.56) 54%,
+        rgba(6, 9, 14, 0.16) 78%,
+        rgba(6, 9, 14, 0.86) 100%
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+    [data-composition-id="s06"] .s6-finale-block {
+      position: absolute;
+      left: 50%;
+      top: 332px;
+      transform: translate(-50%, -50%);
+      width: 1240px;
+      text-align: center;
+      opacity: 0;
+      z-index: 14;
+    }
+    [data-composition-id="s06"] .s6-finale-date {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: #7ff7b4;
+      margin-bottom: 18px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s06"] .s6-finale-title {
+      font-family: var(--font-serif);
+      font-size: 62px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.1em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s06"] .s6-finale-rule {
+      width: 220px;
+      height: 1.5px;
+      margin: 26px auto 22px;
+      background: linear-gradient(90deg, transparent, rgba(127, 247, 180, 0.82), transparent);
+      transform-origin: center center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s06"] .s6-finale-sub {
+      font-family: var(--font-sans);
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: rgba(214, 224, 238, 0.86);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96);
+      opacity: 0;
     }
   </style>
 
   <div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-duration="80.58">
     <div class="scene-stage">
+      <!-- Chapter 2 Title Card (0.0s -> 3.6s) -->
       <div class="chapter-overlay ch-card">
         <div class="chapter-num">第二章</div>
         <div class="chapter-rule"></div>
@@ -224,254 +780,322 @@
         <div class="chapter-sub">1994.10 — 1995.04 · 两次发病与 50 天误诊链</div>
       </div>
 
-      <div class="content-zone s06-wrap">
-        <!-- Top Compact Header -->
-        <div class="s06-header s06-chrome">
-          <div>
-            <div class="kicker" style="margin-bottom:4px; color:#e86b52;">临床病程追踪 · 1994.10 — 1995.01</div>
-            <div class="card-h2" style="margin-bottom:0; font-size:32px;">第一次发病曲线：在校恶化与离校好转</div>
+      <!-- A+B HYBRID DOCUMENTARY CINEMA STAGE -->
+      <div id="s06-doc-stage" class="doc-film-stage" data-layout-ignore>
+
+        <!-- SHOT 1 (3.15s - 24.45s): 1994.10 Brief Blindness & Glasses -->
+        <div id="s06-shot-1" class="film-shot">
+          <div class="film-tag">
+            <span class="film-tag-dot amber"></span>
+            <span>1994.10 · 清华园 · 情景示意</span>
           </div>
-          <div class="s06-status-wrap">
-            <div class="s06-status-pill s06-st-1"><span class="s06-dot"></span>在校 · 早期异常预警</div>
-            <div class="s06-status-pill crimson s06-st-2"><span class="s06-dot"></span>在校 · 症状剧烈恶化</div>
-            <div class="s06-status-pill blue s06-st-3"><span class="s06-dot"></span>离校住院 · 病因未明</div>
-            <div class="s06-status-pill green s06-st-4"><span class="s06-dot"></span>离开校园 · 神奇好转</div>
+          <div class="shot-photo-wrap">
+            <img id="s06-s1-photo" class="shot-photo s1-photo" src="assets/images/s06_optics_glasses_1994.jpg" alt="隐形眼镜盒与框架眼镜情景示意" />
           </div>
-        </div>
+          <div class="s1-scrim"></div>
+          <div id="s06-s1-scotoma" class="s1-scotoma"></div>
+          <canvas id="s06-optic-canvas" width="1920" height="1080"></canvas>
 
-        <!-- Main Clinical Curve Monitor Stage (exact 1752 x 720, strictly above subtitle safe zone) -->
-        <div class="s06-chart-stage s06-chrome">
-          <svg class="s06-svg" viewBox="0 0 1752 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="1994年10月至1995年1月朱令第一次发病与离校好转趋势曲线">
-            <defs>
-              <linearGradient id="s06-campus-zone" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#e2872c" stop-opacity="0.03" />
-                <stop offset="62%" stop-color="#c84b31" stop-opacity="0.07" />
-                <stop offset="100%" stop-color="#c84b31" stop-opacity="0.14" />
-              </linearGradient>
-              <linearGradient id="s06-hosp-zone" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#3a84cc" stop-opacity="0.16" />
-                <stop offset="100%" stop-color="#3a84cc" stop-opacity="0.03" />
-              </linearGradient>
-              <linearGradient id="s06-green-zone" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#42e888" stop-opacity="0.18" />
-                <stop offset="100%" stop-color="#42e888" stop-opacity="0.03" />
-              </linearGradient>
-              <linearGradient id="s06-green-area" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#42e888" stop-opacity="0.3" />
-                <stop offset="100%" stop-color="#42e888" stop-opacity="0.02" />
-              </linearGradient>
-              <linearGradient id="s06-red-area" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#e8583c" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#e8583c" stop-opacity="0.01" />
-              </linearGradient>
-              <clipPath id="s06-clip-red">
-                <rect class="s06-clip-red-rect" x="554" y="88" width="0" height="534" />
-              </clipPath>
-              <clipPath id="s06-clip-green">
-                <rect class="s06-clip-green-rect" x="1318" y="88" width="0" height="534" />
-              </clipPath>
-              <filter id="s06-glow-red" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-              <filter id="s06-glow-green" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
+          <div class="s1-editorial">
+            <div id="s06-s1-kicker" class="s1-kicker">1994 年 10 月 · 开学刚满一月</div>
+            <div id="s06-s1-title" class="s1-title">两次突如其来的短暂失明</div>
+            <div id="s06-s1-rule" class="s1-rule"></div>
 
-            <!-- Background Zones (3 clean non-overlapping bands: Campus Red | Hospital Blue | Recovery Green) -->
-            <rect class="s06-zone-campus" x="112" y="88" width="1018" height="534" fill="url(#s06-campus-zone)" opacity="0.35" />
-            <rect class="s06-zone-hosp" x="1130" y="88" width="188" height="534" fill="url(#s06-hosp-zone)" opacity="0" />
-            <rect class="s06-zone-green" x="1318" y="88" width="360" height="534" fill="url(#s06-green-zone)" opacity="0" />
-            <line class="s06-green-toprule" x1="1318" y1="88" x2="1678" y2="88" stroke="#42e888" stroke-width="3" opacity="0" />
-
-            <!-- Zone Top Labels -->
-            <text x="128" y="68" fill="#d9c6b0" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700" letter-spacing="1">在校期间 · 清华园（1994.10 — 12.12）</text>
-            <text class="s06-zlabel-hosp" x="1668" y="68" text-anchor="end" fill="#9ed0ff" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700" letter-spacing="1" opacity="0">离校住院 · 北京同仁医院</text>
-            <text class="s06-zlabel-green" x="1668" y="68" text-anchor="end" fill="#5ef09e" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700" letter-spacing="1" opacity="0">离校后 · 未查明病因却自行好转</text>
-
-            <!-- Horizontal Reference Grid -->
-            <g stroke="rgba(242,237,227,0.09)" stroke-width="1">
-              <line x1="112" y1="142" x2="1678" y2="142" stroke-dasharray="5 6" />
-              <line x1="112" y1="302" x2="1678" y2="302" stroke-dasharray="5 6" />
-              <line x1="112" y1="462" x2="1678" y2="462" stroke-dasharray="5 6" />
-            </g>
-
-            <!-- Axes -->
-            <line x1="112" y1="88" x2="112" y2="622" stroke="rgba(242,237,227,0.28)" stroke-width="1.5" />
-            <line x1="112" y1="622" x2="1678" y2="622" stroke="rgba(242,237,227,0.34)" stroke-width="2" />
-
-            <!-- Y-Axis Labels -->
-            <g fill="#9fb0c7" font-family="ArchiveSans, sans-serif" font-size="16" text-anchor="end">
-              <text x="96" y="148">重症</text>
-              <text x="96" y="308">剧痛</text>
-              <text x="96" y="468">轻度</text>
-              <text x="96" y="626">基线</text>
-            </g>
-
-            <!-- Subtle vertical guides for 6 key dates -->
-            <g stroke="rgba(242,237,227,0.08)" stroke-width="1">
-              <line x1="316" y1="448" x2="316" y2="622" />
-              <line x1="650" y1="318" x2="650" y2="622" />
-              <line x1="868" y1="186" x2="868" y2="622" />
-              <line x1="1046" y1="138" x2="1046" y2="622" />
-              <line x1="1318" y1="162" x2="1318" y2="622" />
-              <line x1="1604" y1="536" x2="1604" y2="622" />
-            </g>
-
-            <!-- 12.12 Campus-Exit Vertical Divider -->
-            <g class="s06-exit-divider" opacity="0">
-              <line x1="1130" y1="88" x2="1130" y2="622" stroke="#7fb9f0" stroke-width="2" stroke-dasharray="8 6" />
-              <rect x="1072" y="48" width="116" height="30" rx="2" fill="#13253a" stroke="#7fb9f0" stroke-width="1.4" />
-              <text x="1130" y="68" text-anchor="middle" fill="#e6f2ff" font-family="ArchiveMono, ArchiveSans, monospace" font-size="15" font-weight="700">12.12 离校</text>
-            </g>
-
-            <!-- Translucent Area Fills under key segments (clipped to track active stroke) -->
-            <path class="s06-area-red" clip-path="url(#s06-clip-red)" d="M 554 600 C 594 600 612 376 650 318 C 696 250 788 214 868 186 C 936 162 992 142 1046 138 C 1084 136 1106 144 1130 148 C 1196 154 1258 158 1318 162 L 1318 622 L 554 622 Z" fill="url(#s06-red-area)" opacity="0.95" />
-            <path class="s06-area-green" clip-path="url(#s06-clip-green)" d="M 1318 162 C 1382 178 1420 358 1468 456 C 1498 516 1538 536 1604 536 L 1604 622 L 1318 622 Z" fill="url(#s06-green-area)" opacity="1" />
-
-            <!-- Clinical Course Curve Segments -->
-            <path class="s06-seg s06-seg-1a" d="M 112 608 L 166 608 C 194 608 206 464 228 464 C 248 464 258 524 274 524 C 290 524 300 448 316 448" fill="none" stroke="#f0a44d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path class="s06-seg s06-seg-1b" d="M 316 448 C 344 448 364 594 426 598" fill="none" stroke="#f0a44d" stroke-width="4.5" stroke-linecap="round" />
-            <path class="s06-seg s06-seg-2a" d="M 426 598 L 554 600" fill="none" stroke="#c88a4a" stroke-width="4" stroke-linecap="round" />
-            <path class="s06-seg s06-seg-2b" d="M 554 600 C 594 600 612 376 650 318" fill="none" stroke="#ff6e54" stroke-width="5" stroke-linecap="round" filter="url(#s06-glow-red)" />
-            <path class="s06-seg s06-seg-3" d="M 650 318 C 696 250 788 214 868 186" fill="none" stroke="#ff5940" stroke-width="5" stroke-linecap="round" filter="url(#s06-glow-red)" />
-            <path class="s06-seg s06-seg-4a" d="M 868 186 C 936 162 992 142 1046 138" fill="none" stroke="#ff3e30" stroke-width="5.5" stroke-linecap="round" filter="url(#s06-glow-red)" />
-            <path class="s06-seg s06-seg-4b" d="M 1046 138 C 1084 136 1106 144 1130 148" fill="none" stroke="#ff5940" stroke-width="5" stroke-linecap="round" />
-            <path class="s06-seg s06-seg-5" d="M 1130 148 C 1196 154 1258 158 1318 162" fill="none" stroke="#ff6b52" stroke-width="5" stroke-linecap="round" filter="url(#s06-glow-red)" />
-            <!-- Seg 6: Steep recovery descent into green recovery plateau at 1995.01.23 -->
-            <path class="s06-seg s06-seg-6" d="M 1318 162 C 1382 178 1420 358 1468 456 C 1498 516 1538 536 1604 536" fill="none" stroke="#42e888" stroke-width="6" stroke-linecap="round" filter="url(#s06-glow-green)" />
-
-            <!-- Key Nodes & Minimal Inline Labels -->
-            <g class="s06-node s06-node-1" opacity="0">
-              <circle cx="316" cy="448" r="14" fill="rgba(240,164,77,0.22)" />
-              <circle cx="316" cy="448" r="7" fill="#f0a44d" stroke="#0b1017" stroke-width="2.5" />
-              <text x="316" y="422" text-anchor="middle" fill="#ffd294" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">两次短暂失明</text>
-            </g>
-
-            <g class="s06-node s06-node-2" opacity="0">
-              <circle cx="650" cy="318" r="15" fill="rgba(255,110,84,0.24)" />
-              <circle cx="650" cy="318" r="7.5" fill="#ff6e54" stroke="#0b1017" stroke-width="2.5" />
-              <text x="668" y="325" text-anchor="start" fill="#ffb1a3" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">剧烈腹痛</text>
-            </g>
-
-            <g class="s06-node s06-node-3" opacity="0">
-              <circle cx="868" cy="186" r="15" fill="rgba(255,89,64,0.25)" />
-              <circle cx="868" cy="186" r="7.5" fill="#ff5940" stroke="#0b1017" stroke-width="2.5" />
-              <text x="854" y="158" text-anchor="middle" fill="#ffaba0" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">关节痛 · 大把脱发</text>
-            </g>
-
-            <g class="s06-node s06-node-4" opacity="0">
-              <circle cx="1046" cy="138" r="18" fill="rgba(255,62,48,0.28)" />
-              <circle cx="1046" cy="138" r="8" fill="#ff3e30" stroke="#ffffff" stroke-width="2" />
-              <text x="1046" y="114" text-anchor="middle" fill="#ffd4ce" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">忍痛独奏《广陵散》</text>
-            </g>
-
-            <g class="s06-node s06-node-5" opacity="0">
-              <circle cx="1318" cy="162" r="15" fill="rgba(255,107,82,0.24)" />
-              <circle cx="1318" cy="162" r="7.5" fill="#ff6b52" stroke="#0b1017" stroke-width="2.5" />
-              <text x="1318" y="136" text-anchor="middle" fill="#ffc4ba" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">住院一月 · 病因未明</text>
-            </g>
-
-            <!-- Recovery Slope Callout (cleanly right of the steep green drop) -->
-            <g class="s06-recovery-callout" opacity="0">
-              <line x1="1454" y1="274" x2="1498" y2="366" stroke="#5ef09e" stroke-width="2.5" />
-              <polygon points="1503,375 1489,365 1502,358" fill="#5ef09e" />
-              <text x="1484" y="274" text-anchor="start" fill="#7ff7b4" font-family="ArchiveSans, sans-serif" font-size="21" font-weight="700">症状回落</text>
-              <text x="1484" y="302" text-anchor="start" fill="#c7f7db" font-family="ArchiveSans, sans-serif" font-size="17">头顶冒出新发茬</text>
-            </g>
-
-            <!-- Node 6: Jan 23 (CRT Green Climax, label cleanly above plateau with zero curve touch) -->
-            <g class="s06-node s06-node-6" opacity="0">
-              <circle cx="1604" cy="536" r="20" fill="rgba(66,232,136,0.28)" />
-              <circle cx="1604" cy="536" r="8.5" fill="#42e888" stroke="#ffffff" stroke-width="2" />
-              <text x="1604" y="498" text-anchor="middle" fill="#7ff7b4" font-family="ArchiveSans, sans-serif" font-size="20" font-weight="700">好转 · 坚决出院</text>
-            </g>
-
-            <!-- X-Axis Date Ticks -->
-            <g font-family="ArchiveMono, ArchiveSans, monospace" font-size="18" font-weight="700" text-anchor="middle">
-              <g class="s06-tick s06-tick-1" opacity="0.45">
-                <line x1="316" y1="622" x2="316" y2="634" stroke="#f0a44d" stroke-width="2" />
-                <text x="316" y="664" fill="#f0a44d">1994.10</text>
-              </g>
-              <g class="s06-tick s06-tick-2" opacity="0.45">
-                <line x1="650" y1="622" x2="650" y2="634" stroke="#ff846b" stroke-width="2" />
-                <text x="650" y="664" fill="#ff9d8a">11.24</text>
-              </g>
-              <g class="s06-tick s06-tick-3" opacity="0.45">
-                <line x1="868" y1="622" x2="868" y2="634" stroke="#ff846b" stroke-width="2" />
-                <text x="868" y="664" fill="#ff9d8a">12.05–08</text>
-              </g>
-              <g class="s06-tick s06-tick-4" opacity="0.45">
-                <line x1="1046" y1="622" x2="1046" y2="634" stroke="#ff5e4d" stroke-width="2" />
-                <text x="1046" y="664" fill="#ff846b">12.11</text>
-              </g>
-              <g class="s06-tick s06-tick-5" opacity="0.45">
-                <line x1="1318" y1="622" x2="1318" y2="634" stroke="#9ed0ff" stroke-width="2" />
-                <text x="1318" y="664" fill="#9ed0ff">12.23</text>
-              </g>
-              <g class="s06-tick s06-tick-6" opacity="0.45">
-                <line x1="1604" y1="622" x2="1604" y2="634" stroke="#42e888" stroke-width="2.5" />
-                <text x="1604" y="664" fill="#5ef09e">1995.01.23</text>
-              </g>
-            </g>
-          </svg>
-
-          <!-- Single-Focus Cards (ONLY ONE visible at any time, anchored in upper-left open sky) -->
-          <div class="s06-focus-card amber s06-fc-1">
-            <div class="s06-fc-date">1994.10 · 早期预警</div>
-            <div class="s06-fc-title">两次短暂失明、视力模糊</div>
-            <div class="s06-fc-sub">两院眼科查无病因 · 自愈后改戴框架眼镜</div>
-          </div>
-
-          <div class="s06-focus-card crimson s06-fc-2">
-            <div class="s06-fc-date">1994.11.24 · 21 岁生日</div>
-            <div class="s06-fc-title">骤发剧烈腹痛</div>
-            <div class="s06-fc-sub">父女庆生刚点菜便痛极难食，第一次发病爆发</div>
-          </div>
-
-          <div class="s06-footnote-toast s06-note-1124">
-            口径注：庆生饭日期有 11.24 与 12 月初两种报道，腹痛脱发爆发期一致。
-          </div>
-
-          <div class="s06-focus-card crimson s06-fc-3">
-            <div class="s06-fc-date">1994.12.05 — 12.08</div>
-            <div class="s06-fc-title">疼痛蔓延、长发大把脱落</div>
-            <div class="s06-fc-sub">蔓延至胃、腰与四肢关节 · 8 日起大把掉发</div>
-          </div>
-
-          <div class="s06-photo-card s06-fc-4">
-            <div class="photo-inner">
-              <img class="kb-img" data-layout-allow-overflow src="assets/images/zhu_ling_guqin_129_stage.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="1994.12.11带病演出" />
+            <div id="s06-s1-note1" class="s1-note-group">
+              <div id="s06-s1-bar1" class="s1-note-bar"></div>
+              <div class="s1-note-head">校医院 · 北医三院眼科</div>
+              <div class="s1-note-sub">相继检查，均未查出明确病因；数日后视力自行恢复</div>
             </div>
-            <div class="photo-caption">1994.12.11 · 腹痛半月、脱发 3 天仍登台独奏</div>
-          </div>
 
-          <div class="s06-focus-card blue s06-fc-5">
-            <div class="s06-fc-date">1994.12.23 · 北京同仁医院</div>
-            <div class="s06-fc-title">住院一月，仍查不出病因</div>
-            <div class="s06-fc-sub">长发彻底掉光，腰部长出带状疱疹</div>
-          </div>
-
-          <div class="s06-focus-card green s06-fc-6">
-            <div class="s06-fc-date">1995.01.23 · 关键反差</div>
-            <div class="s06-fc-title">离开校园后自行好转</div>
-            <div class="s06-fc-sub">头顶冒出新发茬 · 惦记功课坚决要求出院</div>
+            <div id="s06-s1-swap" class="s1-swap-row">
+              <span class="s1-old-lens">
+                摘掉隐形眼镜
+                <span id="s06-s1-strike" class="s1-strike"></span>
+              </span>
+              <span class="s1-arrow">→</span>
+              <span class="s1-new-glasses">换上框架眼镜</span>
+            </div>
           </div>
         </div>
 
-        <!-- Minimal Footer Note (strictly above bottom captions) -->
-        <div class="s06-footer s06-chrome">
-          <span>注：纵轴为据公开报道还原的症状演变定性示意，非实测生理数值。</span>
-          <span>档案依据：央视《社会记录》·《三联生活周刊》· 同仁医院住院报道</span>
+        <!-- SHOT 2 (23.85s - 40.05s): 1994.11.24 21st Birthday Night -->
+        <div id="s06-shot-2" class="film-shot">
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1994.11.24 · 清华周边餐馆 · 情景示意</span>
+          </div>
+          <div class="shot-photo-wrap">
+            <img id="s06-s2-photo" class="shot-photo s2-photo" src="assets/images/s06_birthday_table_1994.jpg" alt="冬夜小馆未动筷的餐桌情景示意" />
+          </div>
+          <div class="s2-scrim"></div>
+          <div id="s06-s2-chill" class="s2-chill-veil"></div>
+
+          <div class="s2-editorial">
+            <div id="s06-s2-storm" class="s2-storm-kicker">更大的风暴骤然袭来</div>
+            <div id="s06-s2-date" class="s2-date-hero">1994.11.24</div>
+            <div id="s06-s2-title" class="s2-title">二十一岁生日夜</div>
+            <div id="s06-s2-rule" class="s2-rule"></div>
+            <div id="s06-s2-detail" class="s2-detail">据央视《社会记录》等报道，当晚父亲赴校旁陪她庆生，菜刚点上</div>
+            <div id="s06-s2-crisis" class="s2-crisis">剧烈腹痛突袭 · 什么也吃不下</div>
+          </div>
+
+          <div id="s06-s2-footnote" class="s2-footnote">
+            口径注：庆生饭日期有 11 月 24 日与 12 月初两种公开报道，腹痛脱发爆发期一致。
+          </div>
         </div>
+
+        <!-- SHOT 3 (39.45s - 48.20s): 1994.12.05-08 Spreading Pain & Hair Loss -->
+        <div id="s06-shot-3" class="film-shot">
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1994.12.05 — 12.08 · 症状急剧扩散 · 情景示意</span>
+          </div>
+          <div class="shot-photo-wrap">
+            <img id="s06-s3-photo" class="shot-photo s3-photo" src="assets/images/s06_hair_pillow_1994.jpg" alt="宿舍枕巾与木梳上脱落长发情景示意" />
+          </div>
+          <div class="s3-scrim"></div>
+
+          <div class="s3-editorial">
+            <div id="s06-s3-phase-a" class="s3-phase-a">
+              <div id="s06-s3-date" class="s3-date">1994.12.05</div>
+              <div id="s06-s3-headline" class="s3-headline">疼痛向全身迅速蔓延</div>
+
+              <svg class="s3-spread-svg" viewBox="0 0 560 214" role="img" aria-label="疼痛蔓延至胃、腰与四肢关节示意">
+                <defs>
+                  <filter id="s06-s3-glow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <!-- Vertical hairline spine -->
+                <path id="s06-s3-spine" d="M 16 14 L 16 184" fill="none" stroke="rgba(255,114,90,0.72)" stroke-width="2" />
+                <!-- Branch 1: Stomach -->
+                <path id="s06-s3-br1" d="M 16 32 L 72 32" fill="none" stroke="#ff7c64" stroke-width="2" />
+                <g id="s06-s3-nd1" opacity="0">
+                  <circle cx="16" cy="32" r="11" fill="rgba(255,110,84,0.22)" />
+                  <circle cx="16" cy="32" r="5" fill="#ff7c64" filter="url(#s06-s3-glow)" />
+                  <text x="90" y="40" fill="#f7f2e8" font-family="ArchiveSerif, serif" font-size="30" font-weight="700" letter-spacing="2">胃部剧烈绞痛</text>
+                </g>
+                <!-- Branch 2: Lower Back -->
+                <path id="s06-s3-br2" d="M 16 106 L 72 106" fill="none" stroke="#ff6248" stroke-width="2" />
+                <g id="s06-s3-nd2" opacity="0">
+                  <circle cx="16" cy="106" r="11" fill="rgba(255,98,72,0.24)" />
+                  <circle cx="16" cy="106" r="5" fill="#ff6248" filter="url(#s06-s3-glow)" />
+                  <text x="90" y="114" fill="#f7f2e8" font-family="ArchiveSerif, serif" font-size="30" font-weight="700" letter-spacing="2">腰部阵阵刺痛</text>
+                </g>
+                <!-- Branch 3: Limbs & Joints -->
+                <path id="s06-s3-br3" d="M 16 180 L 72 180" fill="none" stroke="#ff4836" stroke-width="2.2" />
+                <g id="s06-s3-nd3" opacity="0">
+                  <circle cx="16" cy="180" r="12" fill="rgba(255,72,54,0.28)" />
+                  <circle cx="16" cy="180" r="5.5" fill="#ff4836" filter="url(#s06-s3-glow)" />
+                  <text x="90" y="188" fill="#ffb8aa" font-family="ArchiveSerif, serif" font-size="30" font-weight="700" letter-spacing="2">四肢关节剧痛</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="s06-s3-phase-b" class="s3-phase-b">
+              <div id="s06-s3-bdiv" class="s3-b-divider"></div>
+              <div class="s3-b-date">1994.12.08</div>
+              <div class="s3-b-title">长发一把一把往下掉</div>
+              <div class="s3-b-sub">距离北京音乐厅专场演出，仅剩最后三天</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOT 4 (47.60s - 58.25s): Real 1994.12.11 Archival Footage + Dec 12 Exit -->
+        <div id="s06-shot-4" class="film-shot">
+          <div class="film-tag">
+            <span class="film-tag-dot amber"></span>
+            <span>1994.12.11 · 北京音乐厅 · 历史录像存档</span>
+          </div>
+          <div id="s06-s4-media" class="s4-media-wrap">
+            <video
+              id="s06-guqin-video"
+              class="clip s4-video"
+              src="assets/video/guanglingsan_1994.mp4"
+              poster="assets/images/zhu_ling_guqin_performance.jpg"
+              muted
+              playsinline
+              data-start="47.55"
+              data-duration="10.9"
+            ></video>
+          </div>
+          <div class="s4-scrim"></div>
+
+          <div id="s06-s4-right" class="s4-editorial-right">
+            <div id="s06-s4-kicker" class="s4-kicker">1994 年 12 月 11 日 · “一二·九”专场</div>
+            <div id="s06-s4-title" class="s4-title">忍痛独奏《广陵散》</div>
+            <div id="s06-s4-rule" class="s4-rule"></div>
+            <div id="s06-s4-meta" class="s4-meta-list">
+              <div>腹痛折磨半月余 · 脱发已历三天</div>
+              <div>极度要强的她，<span class="s4-meta-em">饿着肚子硬撑完全场演出</span></div>
+            </div>
+          </div>
+
+          <div id="s06-s4-cold" class="s4-cold-veil"></div>
+          <div id="s06-s4-exit" class="s4-exit-center">
+            <div class="s4-exit-kicker">1994 年 12 月 12 日 · 离开清华园</div>
+            <div class="s4-exit-title">次日剧痛难忍，独自回家</div>
+            <div id="s06-s4-exit-rule" class="s4-exit-rule"></div>
+          </div>
+        </div>
+
+        <!-- SHOT 5 (57.65s - 69.05s): 1994.12.23 Tongren Hospital Ward -->
+        <div id="s06-shot-5" class="film-shot">
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1994.12.23 · 北京同仁医院 · 情景示意</span>
+          </div>
+          <div class="shot-photo-wrap">
+            <img id="s06-s5-photo" class="shot-photo s5-photo" src="assets/images/s06_tongren_ward_1994.jpg" alt="1994年冬日医院住院病房情景示意" />
+          </div>
+          <div class="s5-scrim"></div>
+
+          <div class="s5-editorial">
+            <div id="s06-s5-date" class="s5-date">1994 年 12 月 23 日 · 消化内科</div>
+            <div id="s06-s5-headline" class="s5-headline">住进北京同仁医院</div>
+
+            <div class="s5-log">
+              <div id="s06-s5-rail" class="s5-rail"></div>
+
+              <div id="s06-s5-item1" class="s5-item">
+                <div class="s5-dot"></div>
+                <div class="s5-item-title">长发彻底掉光 · 腰生带状疱疹</div>
+                <div class="s5-item-sub">全身剧痛持续叠加，典型重金属中毒表征却未被识别</div>
+              </div>
+
+              <div id="s06-s5-item2" class="s5-item">
+                <div class="s5-dot crimson"></div>
+                <div class="s5-item-title crimson">住院整整一月 · 仍查不出病因</div>
+                <div class="s5-item-sub">多项常规消化道与神经科排查均无明确结论</div>
+              </div>
+            </div>
+
+            <canvas id="s06-ward-trace" width="520" height="54"></canvas>
+          </div>
+        </div>
+
+        <!-- SHOT 6 (68.45s - 80.58s): Leaving Campus Recovery Curve + Jan 23 Finale -->
+        <div id="s06-shot-6" class="film-shot">
+          <div class="film-tag">
+            <span class="film-tag-dot green"></span>
+            <span>1995.01 · 离校后的转折 · 情景示意</span>
+          </div>
+          <div class="shot-photo-wrap">
+            <img id="s06-s6-photo" class="shot-photo s6-photo" src="assets/images/s06_recovery_window_1995.jpg" alt="冬日晨光洒向病房窗台与课本情景示意" />
+          </div>
+          <div class="s6-scrim"></div>
+          <canvas id="s06-motes-canvas" width="1920" height="1080"></canvas>
+
+          <!-- Frameless luminous turning-point clinical trajectory (zero boxes, zero borders) -->
+          <div id="s06-s6-curve-layer" class="s6-curve-layer">
+            <div id="s06-s6-kicker" class="s6-curve-kicker">未查明病因 · 却出现反常转机</div>
+            <div id="s06-s6-title" class="s6-curve-title">离开校园后，身体渐渐自行好转</div>
+
+            <svg class="s6-curve-svg" viewBox="0 0 1010 390" role="img" aria-label="在校持续恶化与12月12日离校后自行好转定性曲线">
+              <defs>
+                <linearGradient id="s06-s6-redgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f0a44d" />
+                  <stop offset="55%" stop-color="#ff6e54" />
+                  <stop offset="100%" stop-color="#ff3e30" />
+                </linearGradient>
+                <linearGradient id="s06-s6-greengrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ff6e54" />
+                  <stop offset="28%" stop-color="#64d6a8" />
+                  <stop offset="100%" stop-color="#5ef09e" />
+                </linearGradient>
+                <filter id="s06-s6-glow-r" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="s06-s6-glow-g" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="5.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Minimal baseline hairline only (no chart box, no grid clutter) -->
+              <line x1="16" y1="316" x2="982" y2="316" stroke="rgba(242,237,227,0.22)" stroke-width="1.2" />
+
+              <!-- Campus Escalation Segment: Oct -> Nov 24 -> Dec 11 -> Dec 12 -->
+              <path
+                id="s06-s6-path-red"
+                d="M 36 296 C 88 296 118 218 158 226 C 198 234 226 290 280 288 C 330 286 358 158 412 122 C 466 86 524 62 590 62"
+                fill="none"
+                stroke="url(#s06-s6-redgrad)"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                filter="url(#s06-s6-glow-r)"
+              />
+
+              <!-- Dec 12 Campus Exit Luminous Vertical Boundary -->
+              <g id="s06-s6-divider" opacity="0">
+                <line x1="590" y1="22" x2="590" y2="316" stroke="rgba(140,196,245,0.78)" stroke-width="1.8" stroke-dasharray="6 6" />
+                <text x="590" y="14" text-anchor="middle" fill="#a8d4ff" font-family="ArchiveMono, ArchiveSans, monospace" font-size="16" font-weight="700" letter-spacing="2">12.12 离开校园</text>
+              </g>
+
+              <!-- Recovery Descent Segment: Dec 12 -> Dec 23 -> Jan 23 -->
+              <path
+                id="s06-s6-path-green"
+                d="M 590 62 C 648 64 682 82 718 114 C 766 160 802 248 858 276 C 892 292 918 294 942 294"
+                fill="none"
+                stroke="url(#s06-s6-greengrad)"
+                stroke-width="5.2"
+                stroke-linecap="round"
+                filter="url(#s06-s6-glow-g)"
+              />
+
+              <!-- Floating Minimal Node Annotations -->
+              <g id="s06-s6-lbl-campus" opacity="0">
+                <circle cx="412" cy="122" r="5" fill="#ff6e54" />
+                <text x="396" y="100" text-anchor="end" fill="#ffb1a3" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700">在校期间 · 持续恶化</text>
+              </g>
+
+              <g id="s06-s6-lbl-hair" opacity="0">
+                <circle cx="792" cy="212" r="6" fill="#5ef09e" filter="url(#s06-s6-glow-g)" />
+                <line x1="792" y1="212" x2="826" y2="174" stroke="rgba(127,247,180,0.82)" stroke-width="1.6" />
+                <text x="836" y="170" text-anchor="start" fill="#88f7b8" font-family="ArchiveSerif, serif" font-size="25" font-weight="700">症状回落</text>
+                <text x="836" y="198" text-anchor="start" fill="#d3f7e2" font-family="ArchiveSans, sans-serif" font-size="18">头顶冒出新发茬</text>
+              </g>
+
+              <g id="s06-s6-lbl-jan23" opacity="0">
+                <circle cx="942" cy="294" r="14" fill="rgba(94,240,158,0.24)" />
+                <circle cx="942" cy="294" r="6.5" fill="#5ef09e" stroke="#ffffff" stroke-width="1.8" />
+                <text x="942" y="266" text-anchor="middle" fill="#88f7b8" font-family="ArchiveSans, sans-serif" font-size="19" font-weight="700">好转出院</text>
+              </g>
+
+              <!-- Minimal X-Axis Date Markers -->
+              <g font-family="ArchiveMono, ArchiveSans, monospace" font-size="16" font-weight="700" text-anchor="middle">
+                <text x="158" y="348" fill="rgba(240,164,77,0.88)">1994.10</text>
+                <text x="412" y="348" fill="rgba(255,146,122,0.9)">11.24 爆发</text>
+                <text x="590" y="348" fill="rgba(164,198,232,0.92)">12.12</text>
+                <text x="718" y="348" fill="rgba(164,198,232,0.86)">12.23 住院</text>
+                <text x="942" y="348" fill="#7ff7b4">1995.01.23</text>
+              </g>
+            </svg>
+
+            <div id="s06-s6-note" class="s6-curve-note">注：曲线为据公开病程记录还原的定性趋势示意，非实测生理指标。</div>
+          </div>
+
+          <!-- Jan 23 Finale Focus-Pull -->
+          <div id="s06-s6-veil" class="s6-finale-veil"></div>
+          <div id="s06-s6-finale" class="s6-finale-block">
+            <div class="s6-finale-date">1995 年 1 月 23 日</div>
+            <div class="s6-finale-title">惦记功课的她，坚决要求出院</div>
+            <div id="s06-s6-frule" class="s6-finale-rule"></div>
+            <div id="s06-s6-fsub" class="s6-finale-sub">病因仍未查明 · 一个月后，她将重返清华园</div>
+          </div>
+        </div>
+
       </div>
 
       <div class="crt-scanlines" data-layout-ignore></div>
@@ -486,21 +1110,19 @@
       if (!root) return;
       const tl = gsap.timeline({ paused: true });
       const D = 80.58;
+      const q = (sel) => root.querySelector(sel);
 
-      // Chapter card 0 -> 3.6s
-      const chCard = root.querySelector(".ch-card");
+      // Chapter 2 Title Card (0.0 -> 3.6s)
+      const chCard = q(".ch-card");
       if (chCard) {
         tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
         tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
         tl.set(chCard, { pointerEvents: "none", visibility: "hidden" }, 3.6);
       }
 
-      // Chrome fade-in after chapter card
-      tl.fromTo(root.querySelectorAll(".s06-chrome"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 3.35);
-
-      // Prepare SVG path lengths for crisp draw animations
+      // Helper to prepare SVG stroke draw
       function prepPath(sel) {
-        const p = root.querySelector(sel);
+        const p = q(sel);
         if (!p) return null;
         const len = p.getTotalLength();
         p.style.strokeDasharray = len;
@@ -508,116 +1130,395 @@
         return { el: p, len: len };
       }
 
-      const seg1a = prepPath(".s06-seg-1a");
-      const seg1b = prepPath(".s06-seg-1b");
-      const seg2a = prepPath(".s06-seg-2a");
-      const seg2b = prepPath(".s06-seg-2b");
-      const seg3 = prepPath(".s06-seg-3");
-      const seg4a = prepPath(".s06-seg-4a");
-      const seg4b = prepPath(".s06-seg-4b");
-      const seg5 = prepPath(".s06-seg-5");
-      const seg6 = prepPath(".s06-seg-6");
+      const show = (sel, at, dur = 0.55) => {
+        const el = q(sel);
+        if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+      };
+      const hide = (sel, at, dur = 0.45) => {
+        const el = q(sel);
+        if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
+      };
 
-      function drawSeg(seg, at, dur, ease) {
-        if (!seg) return;
-        tl.to(seg.el, { strokeDashoffset: 0, duration: dur, ease: ease || "power1.inOut" }, at);
+      // =====================================================================
+      // DETERMINISTIC CANVAS EFFECTS (100% driven by GSAP clockState.t)
+      // 1) Shot 1: Subtle ophthalmic optical refraction reticle over lenses
+      // 2) Shot 5: Quiet hospital diagnostic baseline trace
+      // 3) Shot 6: Soft floating winter morning dust motes in sunlight beam
+      // =====================================================================
+      const opticCanvas = q("#s06-optic-canvas");
+      const opticCtx = opticCanvas ? opticCanvas.getContext("2d") : null;
+      function drawOpticReticle(t) {
+        if (!opticCtx) return;
+        const w = opticCanvas.width;
+        const h = opticCanvas.height;
+        opticCtx.clearRect(0, 0, w, h);
+        if (t < 7.8 || t > 20.4) return;
+
+        // Smooth envelope peaking during blindness & eye-clinic exam (8.4s - 18.2s)
+        let alpha = 0;
+        if (t < 8.8) alpha = (t - 7.8) / 1.0;
+        else if (t < 17.8) alpha = 1;
+        else alpha = Math.max(0, 1 - (t - 17.8) / 1.8);
+        alpha *= 0.34;
+        if (alpha <= 0.005) return;
+
+        // Track subtly with the right-side eyeglasses center
+        const p = Math.min(1, Math.max(0, (t - 3.15) / 21.3));
+        const cx = 1320 - p * 42;
+        const cy = 602 - p * 18;
+
+        // Instability jitter during the two brief blindness pulses
+        const blurWave =
+          Math.exp(-Math.pow((t - 9.6) / 0.8, 2)) +
+          Math.exp(-Math.pow((t - 12.1) / 0.9, 2));
+        const baseR = 136 + blurWave * 38 + Math.sin(t * 1.6) * 5;
+
+        opticCtx.save();
+        opticCtx.translate(cx, cy);
+        opticCtx.strokeStyle = `rgba(240, 198, 138, ${alpha.toFixed(3)})`;
+        opticCtx.lineWidth = 1.2;
+
+        // Outer broken calibration ring
+        for (let k = 0; k < 4; k++) {
+          const a0 = k * (Math.PI / 2) + 0.24 + t * 0.08;
+          const a1 = a0 + 1.08;
+          opticCtx.beginPath();
+          opticCtx.arc(0, 0, baseR, a0, a1);
+          opticCtx.stroke();
+        }
+
+        // Inner fine refractive circle
+        opticCtx.strokeStyle = `rgba(176, 210, 242, ${(alpha * 0.85).toFixed(3)})`;
+        opticCtx.setLineDash([4, 7]);
+        opticCtx.beginPath();
+        opticCtx.arc(0, 0, baseR * 0.68, 0, Math.PI * 2);
+        opticCtx.stroke();
+        opticCtx.setLineDash([]);
+
+        // Minimal hairline axis ticks (pure geometric, zero English)
+        const tickIn = baseR - 12;
+        const tickOut = baseR + 18;
+        for (let d = 0; d < 4; d++) {
+          const ang = d * (Math.PI / 2);
+          opticCtx.beginPath();
+          opticCtx.moveTo(Math.cos(ang) * tickIn, Math.sin(ang) * tickIn);
+          opticCtx.lineTo(Math.cos(ang) * tickOut, Math.sin(ang) * tickOut);
+          opticCtx.stroke();
+        }
+        opticCtx.restore();
       }
 
-      function showCard(sel, at, hideAt) {
-        const el = root.querySelector(sel);
-        if (!el) return;
-        tl.fromTo(el, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
-        if (typeof hideAt === "number") {
-          tl.to(el, { autoAlpha: 0, y: -10, duration: 0.38, ease: "power2.in" }, hideAt);
+      const traceCanvas = q("#s06-ward-trace");
+      const traceCtx = traceCanvas ? traceCanvas.getContext("2d") : null;
+      function drawWardTrace(t) {
+        if (!traceCtx) return;
+        const w = traceCanvas.width;
+        const h = traceCanvas.height;
+        traceCtx.clearRect(0, 0, w, h);
+        if (t < 58.2 || t > 69.2) return;
+
+        const prog = Math.min(1, Math.max(0, (t - 58.6) / 9.2));
+        const drawW = w * prog;
+        const midY = h * 0.54;
+
+        // Whisper-thin reference axis
+        traceCtx.strokeStyle = "rgba(164, 198, 232, 0.16)";
+        traceCtx.lineWidth = 1;
+        traceCtx.beginPath();
+        traceCtx.moveTo(0, midY);
+        traceCtx.lineTo(w, midY);
+        traceCtx.stroke();
+
+        // Slow indeterminate clinical waveform (turns muted crimson after 65.89s)
+        const isMystery = t >= 65.89;
+        traceCtx.strokeStyle = isMystery ? "rgba(255, 134, 110, 0.72)" : "rgba(156, 204, 245, 0.68)";
+        traceCtx.lineWidth = 1.8;
+        traceCtx.beginPath();
+        for (let x = 0; x <= drawW; x += 3) {
+          const phase = x * 0.048 - t * 1.35;
+          const wave =
+            Math.sin(phase) * 7.5 +
+            Math.sin(phase * 2.3 + 0.8) * 3.4 +
+            Math.cos(phase * 0.42) * 4.2;
+          const y = midY + wave;
+          if (x === 0) traceCtx.moveTo(x, y);
+          else traceCtx.lineTo(x, y);
+        }
+        traceCtx.stroke();
+
+        // Leading subtle glowing point
+        if (drawW > 4) {
+          const lp = drawW * 0.048 - t * 1.35;
+          const ly = midY + Math.sin(lp) * 7.5 + Math.sin(lp * 2.3 + 0.8) * 3.4 + Math.cos(lp * 0.42) * 4.2;
+          traceCtx.fillStyle = isMystery ? "rgba(255, 148, 126, 0.95)" : "rgba(176, 218, 255, 0.95)";
+          traceCtx.beginPath();
+          traceCtx.arc(drawW, ly, 3.2, 0, Math.PI * 2);
+          traceCtx.fill();
         }
       }
 
-      function switchStatus(sel, at, hideAt) {
-        const el = root.querySelector(sel);
-        if (!el) return;
-        tl.fromTo(el, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, at);
-        if (typeof hideAt === "number") {
-          tl.to(el, { autoAlpha: 0, y: -6, duration: 0.3, ease: "power2.in" }, hideAt);
+      const motesCanvas = q("#s06-motes-canvas");
+      const motesCtx = motesCanvas ? motesCanvas.getContext("2d") : null;
+      // Deterministic pre-seeded dust motes in the sunlight shaft
+      const MOTES = [];
+      for (let i = 0; i < 34; i++) {
+        const s1 = Math.sin(i * 12.9898) * 43758.5453;
+        const r1 = s1 - Math.floor(s1);
+        const s2 = Math.sin(i * 78.233 + 1.7) * 43758.5453;
+        const r2 = s2 - Math.floor(s2);
+        const s3 = Math.sin(i * 39.425 + 4.2) * 43758.5453;
+        const r3 = s3 - Math.floor(s3);
+        MOTES.push({
+          x0: 760 + r1 * 880,
+          y0: 260 + r2 * 640,
+          r: 1.1 + r3 * 2.0,
+          vx: -6 - r2 * 8,
+          vy: -4 - r1 * 6,
+          ph: r3 * Math.PI * 2,
+        });
+      }
+      function drawSunMotes(t) {
+        if (!motesCtx) return;
+        const w = motesCanvas.width;
+        const h = motesCanvas.height;
+        motesCtx.clearRect(0, 0, w, h);
+        if (t < 68.4) return;
+        const lt = t - 68.4;
+        const fadeIn = Math.min(1, lt / 1.2);
+        for (let i = 0; i < MOTES.length; i++) {
+          const m = MOTES[i];
+          const x = m.x0 + m.vx * lt + Math.sin(lt * 0.7 + m.ph) * 10;
+          const y = m.y0 + m.vy * lt + Math.cos(lt * 0.5 + m.ph) * 8;
+          const twinkle = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(lt * 1.4 + m.ph));
+          const a = twinkle * fadeIn * 0.45;
+          motesCtx.fillStyle = `rgba(255, 238, 198, ${a.toFixed(3)})`;
+          motesCtx.beginPath();
+          motesCtx.arc(x, y, m.r, 0, Math.PI * 2);
+          motesCtx.fill();
         }
       }
 
-      function activateNode(nodeSel, tickSel, at, dimAt) {
-        const n = root.querySelector(nodeSel);
-        const tk = root.querySelector(tickSel);
-        if (n) {
-          tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, at);
-          if (typeof dimAt === "number") {
-            tl.to(n, { opacity: 0.74, duration: 0.4 }, dimAt);
-          }
-        }
-        if (tk) {
-          tl.to(tk, { opacity: 1, duration: 0.35 }, at);
-          if (typeof dimAt === "number") {
-            tl.to(tk, { opacity: 0.65, duration: 0.4 }, dimAt);
-          }
-        }
-      }
+      const clockState = { t: 0 };
+      tl.to(
+        clockState,
+        {
+          t: D,
+          duration: D,
+          ease: "none",
+          onUpdate: function () {
+            drawOpticReticle(clockState.t);
+            drawWardTrace(clockState.t);
+            drawSunMotes(clockState.t);
+          },
+        },
+        0
+      );
 
-      // Subtle slow Ken Burns on stage photo
-      root.querySelectorAll(".kb-img").forEach(function (img) {
-        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.08, x: -8, y: -6, duration: 12, ease: "none" }, 47.9);
-      });
+      // Master Cinema Stage Enters as Chapter 2 Title Card Fades Out (3.15s)
+      tl.fromTo(q("#s06-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
 
-      const clipRed = root.querySelector(".s06-clip-red-rect");
-      const clipGreen = root.querySelector(".s06-clip-green-rect");
+      // =====================================================================
+      // SHOT 1 (3.15s - 24.45s): 1994.10 Brief Blindness & Glasses Macro
+      // =====================================================================
+      tl.fromTo(q("#s06-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
+      tl.fromTo(
+        q("#s06-s1-photo"),
+        { scale: 1.04, x: 18, y: 8 },
+        { scale: 1.19, x: -22, y: -10, duration: 21.5, ease: "none" },
+        3.15
+      );
 
-      // === BEAT 1: 1994.10 Brief Blindness (4.92s -> 23.8s) ===
-      switchStatus(".s06-st-1", 4.6, 26.8);
-      showCard(".s06-fc-1", 4.92, 23.6);
-      drawSeg(seg1a, 8.2, 5.4, "power1.inOut");
-      activateNode(".s06-node-1", ".s06-tick-1", 11.4, 24.4);
-      drawSeg(seg1b, 17.5, 2.8, "power1.out");
+      // 4.92s: "最早的异常始于 1994 年 10 月"
+      show("#s06-s1-kicker", 4.9, 0.55);
+      // 8.40s: "开学刚一个月，健康的朱令眼睛突然两次短暂失明"
+      show("#s06-s1-title", 8.35, 0.65);
+      tl.to(q("#s06-s1-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 8.65);
 
-      // === BEAT 2: 1994.11.24 Severe Abdominal Pain (24.4s -> 39.3s) ===
-      drawSeg(seg2a, 24.4, 2.6, "none");
-      switchStatus(".s06-st-2", 27.1, 57.6);
-      showCard(".s06-fc-2", 27.2, 39.2);
-      showCard(".s06-note-1124", 29.4, 39.2);
-      drawSeg(seg2b, 27.6, 9.6, "power2.inOut");
-      if (clipRed) tl.to(clipRed, { attr: { width: 96 }, duration: 9.6, ease: "power2.inOut" }, 27.6);
-      activateNode(".s06-node-2", ".s06-tick-2", 34.8, 39.8);
-      tl.to(root.querySelector(".s06-zone-campus"), { opacity: 0.72, duration: 4.0 }, 28.0);
+      // Subjective Brief Blindness Pulses (Pulse 1: 8.8s-10.6s, Pulse 2: 11.1s-13.9s)
+      tl.to(q("#s06-s1-photo"), { filter: "blur(11px) contrast(1.08) saturate(0.52) brightness(0.34)", duration: 0.85, ease: "power2.inOut" }, 8.85);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0.86, duration: 0.85, ease: "power2.inOut" }, 8.85);
+      tl.to(q("#s06-s1-photo"), { filter: "blur(3px) contrast(1.06) saturate(0.76) brightness(0.68)", duration: 0.75, ease: "power1.out" }, 10.05);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0.25, duration: 0.75, ease: "power1.out" }, 10.05);
 
-      // === BEAT 3: 1994.12.05–08 Spreading Pain & Hair Loss (39.93s -> 47.3s) ===
-      showCard(".s06-fc-3", 39.93, 47.3);
-      drawSeg(seg3, 40.0, 6.2, "power1.inOut");
-      if (clipRed) tl.to(clipRed, { attr: { width: 314 }, duration: 6.2, ease: "power1.inOut" }, 40.0);
-      activateNode(".s06-node-3", ".s06-tick-3", 44.0, 47.9);
+      tl.to(q("#s06-s1-photo"), { filter: "blur(12px) contrast(1.08) saturate(0.5) brightness(0.38)", duration: 0.85, ease: "power2.inOut" }, 11.15);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0.78, duration: 0.85, ease: "power2.inOut" }, 11.15);
+      // 13.08s: "视力模糊" -> holds misty defocus during clinic visits
+      tl.to(q("#s06-s1-photo"), { filter: "blur(7px) contrast(1.06) saturate(0.66) brightness(0.56)", duration: 0.95, ease: "power1.out" }, 12.85);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0.42, duration: 0.95, ease: "power1.out" }, 12.85);
 
-      // === BEAT 4: 1994.12.11 Concert Hall Solo & Dec 12 Exit Campus (47.93s -> 57.3s) ===
-      showCard(".s06-fc-4", 47.93, 57.3);
-      drawSeg(seg4a, 48.1, 5.6, "power1.inOut");
-      if (clipRed) tl.to(clipRed, { attr: { width: 492 }, duration: 5.6, ease: "power1.inOut" }, 48.1);
-      activateNode(".s06-node-4", ".s06-tick-4", 50.6, 57.9);
-      drawSeg(seg4b, 55.2, 1.8, "power1.out");
-      if (clipRed) tl.to(clipRed, { attr: { width: 576 }, duration: 1.8, ease: "power1.out" }, 55.2);
-      tl.fromTo(root.querySelector(".s06-exit-divider"), { opacity: 0 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 55.3);
+      // 14.50s: "校医院和北医三院眼科都查不出病因"
+      show("#s06-s1-note1", 14.5, 0.55);
+      tl.to(q("#s06-s1-bar1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 14.55);
 
-      // === BEAT 5: 1994.12.23 Tongren Hospital (57.95s -> 68.2s) ===
-      switchStatus(".s06-st-3", 57.9, 68.4);
-      showCard(".s06-fc-5", 57.95, 68.1);
-      tl.to(root.querySelector(".s06-zone-hosp"), { opacity: 1, duration: 0.9 }, 58.0);
-      tl.to(root.querySelector(".s06-zlabel-hosp"), { opacity: 1, duration: 0.7 }, 58.2);
-      drawSeg(seg5, 58.2, 8.6, "none");
-      if (clipRed) tl.to(clipRed, { attr: { width: 764 }, duration: 8.6, ease: "none" }, 58.2);
-      activateNode(".s06-node-5", ".s06-tick-5", 62.1, 68.8);
+      // 17.78s: "几天后视力自行恢复" -> Crisp Focus Pull Restoration!
+      tl.to(q("#s06-s1-photo"), { filter: "blur(0px) contrast(1.06) saturate(0.88) brightness(0.84)", duration: 1.25, ease: "power2.out" }, 17.75);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0, duration: 1.15, ease: "power2.out" }, 17.75);
 
-      // === BEAT 6: 1995.01.23 Leaving Campus -> Dramatic Green Recovery (68.81s -> 80.58s, 9:40 CLIMAX) ===
-      switchStatus(".s06-st-4", 68.8, null);
-      showCard(".s06-fc-6", 68.81, null);
-      tl.to(root.querySelector(".s06-zlabel-hosp"), { opacity: 0, duration: 0.4 }, 68.7);
-      tl.to(root.querySelector(".s06-zone-green"), { opacity: 1, duration: 1.1, ease: "power2.out" }, 68.85);
-      tl.to(root.querySelector(".s06-green-toprule"), { opacity: 1, duration: 0.8 }, 68.9);
-      tl.to(root.querySelector(".s06-zlabel-green"), { opacity: 1, duration: 0.7 }, 69.0);
-      drawSeg(seg6, 68.9, 6.4, "power2.out");
-      if (clipGreen) tl.to(clipGreen, { attr: { width: 292 }, duration: 6.4, ease: "power2.out" }, 68.9);
-      tl.fromTo(root.querySelector(".s06-recovery-callout"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 72.3);
-      activateNode(".s06-node-6", ".s06-tick-6", 74.6, null);
+      // 20.01s: "唯一的改变是她摘掉了隐形眼镜，换上框架眼镜"
+      show("#s06-s1-swap", 20.0, 0.55);
+      tl.to(q("#s06-s1-strike"), { scaleX: 1, duration: 0.55, ease: "power2.inOut" }, 20.95);
+
+      // Cross-dissolve out of Shot 1
+      tl.to(q("#s06-shot-1"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 23.75);
+
+      // =====================================================================
+      // SHOT 2 (23.85s - 40.05s): 1994.11.24 21st Birthday Dinner Table
+      // =====================================================================
+      tl.fromTo(q("#s06-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 23.85);
+      tl.fromTo(
+        q("#s06-s2-photo"),
+        { scale: 1.03, x: -12, y: 6 },
+        { scale: 1.18, x: 14, y: -12, duration: 16.4, ease: "none" },
+        23.85
+      );
+
+      // 24.42s: "紧接着，更大的风暴袭来"
+      show("#s06-s2-storm", 24.42, 0.55);
+      // 27.20s: "1994 年 11 月 24 日"
+      show("#s06-s2-date", 27.18, 0.55);
+      // 29.39s: "朱令二十一岁生日，据央视《社会记录》等报道"
+      show("#s06-s2-title", 29.35, 0.6);
+      tl.to(q("#s06-s2-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 29.6);
+      show("#s06-s2-footnote", 30.8, 0.55);
+      // 33.44s: "当晚父亲去学校附近陪她吃饭，菜刚点上"
+      show("#s06-s2-detail", 33.4, 0.55);
+      // 37.23s: "她就腹痛难忍、什么也吃不下" -> Color chill + crimson tension
+      tl.to(q("#s06-s2-photo"), { filter: "contrast(1.12) saturate(0.66) brightness(0.62)", duration: 1.15, ease: "power2.inOut" }, 37.1);
+      tl.to(q("#s06-s2-chill"), { opacity: 1, duration: 1.1, ease: "power2.inOut" }, 37.1);
+      show("#s06-s2-crisis", 37.2, 0.55);
+
+      // Cross-dissolve out of Shot 2
+      tl.to(q("#s06-shot-2"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 39.35);
+
+      // =====================================================================
+      // SHOT 3 (39.45s - 48.20s): 1994.12.05-08 Spreading Pain & Hair Loss
+      // =====================================================================
+      tl.fromTo(q("#s06-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 39.45);
+      tl.fromTo(
+        q("#s06-s3-photo"),
+        { scale: 1.04, x: 16, y: 10 },
+        { scale: 1.18, x: -18, y: -10, duration: 9.0, ease: "none" },
+        39.45
+      );
+
+      const s3Spine = prepPath("#s06-s3-spine");
+      const s3Br1 = prepPath("#s06-s3-br1");
+      const s3Br2 = prepPath("#s06-s3-br2");
+      const s3Br3 = prepPath("#s06-s3-br3");
+
+      // 39.93s: "12 月 5 日，疼痛蔓延到胃、腰和四肢关节"
+      show("#s06-s3-date", 39.9, 0.45);
+      show("#s06-s3-headline", 40.05, 0.5);
+      if (s3Spine) tl.to(s3Spine.el, { strokeDashoffset: 0, duration: 2.2, ease: "power1.inOut" }, 40.7);
+      if (s3Br1) tl.to(s3Br1.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 40.95);
+      tl.fromTo(q("#s06-s3-nd1"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 41.0);
+      if (s3Br2) tl.to(s3Br2.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 41.7);
+      tl.fromTo(q("#s06-s3-nd2"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 41.75);
+      if (s3Br3) tl.to(s3Br3.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 42.45);
+      tl.fromTo(q("#s06-s3-nd3"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 42.5);
+
+      // 43.99s: "12 月 8 日，头发开始一把一把往下掉"
+      tl.to(q("#s06-s3-phase-a"), { opacity: 0.48, duration: 0.55, ease: "power1.inOut" }, 43.95);
+      show("#s06-s3-phase-b", 44.0, 0.55);
+      tl.to(q("#s06-s3-bdiv"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 44.05);
+      tl.to(q("#s06-s3-photo"), { filter: "contrast(1.1) saturate(0.86) brightness(0.9)", duration: 0.9, ease: "power2.out" }, 44.0);
+
+      // Cross-dissolve out of Shot 3
+      tl.to(q("#s06-shot-3"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 47.5);
+
+      // =====================================================================
+      // SHOT 4 (47.60s - 58.25s): Real 1994.12.11 Archival Footage + Dec 12 Exit
+      // =====================================================================
+      tl.fromTo(q("#s06-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 47.6);
+      tl.fromTo(
+        q("#s06-s4-media"),
+        { scale: 1.04, x: 0, y: 0 },
+        { scale: 1.15, x: -14, y: -8, duration: 10.8, ease: "none" },
+        47.6
+      );
+
+      // 47.93s: "可距“一二·九”专场只剩三天"
+      show("#s06-s4-kicker", 47.92, 0.5);
+      // 50.58s: "极度要强的她硬是饿着肚子撑完了 / 12 月 11 日的演出"
+      show("#s06-s4-title", 50.45, 0.6);
+      tl.to(q("#s06-s4-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 50.7);
+      show("#s06-s4-meta", 51.0, 0.55);
+
+      // 55.28s: "次日疼得受不了独自回家" -> Focus-Pull & Cold Shift
+      hide("#s06-s4-right", 55.05, 0.45);
+      tl.to(q("#s06-guqin-video"), { filter: "blur(10px) contrast(1.08) saturate(0.42) brightness(0.36)", duration: 1.0, ease: "power2.inOut" }, 55.15);
+      tl.to(q("#s06-s4-cold"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 55.15);
+      tl.fromTo(q("#s06-s4-exit"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.7, ease: "power2.out" }, 55.3);
+      tl.to(q("#s06-s4-exit-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 55.65);
+
+      // Cross-dissolve out of Shot 4
+      tl.to(q("#s06-shot-4"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 57.55);
+
+      // =====================================================================
+      // SHOT 5 (57.65s - 69.05s): 1994.12.23 Tongren Hospital Ward
+      // =====================================================================
+      tl.fromTo(q("#s06-shot-5"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 57.65);
+      tl.fromTo(
+        q("#s06-s5-photo"),
+        { scale: 1.03, x: -16, y: 4 },
+        { scale: 1.15, x: 18, y: -8, duration: 11.6, ease: "none" },
+        57.65
+      );
+
+      // 57.95s: "12 月 23 日，她住进北京同仁医院消化内科"
+      show("#s06-s5-date", 57.95, 0.5);
+      show("#s06-s5-headline", 58.2, 0.55);
+      tl.to(q("#s06-ward-trace"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 58.65);
+
+      // 62.11s: "长发彻底掉光，腰部长出带状疱疹"
+      tl.to(q("#s06-s5-rail"), { scaleY: 0.5, duration: 0.65, ease: "power2.out" }, 62.08);
+      show("#s06-s5-item1", 62.1, 0.55);
+
+      // 65.89s: "住院整整一个月仍查不出病因"
+      tl.to(q("#s06-s5-rail"), { scaleY: 1.0, duration: 0.65, ease: "power2.out" }, 65.85);
+      show("#s06-s5-item2", 65.88, 0.55);
+
+      // Cross-dissolve out of Shot 5
+      tl.to(q("#s06-shot-5"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 68.35);
+
+      // =====================================================================
+      // SHOT 6 (68.45s - 80.58s): Recovery Curve over Dawn Window + Jan 23 Finale
+      // =====================================================================
+      tl.fromTo(q("#s06-shot-6"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 68.45);
+      tl.fromTo(
+        q("#s06-s6-photo"),
+        { scale: 1.03, x: 12, y: 6 },
+        { scale: 1.15, x: -14, y: -10, duration: 12.15, ease: "none" },
+        68.45
+      );
+
+      const s6Red = prepPath("#s06-s6-path-red");
+      const s6Green = prepPath("#s06-s6-path-green");
+
+      // 68.81s: "奇妙的是，离开校园后她的身体渐渐好转"
+      show("#s06-s6-kicker", 68.75, 0.45);
+      show("#s06-s6-title", 68.9, 0.55);
+      show("#s06-s6-note", 69.2, 0.5);
+
+      // Rapid campus-deterioration recap -> Dec 12 boundary -> Emerald recovery drop
+      if (s6Red) tl.to(s6Red.el, { strokeDashoffset: 0, duration: 1.35, ease: "power1.inOut" }, 68.85);
+      tl.fromTo(q("#s06-s6-lbl-campus"), { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 69.4);
+      tl.fromTo(q("#s06-s6-divider"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 70.05);
+      if (s6Green) tl.to(s6Green.el, { strokeDashoffset: 0, duration: 2.85, ease: "power2.out" }, 70.25);
+
+      // 72.38s: "头顶冒出了新发茬"
+      tl.fromTo(q("#s06-s6-lbl-hair"), { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 72.1);
+      tl.fromTo(q("#s06-s6-lbl-jan23"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 72.85);
+
+      // 74.66s - 80.58s: "1995 年 1 月 23 日 / 惦记功课的朱令坚决要求出院" -> Focus-Pull Finale
+      tl.to(q("#s06-s6-curve-layer"), { opacity: 0, duration: 0.85, ease: "power2.inOut" }, 74.35);
+      tl.to(q("#s06-s6-photo"), { filter: "blur(5px) contrast(1.08) saturate(0.82) brightness(0.68)", duration: 1.05, ease: "power2.inOut" }, 74.45);
+      tl.to(q("#s06-s6-veil"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 74.45);
+      tl.fromTo(q("#s06-s6-finale"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" }, 74.65);
+      tl.to(q("#s06-s6-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 75.55);
+      show("#s06-s6-fsub", 77.2, 0.65);
+      // Continuous subtle breathing push-in through end of scene (zero static freeze)
+      tl.to(q("#s06-s6-finale"), { scale: 1.035, duration: 5.0, ease: "none" }, 75.5);
 
       // Ensure timeline spans full duration
       tl.set(root, {}, Math.max(0.1, D - 0.05));
