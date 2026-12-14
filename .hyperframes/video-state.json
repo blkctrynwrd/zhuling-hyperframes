@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "16880a3a-4cd1-4377-9a84-2ac0dd803c1f",
-  "currentRevision": "9bacffda-bd49-4c25-903e-1330c36e637e",
+  "currentRevision": "6e47e699-8616-46ed-8191-d5b400b15d60",
   "pendingChanges": false,
   "files": {
     "assets/audio/sfx/archive_flip.mp3": {
@@ -357,8 +357,8 @@
       "content": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\40\\408dc453fbbcd6ad728471cae7dd0e77f619c7d8a37c897107e30c393a8aa0c1"
     },
     "meta.json": {
-      "hash": "ea71718cca2840489741c0c8e419209c4b68705951ee034a111fa95770b1811c",
-      "content": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\ea\\ea71718cca2840489741c0c8e419209c4b68705951ee034a111fa95770b1811c"
+      "hash": "91bd7f070426a8b2de933680a8dbcaf585c90e91865204de7b745e9fb312d72c",
+      "content": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\91\\91bd7f070426a8b2de933680a8dbcaf585c90e91865204de7b745e9fb312d72c"
     },
     "assets/audio/bgm/bgm_archive_investigation.mp3": {
       "hash": "94f81a49364696e2b58aa61e4d7d8330bbde6ac8eda2325e1c3e463f150c59d3",
@@ -1125,12 +1125,12 @@
       "content": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\a1\\a1476f4f588d05b7925336aeb12c5595c2bf3c7921a5329d37d769f40cb14aae"
     },
     "compositions/s16b.html": {
-      "hash": "93d8bb5bcaea20dea38c906d3584dc0a7d9ef365f52de0cef5bbe594f7dd69d4",
-      "content": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\93\\93d8bb5bcaea20dea38c906d3584dc0a7d9ef365f52de0cef5bbe594f7dd69d4"
+      "hash": "2fb013249223f65f6b0b95c72b2df9e69f6b1244510274e004ccec315b1c771d",
+      "content": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\2f\\2fb013249223f65f6b0b95c72b2df9e69f6b1244510274e004ccec315b1c771d"
     },
     "assets/audio/vo/S16B.mp3": {
-      "hash": "c28e8b3260c1febc732a410494902082e688a2b7c26ec16fe4c4f35d71724386",
-      "content": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\c2\\c28e8b3260c1febc732a410494902082e688a2b7c26ec16fe4c4f35d71724386"
+      "hash": "7adca9ece49a67ab190926700538325e4fce781187e5636f897bc184e3603103",
+      "content": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\7a\\7adca9ece49a67ab190926700538325e4fce781187e5636f897bc184e3603103"
     },
     "修改CASE PROFILE字眼并调整傲字位置.miora": {
       "hash": "60ead1f5aa8087898cf9cbac71987d9da45b54d6c1f346d2a583ba9383acaae3",
@@ -13285,6 +13285,29 @@
         "snapshots/wording-sunwei-verify/contact-sheet-2.jpg": {
           "before": null,
           "after": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\aa\\aa7cbfa17e19e9c02892599e5723c0e075f3a7f955f57c3a5642da509d8f3ba3"
+        }
+      }
+    },
+    "6e47e699-8616-46ed-8191-d5b400b15d60": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797239541952,
+      "endedAt": 1797239543963,
+      "files": {
+        "assets/audio/vo/S16B.mp3": {
+          "before": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\c2\\c28e8b3260c1febc732a410494902082e688a2b7c26ec16fe4c4f35d71724386",
+          "after": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\7a\\7adca9ece49a67ab190926700538325e4fce781187e5636f897bc184e3603103"
+        },
+        "compositions/s16b.html": {
+          "before": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\93\\93d8bb5bcaea20dea38c906d3584dc0a7d9ef365f52de0cef5bbe594f7dd69d4",
+          "after": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\2f\\2fb013249223f65f6b0b95c72b2df9e69f6b1244510274e004ccec315b1c771d"
+        },
+        "meta.json": {
+          "before": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\ea\\ea71718cca2840489741c0c8e419209c4b68705951ee034a111fa95770b1811c",
+          "after": "C:\\Users\\Administrator\\.cache\\hyperframes\\history\\16880a3a-4cd1-4377-9a84-2ac0dd803c1f\\blobs\\91\\91bd7f070426a8b2de933680a8dbcaf585c90e91865204de7b745e9fb312d72c"
         }
       }
     }

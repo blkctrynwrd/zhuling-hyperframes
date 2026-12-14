@@ -132,7 +132,7 @@
       opacity: 0;
     }
   </style>
-  <div id="root" data-composition-id="s16b" data-width="1920" data-height="1080" data-duration="226.11">
+  <div id="root" data-composition-id="s16b" data-width="1920" data-height="1080" data-duration="224.01">
     <div class="scene-stage">
       <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
       <div class="scrim-vignette" data-layout-ignore></div>
@@ -205,12 +205,12 @@
       const root = document.querySelector('[data-composition-id="s16b"]');
       if (!root) return;
       const tl = gsap.timeline({ paused: true });
-      const D = 226.11;
+      const D = 224.01;
       const q = (sel) => root.querySelector(sel);
 
       const canvasEl = root.querySelector(".webgl-layer");
       const draw3d = window.CRT3D
-        ? window.CRT3D.mount(canvasEl, "ch5-s16b-emailgate", { duration: D, ts: {"hack":22.91,"gmail":33.2,"act2":46.62,"roles":62.43,"rules":79.43,"act3":105.12,"diff":123.93,"act4":154.41,"lss":163.54,"act5":176.83,"docs2008":188.55,"spark2013":216.99} })
+        ? window.CRT3D.mount(canvasEl, "ch5-s16b-emailgate", { duration: D, ts: {"hack":22.91,"gmail":33.2,"act2":46.62,"roles":62.43,"rules":79.43,"act3":105.12,"diff":123.93,"act4":154.41,"lss":163.54,"act5":176.83,"docs2008":188.55,"spark2013":214.89} })
         : null;
       const clockState = { t: 0 };
       if (draw3d) {
@@ -256,10 +256,10 @@
       show("#doc-2007", 177.13, 0.55);
       show("#doc-2008", 188.55, 0.55);
       show("#c16b-law", 194.73, 0.45);
-      hide("#c16b-docs", 212.9, 0.45);
-      hide("#c16b-law", 212.9, 0.35);
+      hide("#c16b-docs", 210.8, 0.45);
+      hide("#c16b-law", 210.8, 0.35);
 
-      show("#c16b-2013", 216.99, 0.55);
+      show("#c16b-2013", 214.89, 0.55);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};
