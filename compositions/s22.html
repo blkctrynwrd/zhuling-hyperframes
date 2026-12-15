@@ -6,94 +6,323 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #080a0d;
+      background: #06090e;
     }
-    
+    [data-composition-id="s22"] .doc-film-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 22;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    [data-composition-id="s22"] .film-shot {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    [data-composition-id="s22"] .film-tag {
+      position: absolute;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.68);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 18;
+    }
+    [data-composition-id="s22"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
+    }
+    [data-composition-id="s22"] .shot-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s22"] .shot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    [data-composition-id="s22"] .global-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.36) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 26;
+    }
+    [data-composition-id="s22"] .scrim-left {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.76) 40%, rgba(6, 9, 14, 0.16) 72%, rgba(6, 9, 14, 0.28) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.06) 32%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s22"] .ed-left {
+      position: absolute;
+      left: 104px;
+      top: 162px;
+      width: 760px;
+      z-index: 12;
+    }
+    [data-composition-id="s22"] .kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      opacity: 0;
+    }
+    [data-composition-id="s22"] .title-lg {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s22"] .rule {
+      width: 160px;
+      height: 1.5px;
+      margin: 24px 0 30px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s22"] .block { margin-bottom: 24px; opacity: 0; }
+    [data-composition-id="s22"] .bh {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+    }
+    [data-composition-id="s22"] .bp {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 21px;
+      line-height: 1.58;
+      color: rgba(214, 224, 238, 0.86);
+    }
+    [data-composition-id="s22"] .soft-arch {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.16) saturate(0.84) contrast(1.04) brightness(0.9);
+      display: block;
+    }
+    [data-composition-id="s22"] .dark-warm-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 66% 46%, #161b24 0%, #06090e 74%);
+    }
+    [data-composition-id="s22"] .portrait-plate {
+      position: absolute;
+      right: 118px;
+      top: 196px;
+      width: 640px;
+      height: 452px;
+      overflow: hidden;
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.92), 0 10px 28px rgba(0, 0, 0, 0.65);
+      z-index: 10;
+    }
+    [data-composition-id="s22"] .portrait-sub-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    [data-composition-id="s22"] .quote-bar {
+      margin-top: 28px;
+      padding-left: 26px;
+      position: relative;
+      opacity: 0;
+    }
+    [data-composition-id="s22"] .quote-bar::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2.5px;
+      background: #f0a44d;
+    }
+    [data-composition-id="s22"] .qb-txt {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      line-height: 1.48;
+      color: #f7efe0;
+    }
   </style>
+
   <div id="root" data-composition-id="s22" data-width="1920" data-height="1080" data-duration="73.43">
     <div class="scene-stage">
-      
-      
-          
-    <div class="chapter-overlay ch-card">
-      <div class="chapter-num">第七章</div>
-      <div class="chapter-rule"></div>
-      <div class="chapter-title">漫长的告别</div>
-      <div class="chapter-sub">1995 — 2025 · 二十八年守望与司法答复</div>
-    </div>
-  
-          <div class="content-zone" style="display:grid; grid-template-columns: 1.08fr 0.92fr; gap: 32px; align-items:center;">
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-              <div class="photo-frame reveal-item" data-at="3.95" style="height: 330px;">
-                <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_with_father_cctv.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.58,"adjust":{"saturation":-0.18,"contrast":-0.04},"details":{"vignette":0.14,"grain":0.08,"grainSize":0.18,"grainRoughness":0.55}}' alt="父女照护" /></div>
-                <div class="photo-caption" style="font-size:17px;">父亲吴承之日复一日照护</div>
-              </div>
-              <div class="photo-frame reveal-item" data-at="19.30" style="height: 330px;">
-                <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_after_illness.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.58,"adjust":{"saturation":-0.18,"contrast":-0.04},"details":{"vignette":0.14,"grain":0.08,"grainSize":0.18,"grainRoughness":0.55}}' alt="柔光存档" /></div>
-                <div class="photo-caption" style="font-size:17px;">长年维持气管切开与康复照护</div>
-              </div>
-              <div class="photo-frame reveal-item" data-at="40.50" style="height: 330px;">
-                <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_father_late.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.58,"adjust":{"saturation":-0.18,"contrast":-0.04},"details":{"vignette":0.14,"grain":0.08,"grainSize":0.18,"grainRoughness":0.55}}' alt="白发父亲陪伴" /></div>
-                <div class="photo-caption" style="font-size:17px;">从黑发熬成白霜的二十八年</div>
-              </div>
-              <div class="photo-frame reveal-item" data-at="45.10" style="height: 330px;">
-                <div class="photo-inner"><img class="kb-img" src="assets/images/zhu_ling_rehab_grip.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.58,"adjust":{"saturation":-0.18,"contrast":-0.04},"details":{"vignette":0.14,"grain":0.08,"grainSize":0.18,"grainRoughness":0.55}}' alt="握球康复" /></div>
-                <div class="photo-caption" style="font-size:17px;">坚持康复握球训练</div>
-              </div>
-            </div>
+      <div class="chapter-overlay ch-card">
+        <div class="chapter-num">第七章</div>
+        <div class="chapter-rule"></div>
+        <div class="chapter-title">漫长的告别</div>
+        <div class="chapter-sub">1995 — 2025 · 二十八年守望与司法答复</div>
+      </div>
 
-            <div style="display:flex; flex-direction:column; gap:20px;">
-              <div class="quote-box reveal-item" data-at="24.85" style="font-size:27px;">
-                “窗台上几朵红色的小花恬静地开着。朱令一直望着那些光。其实她已经看不见了。”
-                <div class="quote-src">—— 2007 年 央视《社会记录》</div>
-              </div>
-              <div class="dossier-card blue reveal-item" data-at="47.25">
-                <div class="kicker blue">体面与克制 · 知识分子的风骨</div>
-                <div class="card-body" style="font-size:20px;">二十八年里，两位老人面对媒体从不夸大其词；2013 年风暴最猛烈时，他们甚至<strong>公开反对对昔日同学实施网络暴力</strong>。</div>
-              </div>
-              <div class="dossier-card amber reveal-item" data-at="60.00" style="padding:18px 24px;">
-                <div class="kicker amber">长夜中的微光</div>
-                <div class="card-body" style="font-size:19px;">校友救助基金、医护志愿者，以及 2019 年出版《朱令的四十五年》并捐出全部稿酬的作家李佳佳，用微光托住了这个家。</div>
-              </div>
+      <div id="s22-doc-stage" class="doc-film-stage" data-layout-ignore>
+
+        <!-- SHOT 1 (3.15s - 21.6s): Waking from 5-Month Coma -->
+        <div id="s22-shot-1" class="film-shot" style="z-index: 4;">
+          <div class="dark-warm-bg"></div>
+          <div class="portrait-plate">
+            <div class="portrait-sub-layer">
+              <img id="s22-s1a" class="soft-arch" style="object-position: 50% 24%;" src="assets/images/zhu_ling_with_father_cctv.jpg" alt="父亲吴承之照护朱令资料图" />
+            </div>
+            <div id="s22-s1b-wrap" class="portrait-sub-layer" style="opacity: 0;">
+              <img id="s22-s1b" class="soft-arch" style="object-position: 50% 24%;" src="assets/images/zhu_ling_after_illness.jpg" alt="朱令病后柔光历史照片" />
             </div>
           </div>
-          
-    <div class="crt-scanlines" data-layout-ignore></div>
-    <div class="crt-bezel" data-layout-ignore></div>
-    <div class="crt-corners" data-layout-ignore></div>
-    
-  
-        
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1995.08 — 2023 · 二十八年守望 · 历史照片</span>
+          </div>
+
+          <div class="ed-left">
+            <div id="s22-s1-k" class="kicker">舆论涨潮退潮之外 · 北京居民楼里的两位老人</div>
+            <div id="s22-s1-t" class="title-lg">轮椅上的二十八年</div>
+            <div id="s22-s1-r" class="rule"></div>
+            <div id="s22-s1-b1" class="block">
+              <div class="bh">1995 年 8 月底 · 从五个月深昏迷中苏醒</div>
+              <div class="bp">留下严重中枢神经损伤、近乎失明与严重认知视听语言障碍，长年维持气管切开</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOT 2 (21.0s - 34.6s): Winter Sunlight & Little Red Flowers -->
+        <div id="s22-shot-2" class="film-shot" style="z-index: 6;">
+          <div class="shot-photo-wrap">
+            <img id="s22-s2-photo" class="shot-photo" src="assets/images/s22_sunlit_window_flower_2007.jpg" alt="冬日阳光洒在地板与窗台小红花情景示意" />
+          </div>
+          <div class="scrim-left"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>央视《社会记录》里的冬日午后 · 情景示意</span>
+          </div>
+
+          <div class="ed-left">
+            <div id="s22-s2-k" class="kicker">一个让人鼻酸的冬日画面</div>
+            <div id="s22-s2-t" class="title-lg">安静望着光的姑娘</div>
+            <div id="s22-s2-r" class="rule"></div>
+            <div id="s22-s2-q" class="quote-bar">
+              <div class="qb-txt">冬日阳光落在地板上，窗台开着几朵小红花——其实，她早就看不见花开了。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOT 3 (34.0s - 73.43s): White-Haired Parents, Restraint & Glimmers of Warmth -->
+        <div id="s22-shot-3" class="film-shot" style="z-index: 8;">
+          <div class="dark-warm-bg"></div>
+          <div class="portrait-plate">
+            <div class="portrait-sub-layer">
+              <img id="s22-s3a" class="soft-arch" style="object-position: 50% 24%;" src="assets/images/zhu_ling_father_late.jpg" alt="白发父亲吴承之陪伴女儿资料图" />
+            </div>
+            <div id="s22-s3b-wrap" class="portrait-sub-layer" style="opacity: 0;">
+              <img id="s22-s3b" class="soft-arch" style="object-position: 50% 34%;" src="assets/images/zhu_ling_rehab_grip.jpg" alt="握球康复训练历史照片" />
+            </div>
+          </div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>体面、克制与人间微光 · 历史照片</span>
+          </div>
+
+          <div class="ed-left">
+            <div id="s22-s3-k" class="kicker">从黑发熬成白霜的日复一日</div>
+            <div id="s22-s3-t" class="title-lg">老知识分子的体面与克制</div>
+            <div id="s22-s3-r" class="rule"></div>
+            <div id="s22-s3-b1" class="block">
+              <div class="bh">喂饭、吸痰、陪着握球康复</div>
+              <div class="bp">面对媒体从不夸大其词；2013 年风暴最猛时，公开反对对昔日同学实施网络暴力</div>
+            </div>
+            <div id="s22-s3-b2" class="block">
+              <div class="bh" style="color:#f0a44d;">托住这个家的微光</div>
+              <div class="bp">校友救助基金、医护志愿者，以及捐出《朱令的四十五年》全部稿酬的作家李佳佳</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="global-scrim"></div>
+      </div>
     </div>
   </div>
+
   <script>
     (function () {
       const root = document.querySelector('[data-composition-id="s22"]');
       if (!root) return;
+      const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
       const D = 73.43;
-      const t0 = 3.5;
-      
-      
-      const chCard = root.querySelector(".ch-card");
-      if (chCard) {
-        tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
-        tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
-        tl.set(chCard, { pointerEvents: "none" }, 3.6);
+
+      function show(sel, at, dur = 0.6, dy = 16) {
+        const el = q(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
-    
-      // Subtle slow Ken Burns on any .kb-img inside scene
-      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
-        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
-      });
-      // Stagger reveal helper for .reveal-item elements
-      const items = root.querySelectorAll(".reveal-item");
-      items.forEach(function (el, idx) {
-        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
-        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
-      });
-      
-      // Ensure timeline spans full duration
+
+      const ch = q(".ch-card");
+      if (ch) {
+        tl.fromTo(ch, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
+        tl.to(ch, { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 2.95);
+      }
+      tl.fromTo(q("#s22-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
+
+      // SHOT 1 (3.15s - 21.6s)
+      tl.fromTo(q("#s22-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
+      tl.fromTo(q("#s22-s1a"), { scale: 1.03, x: 10 }, { scale: 1.14, x: -14, duration: 12, ease: "none" }, 3.15);
+      tl.to(q("#s22-s1b-wrap"), { opacity: 1, duration: 1.1 }, 12.2);
+      tl.fromTo(q("#s22-s1b"), { scale: 1.03, x: -10 }, { scale: 1.14, x: 14, duration: 10, ease: "none" }, 12.2);
+      show("#s22-s1-k", 3.8, 0.55);
+      show("#s22-s1-t", 4.5, 0.6);
+      tl.to(q("#s22-s1-r"), { scaleX: 1, duration: 0.7 }, 5.0);
+      show("#s22-s1-b1", 8.9, 0.6);
+      tl.to(q("#s22-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 20.95);
+
+      // SHOT 2 (21.05s - 34.6s)
+      tl.fromTo(q("#s22-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 21.05);
+      tl.fromTo(q("#s22-s2-photo"), { scale: 1.03, x: 12, y: 6 }, { scale: 1.14, x: -16, y: -10, duration: 13.8, ease: "none" }, 21.05);
+      show("#s22-s2-k", 21.7, 0.55);
+      show("#s22-s2-t", 25.0, 0.6);
+      tl.to(q("#s22-s2-r"), { scaleX: 1, duration: 0.7 }, 25.5);
+      show("#s22-s2-q", 28.9, 0.65);
+      tl.to(q("#s22-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 33.95);
+
+      // SHOT 3 (34.05s - 73.43s)
+      tl.fromTo(q("#s22-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 34.05);
+      tl.fromTo(q("#s22-s3a"), { scale: 1.03, x: -10 }, { scale: 1.15, x: 14, duration: 20, ease: "none" }, 34.05);
+      tl.to(q("#s22-s3b-wrap"), { opacity: 1, duration: 1.1 }, 45.2);
+      tl.fromTo(q("#s22-s3b"), { scale: 1.03, x: 10 }, { scale: 1.15, x: -14, duration: 28.5, ease: "none" }, 45.2);
+      show("#s22-s3-k", 34.7, 0.55);
+      show("#s22-s3-t", 47.4, 0.6);
+      tl.to(q("#s22-s3-r"), { scaleX: 1, duration: 0.7 }, 47.9);
+      show("#s22-s3-b1", 40.7, 0.6);
+      show("#s22-s3-b2", 60.2, 0.6);
+
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};
       window.__timelines["s22"] = tl;

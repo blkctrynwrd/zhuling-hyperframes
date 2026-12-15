@@ -6,534 +6,308 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #080a0d;
+      background: #06090e;
     }
-
-    /* Compact Top Chrome (matches S12/S21B documentary visual language) */
-    [data-composition-id="s14"] .s14-top {
+    [data-composition-id="s14"] .doc-film-stage {
       position: absolute;
-      top: 52px;
-      left: 78px;
-      right: 78px;
-      height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      z-index: 40;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 20;
+      overflow: hidden;
       pointer-events: none;
     }
-
-    [data-composition-id="s14"] .s14-kicker {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      letter-spacing: 0.18em;
-      color: #e86b52;
-      margin-bottom: 5px;
-    }
-
-    [data-composition-id="s14"] .s14-title {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--text-main);
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
-    }
-
-    [data-composition-id="s14"] .s14-act-hud {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
-    [data-composition-id="s14"] .s14-pill-stack {
-      position: relative;
-      width: 440px;
-      height: 44px;
-    }
-
-    [data-composition-id="s14"] .s14-act-pill {
+    [data-composition-id="s14"] .film-shot {
       position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    [data-composition-id="s14"] .film-tag {
+      position: absolute;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.68);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 18;
+    }
+    [data-composition-id="s14"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.88);
+    }
+    [data-composition-id="s14"] .film-tag-dot.amber {
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
+    }
+    [data-composition-id="s14"] .shot-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s14"] .shot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    [data-composition-id="s14"] .global-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.36) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 26;
+    }
+    [data-composition-id="s14"] .scrim-left {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.95) 0%, rgba(6, 9, 14, 0.78) 42%, rgba(6, 9, 14, 0.16) 74%, rgba(6, 9, 14, 0.28) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.06) 32%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s14"] .dark-slate {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 42%, #111926 0%, #06090e 76%);
+    }
+    [data-composition-id="s14"] .ed-left {
+      position: absolute;
+      left: 104px;
+      top: 152px;
+      width: 780px;
+      z-index: 12;
+    }
+    [data-composition-id="s14"] .kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      opacity: 0;
+    }
+    [data-composition-id="s14"] .kicker.red { color: #ff8269; }
+    [data-composition-id="s14"] .title-lg {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s14"] .rule {
+      width: 160px;
+      height: 1.5px;
+      margin: 22px 0 28px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s14"] .rule.red {
+      background: linear-gradient(90deg, rgba(217, 83, 58, 0.9), transparent);
+    }
+    [data-composition-id="s14"] .block { margin-bottom: 22px; opacity: 0; }
+    [data-composition-id="s14"] .bh {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.05em;
+    }
+    [data-composition-id="s14"] .bp {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.55;
+      color: rgba(214, 224, 238, 0.86);
+    }
+    [data-composition-id="s14"] .s2-wrap {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      top: 152px;
+      z-index: 12;
+    }
+    [data-composition-id="s14"] .confirm-list {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+    [data-composition-id="s14"] .cf-item {
+      position: relative;
+      padding-top: 26px;
+      opacity: 0;
+    }
+    [data-composition-id="s14"] .cf-top {
+      position: absolute;
+      left: 0;
       right: 0;
       top: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
-      font-family: var(--font-sans);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      background: rgba(10, 15, 24, 0.9);
-      border: 1px solid rgba(92, 166, 235, 0.62);
-      color: #9fd0ff;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.52);
+      height: 2.5px;
+      background: linear-gradient(90deg, #d9533a, rgba(217, 83, 58, 0.25));
+      transform-origin: left center;
+      transform: scaleX(0);
     }
-    [data-composition-id="s14"] .s14-act-pill.amber {
-      border-color: rgba(240, 164, 77, 0.7);
-      background: rgba(28, 19, 10, 0.9);
-      color: #ffd494;
-    }
-    [data-composition-id="s14"] .s14-act-pill.crimson {
-      border-color: rgba(232, 92, 68, 0.78);
-      background: rgba(48, 14, 11, 0.92);
-      color: #ff9f8e;
-    }
-    [data-composition-id="s14"] .s14-act-pill.emerald {
-      border-color: rgba(66, 232, 136, 0.68);
-      background: rgba(10, 32, 24, 0.9);
-      color: #8df5b8;
-    }
-
-    [data-composition-id="s14"] .s14-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: currentColor;
-      flex-shrink: 0;
-    }
-
-    [data-composition-id="s14"] .s14-progress-dots {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    [data-composition-id="s14"] .s14-pdot {
-      width: 28px;
-      height: 4px;
-      background: rgba(242, 237, 227, 0.2);
-    }
-    [data-composition-id="s14"] .s14-pdot.active {
-      background: #e86b52;
-    }
-
-    /* ACT 2: Minimalist Dual-Pin Timeline Strip (strictly above bottom captions) */
-    [data-composition-id="s14"] .s14-act2-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 196px;
-      margin: 0 auto;
-      width: 1080px;
-      padding: 18px 28px;
-      background: rgba(9, 14, 22, 0.9);
-      border: 1px solid rgba(240, 164, 77, 0.52);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.68);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 24px;
-      z-index: 38;
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    [data-composition-id="s14"] .s14-pin-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s14"] .s14-pin-box.right {
-      justify-content: flex-end;
-      text-align: right;
-    }
-    [data-composition-id="s14"] .s14-pin-date {
-      padding: 6px 14px;
-      font-family: var(--font-mono);
-      font-size: 22px;
-      font-weight: 700;
-      background: rgba(58, 132, 204, 0.22);
-      border: 1px solid rgba(92, 166, 235, 0.65);
-      color: #a9d6ff;
-      white-space: nowrap;
-    }
-    [data-composition-id="s14"] .s14-pin-date.crimson {
-      background: rgba(200, 75, 49, 0.24);
-      border-color: rgba(232, 92, 68, 0.72);
-      color: #ffab9a;
-    }
-    [data-composition-id="s14"] .s14-pin-label {
-      font-family: var(--font-sans);
-      font-size: 21px;
-      font-weight: 700;
-      color: #f2ede3;
-    }
-    [data-composition-id="s14"] .s14-pin-sub {
-      font-family: var(--font-sans);
-      font-size: 15px;
-      color: #a8b7c9;
-      margin-top: 2px;
-    }
-
-    [data-composition-id="s14"] .s14-neq-badge {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 18px;
-      background: rgba(226, 135, 44, 0.16);
-      border: 1px dashed rgba(240, 164, 77, 0.75);
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s14"] .s14-neq-sym {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1;
-      color: #ffbe6b;
-    }
-    [data-composition-id="s14"] .s14-neq-txt {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #ffe0b0;
-      white-space: nowrap;
-    }
-
-    /* ACT 3: Right-Side Crisp Forensic Confirmation Panel (opposite 3D cabinet on left) */
-    [data-composition-id="s14"] .s14-act3-panel {
-      position: absolute;
-      top: 186px;
-      right: 84px;
-      width: 670px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      z-index: 38;
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    [data-composition-id="s14"] .s14-confirm-card {
-      padding: 20px 24px;
-      background: rgba(10, 15, 24, 0.9);
-      border-left: 4px solid #5ca6eb;
-      border-top: 1px solid rgba(242, 237, 227, 0.14);
-      border-right: 1px solid rgba(242, 237, 227, 0.14);
-      border-bottom: 1px solid rgba(242, 237, 227, 0.14);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s14"] .s14-confirm-date {
+    [data-composition-id="s14"] .cf-idx {
       font-family: var(--font-mono);
       font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #7ec0ff;
-      margin-bottom: 8px;
+      letter-spacing: 0.22em;
+      color: #ff8269;
     }
-    [data-composition-id="s14"] .s14-confirm-title {
+    [data-composition-id="s14"] .cf-h {
+      margin-top: 12px;
       font-family: var(--font-serif);
-      font-size: 27px;
+      font-size: 34px;
       font-weight: 700;
-      color: #f5f0e6;
       line-height: 1.38;
+      color: #f7f2e8;
     }
-
-    [data-composition-id="s14"] .s14-police-box {
-      padding: 22px 24px;
-      background: rgba(18, 12, 14, 0.92);
-      border: 1px solid rgba(232, 92, 68, 0.55);
-      border-left: 4px solid #e65238;
-      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.64);
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s14"] .s14-police-hd {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid rgba(232, 92, 68, 0.3);
-    }
-    [data-composition-id="s14"] .s14-police-date {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #ff9a87;
-    }
-    [data-composition-id="s14"] .s14-police-tag {
-      padding: 3px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      background: rgba(230, 82, 56, 0.2);
-      border: 1px solid rgba(230, 82, 56, 0.6);
-      color: #ffb8ab;
-    }
-
-    [data-composition-id="s14"] .s14-check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    [data-composition-id="s14"] .s14-check-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 13px 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(242, 237, 227, 0.12);
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s14"] .s14-check-num {
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      background: rgba(230, 82, 56, 0.24);
-      border: 1px solid rgba(230, 82, 56, 0.72);
-      color: #ff9c8a;
-      flex-shrink: 0;
-    }
-    [data-composition-id="s14"] .s14-check-text {
-      font-family: var(--font-sans);
-      font-size: 23px;
-      font-weight: 700;
-      color: #f4efe6;
-      letter-spacing: 0.02em;
-    }
-    [data-composition-id="s14"] .s14-check-text em {
-      font-style: normal;
-      color: #ff8c75;
-    }
-
-    /* ACT 4: Twin-University Ultra-Concise Comparison Plates */
-    [data-composition-id="s14"] .s14-act4-layer {
+    [data-composition-id="s14"] .s3-veil {
       position: absolute;
-      left: 84px;
-      right: 84px;
-      top: 170px;
-      bottom: 196px;
-      display: grid;
-      grid-template-columns: 430px 1fr 430px;
-      align-items: end;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, rgba(6, 9, 14, 0.56) 0%, rgba(4, 6, 10, 0.92) 100%);
+      opacity: 0;
       pointer-events: none;
-      z-index: 38;
-      opacity: 0;
-      visibility: hidden;
+      z-index: 12;
     }
-
-    [data-composition-id="s14"] .s14-uni-card {
-      padding: 20px 24px;
-      background: rgba(11, 15, 22, 0.9);
-      border-top: 4px solid #e65238;
-      border-left: 1px solid rgba(242, 237, 227, 0.14);
-      border-right: 1px solid rgba(242, 237, 227, 0.14);
-      border-bottom: 1px solid rgba(242, 237, 227, 0.14);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s14"] .s14-uni-card.pku {
-      border-top-color: #42e888;
-      background: rgba(9, 20, 17, 0.9);
-    }
-
-    [data-composition-id="s14"] .s14-uni-year {
-      font-family: var(--font-mono);
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #ff9a87;
-      margin-bottom: 6px;
-    }
-    [data-composition-id="s14"] .s14-uni-card.pku .s14-uni-year {
-      color: #7df5b0;
-    }
-    [data-composition-id="s14"] .s14-uni-name {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      color: #f5f0e6;
-      margin-bottom: 10px;
-    }
-    [data-composition-id="s14"] .s14-uni-meta {
-      font-size: 19px;
-      color: #c2ccd9;
-      margin-bottom: 14px;
-    }
-    [data-composition-id="s14"] .s14-uni-outcome {
-      display: inline-block;
-      padding: 7px 16px;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      background: rgba(230, 82, 56, 0.24);
-      border: 1px solid rgba(230, 82, 56, 0.72);
-      color: #ffb1a1;
-    }
-    [data-composition-id="s14"] .s14-uni-card.pku .s14-uni-outcome {
-      background: rgba(66, 232, 136, 0.18);
-      border-color: rgba(66, 232, 136, 0.68);
-      color: #9ef7c4;
-    }
-
-    [data-composition-id="s14"] .s14-fault-pill {
-      justify-self: center;
-      margin-bottom: 24px;
-      padding: 10px 22px;
-      background: rgba(54, 14, 12, 0.92);
-      border: 1px solid rgba(255, 98, 71, 0.78);
-      color: #ffb4a6;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      box-shadow: 0 0 28px rgba(230, 82, 56, 0.34);
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    /* ACT 5: Subtle Closing Weight Badge (above captions, never blocks 3D document) */
-    [data-composition-id="s14"] .s14-act5-badge {
+    [data-composition-id="s14"] .s3-finale {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 188px;
-      margin: 0 auto;
-      width: max-content;
-      padding: 10px 26px;
-      background: rgba(12, 15, 22, 0.88);
-      border: 1px solid rgba(230, 82, 56, 0.68);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.64);
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #f4e6d0;
-      white-space: nowrap;
-      z-index: 38;
+      left: 50%;
+      top: 438px;
+      transform: translate(-50%, -50%);
+      width: 1260px;
+      text-align: center;
       opacity: 0;
-      visibility: hidden;
+      z-index: 16;
     }
-    [data-composition-id="s14"] .s14-act5-badge span {
-      color: #ff8e78;
+    [data-composition-id="s14"] .s3-f-k {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      letter-spacing: 0.26em;
+      color: #ff8269;
+      margin-bottom: 18px;
+    }
+    [data-composition-id="s14"] .s3-f-m {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 10px 42px rgba(0, 0, 0, 0.99);
     }
   </style>
 
   <div id="root" data-composition-id="s14" data-width="1920" data-height="1080" data-duration="90.84">
-    <div class="scene-stage">
-      <!-- Dedicated 5-Act Three.js 3D Stage -->
-      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
-      <div class="scrim-vignette" data-layout-ignore></div>
+    <div id="s14-doc-stage" class="doc-film-stage" data-layout-ignore>
 
-      <!-- Compact Persistent Top Header + Active Act Status Pill -->
-      <div class="s14-top">
-        <div>
-          <div class="s14-kicker">第四章 · 溯源与制度漏洞</div>
-          <div class="s14-title">从“没有铊”到教委 13 号文</div>
+      <!-- SHOT 1 (0 - 37.8s): Tracing the Source — Shijiazhuang Invoice & Tsinghua Lab -->
+      <div id="s14-shot-1" class="film-shot" style="z-index: 4;">
+        <div class="shot-photo-wrap">
+          <img id="s14-s1-photo" class="shot-photo" src="assets/images/s14_invoice_reagent_1995.jpg" alt="1995年化工发票档案与棕色试剂瓶暗调静物情景示意" />
         </div>
-        <div class="s14-act-hud">
-          <div class="s14-pill-stack">
-            <div class="s14-act-pill s14-pill-1"><span class="s14-dot"></span>一 · 校方证明与管理漏洞</div>
-            <div class="s14-act-pill amber s14-pill-2"><span class="s14-dot"></span>二 · 石家庄发票溯源清华课题组</div>
-            <div class="s14-act-pill crimson s14-pill-3"><span class="s14-dot"></span>三 · 实验室剧毒失管确认</div>
-            <div class="s14-act-pill emerald s14-pill-4"><span class="s14-dot"></span>四 · 双校对照：清华 vs 北大</div>
-            <div class="s14-act-pill crimson s14-pill-5"><span class="s14-dot"></span>五 · 教备厅〔1997〕13 号红头文件</div>
+        <div class="scrim-left"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot amber"></span>
+          <span>1995 年立案排查 · 毒源追踪 · 情景示意</span>
+        </div>
+
+        <div class="ed-left">
+          <div id="s14-s1-k" class="kicker">顺着“铊从哪来”排查全北京上百家单位</div>
+          <div id="s14-s1-t" class="title-lg">一张化工发票拉回清华化学系</div>
+          <div id="s14-s1-r" class="rule"></div>
+          <div id="s14-s1-b1" class="block">
+            <div class="bh">石家庄化工商店发票 → 李隆弟、童爱军课题组</div>
+            <div class="bp">证实该课题组确有购买与使用硝酸铊，打破此前“无接触史”的判断</div>
           </div>
-          <div class="s14-progress-dots">
-            <div class="s14-pdot s14-pd-1"></div>
-            <div class="s14-pdot s14-pd-2"></div>
-            <div class="s14-pdot s14-pd-3"></div>
-            <div class="s14-pdot s14-pd-4"></div>
-            <div class="s14-pdot s14-pd-5"></div>
+          <div id="s14-s1-b2" class="block">
+            <div class="bh" style="color:#f0a44d;">区分两个关键时间节点</div>
+            <div class="bp">室友孙维于 1994 年 9 月进组实习；现有案卷记录其自 11 月起接触含铊实验</div>
           </div>
         </div>
       </div>
 
-      <!-- ACT 2 Minimalist Dual-Pin Timeline Distinction (25.6s - 34.6s) -->
-      <div class="s14-act2-bar">
-        <div class="s14-pin-box s14-pin-left">
-          <div class="s14-pin-date">1994.09</div>
-          <div>
-            <div class="s14-pin-label">室友孙维进组实习</div>
-            <div class="s14-pin-sub">进入化学系室温磷光课题组</div>
-          </div>
-        </div>
-        <div class="s14-neq-badge">
-          <div class="s14-neq-sym">≠</div>
-          <div class="s14-neq-txt">不同时间节点</div>
-        </div>
-        <div class="s14-pin-box right s14-pin-right">
-          <div>
-            <div class="s14-pin-label">案卷可见含铊实验接触记录</div>
-            <div class="s14-pin-sub">进组时间不等于开始含铊实验</div>
-          </div>
-          <div class="s14-pin-date crimson">1994.11 起</div>
-        </div>
-      </div>
-
-      <!-- ACT 3 Right-Side Forensic Confirmation Stack (35.3s - 56.8s) -->
-      <div class="s14-act3-panel">
-        <div class="s14-confirm-card s14-xue-card">
-          <div class="s14-confirm-date">1997.04 · 校方首次证实</div>
-          <div class="s14-confirm-title">薛芳渝教授证实：实验室有铊盐，同室女生因课题可接触</div>
+      <!-- SHOT 2 (37.2s - 59.6s): 1997.04 Confirmation & 1998.08.25 Police Three Points -->
+      <div id="s14-shot-2" class="film-shot" style="z-index: 6;">
+        <div class="dark-slate"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>1997.04 — 1998.08.25 · 校方证实与警方三点确认</span>
         </div>
 
-        <div class="s14-police-box">
-          <div class="s14-police-hd">
-            <div class="s14-police-date">1998.08.25 · 北京警方约见家属</div>
-            <div class="s14-police-tag">三点明确确认</div>
-          </div>
-          <div class="s14-check-list">
-            <div class="s14-check-row s14-chk-1">
-              <div class="s14-check-num">01</div>
-              <div class="s14-check-text">清华买过铊盐 · <em>未严格登记管理</em></div>
+        <div class="s2-wrap">
+          <div id="s14-s2-k" class="kicker red">1997 年 4 月薛芳渝教授证实 · 1998 年 8 月 25 日警方约见家属</div>
+          <div id="s14-s2-t" class="title-lg">北京警方明确确认的三点事实</div>
+
+          <div class="confirm-list">
+            <div id="s14-c1" class="cf-item">
+              <div id="s14-ct1" class="cf-top"></div>
+              <div class="cf-idx">确认 零一</div>
+              <div class="cf-h">清华实验室买过铊盐<br />且未严格登记管理</div>
             </div>
-            <div class="s14-check-row s14-chk-2">
-              <div class="s14-check-num">02</div>
-              <div class="s14-check-text">朱令在<em>校内中毒</em></div>
+            <div id="s14-c2" class="cf-item">
+              <div id="s14-ct2" class="cf-top"></div>
+              <div class="cf-idx">确认 零二</div>
+              <div class="cf-h">朱令确系在<br />清华校内中毒</div>
             </div>
-            <div class="s14-check-row s14-chk-3">
-              <div class="s14-check-num">03</div>
-              <div class="s14-check-text"><em>排除</em>本人及亲属接触可能</div>
+            <div id="s14-c3" class="cf-item">
+              <div id="s14-ct3" class="cf-top"></div>
+              <div class="cf-idx">确认 零三</div>
+              <div class="cf-h">排除朱令本人<br />及亲属接触可能</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ACT 4 Twin-University Resonance Plates (57.5s - 68.5s) -->
-      <div class="s14-act4-layer">
-        <div class="s14-uni-card s14-uni-thu">
-          <div class="s14-uni-year">1995 · 清华大学化学系</div>
-          <div class="s14-uni-name">朱令铊中毒案</div>
-          <div class="s14-uni-meta">否认接触 · 误诊延误 50 余天</div>
-          <div class="s14-uni-outcome">终身重残</div>
+      <!-- SHOT 3 (59.0s - 90.84s): 1997 PKU Case & Ministry Document [1997] No. 13 -->
+      <div id="s14-shot-3" class="film-shot" style="z-index: 8;">
+        <div class="shot-photo-wrap">
+          <img id="s14-s3-photo" class="shot-photo" src="assets/images/s14_ministry_doc_1997.jpg" alt="1997年部委红头文件静置于暗调木桌情景示意" />
+        </div>
+        <div class="scrim-left"></div>
+        <div id="s14-s3-veil" class="s3-veil"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>1997.05 · 教备厅〔1997〕13 号文件 · 情景示意</span>
         </div>
 
-        <div class="s14-fault-pill">同一道高校剧毒管理裂缝</div>
+        <div id="s14-s3-ed" class="ed-left">
+          <div id="s14-s3-k" class="kicker red">1997 年 5 月 · 接连两起名校剧毒案震动高层</div>
+          <div id="s14-s3-t" class="title-lg">教备厅〔1997〕13 号文件</div>
+          <div id="s14-s3-r" class="rule red"></div>
+          <div id="s14-s3-b1" class="block">
+            <div class="bh">北大再发高校铊投毒案</div>
+            <div class="bp">所幸投毒者送医并在医生追问下承认，两位受害同学两周痊愈</div>
+          </div>
+          <div id="s14-s3-b2" class="block">
+            <div class="bh" style="color:#ff8269;">国家教委办公厅明确指出</div>
+            <div class="bp">“铊盐未按剧毒品管理”，正是这两起案件发生的重要原因</div>
+          </div>
+        </div>
 
-        <div class="s14-uni-card pku s14-uni-pku">
-          <div class="s14-uni-year">1997.05 · 北京大学化学系</div>
-          <div class="s14-uni-name">高校铊投毒对照案</div>
-          <div class="s14-uni-meta">投毒者送医 · 医生追问下承认</div>
-          <div class="s14-uni-outcome">两位同学 · 两周痊愈</div>
+        <div id="s14-s3-finale" class="s3-finale">
+          <div class="s3-f-k">国家教委办公厅 · 教备厅〔1997〕13 号</div>
+          <div class="s3-f-m">这纸文件<br />比任何事后争论都更有分量</div>
         </div>
       </div>
 
-      <!-- ACT 5 Closing Emphasis Pill (80.0s - 86.8s) -->
-      <div class="s14-act5-badge">
-        <span>教备厅〔1997〕13 号</span> · 国家教委官方定性，比任何事后争论都更有分量
-      </div>
-
-      <div class="crt-scanlines" data-layout-ignore></div>
-      <div class="crt-bezel" data-layout-ignore></div>
-      <div class="crt-corners" data-layout-ignore></div>
+      <div class="global-scrim"></div>
     </div>
   </div>
 
@@ -541,197 +315,54 @@
     (function () {
       const root = document.querySelector('[data-composition-id="s14"]');
       if (!root) return;
+      const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
       const D = 90.84;
 
-      // Piecewise-linear map from Edge TTS timeline (90.84s) to 3D lab-loophole keyframes (87.15s)
-      const T_MAP = [
-        [0.0, 0.0],
-        [13.7, 13.3],
-        [37.65, 35.0],
-        [59.5, 57.2],
-        [71.25, 69.0],
-        [79.81, 76.42],
-        [90.84, 87.15],
-      ];
-      function map3dTime(t) {
-        if (t <= T_MAP[0][0]) return T_MAP[0][1];
-        for (let i = 0; i < T_MAP.length - 1; i++) {
-          const a0 = T_MAP[i][0], b0 = T_MAP[i][1];
-          const a1 = T_MAP[i + 1][0], b1 = T_MAP[i + 1][1];
-          if (t <= a1) return b0 + ((t - a0) / (a1 - a0)) * (b1 - b0);
-        }
-        return T_MAP[T_MAP.length - 1][1];
+      function show(sel, at, dur = 0.6, dy = 16) {
+        const el = q(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
 
-      // 1. Mount dedicated 5-Act Three.js 3D scene driven deterministically by GSAP timeline time
-      const canvasEl = root.querySelector(".webgl-layer");
-      const draw3d = window.CRT3D
-        ? window.CRT3D.mount(canvasEl, "lab-loophole", {
-            duration: 87.15,
-            stampAt: 69.62,
-            highlightAt: 76.42,
-          })
-        : null;
-      const clockState = { t: 0 };
-      if (draw3d) {
-        tl.to(
-          clockState,
-          {
-            t: D,
-            duration: D,
-            ease: "none",
-            onUpdate: function () {
-              draw3d(map3dTime(clockState.t));
-            },
-          },
-          0
-        );
-      }
+      // SHOT 1 (0 - 37.8s)
+      tl.fromTo(q("#s14-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
+      tl.fromTo(q("#s14-s1-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 38.0, ease: "none" }, 0);
+      show("#s14-s1-k", 0.85, 0.55);
+      show("#s14-s1-t", 14.0, 0.6);
+      tl.to(q("#s14-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 14.5);
+      show("#s14-s1-b1", 19.6, 0.6);
+      show("#s14-s1-b2", 28.0, 0.6);
+      tl.to(q("#s14-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 37.15);
 
-      // Helper to cleanly swap top-right Act pills & progress indicators
-      const actWindows = [
-        { pill: ".s14-pill-1", dot: ".s14-pd-1", start: 0.2, end: 13.6 },
-        { pill: ".s14-pill-2", dot: ".s14-pd-2", start: 13.8, end: 37.45 },
-        { pill: ".s14-pill-3", dot: ".s14-pd-3", start: 37.7, end: 59.3 },
-        { pill: ".s14-pill-4", dot: ".s14-pd-4", start: 59.6, end: 71.1 },
-        { pill: ".s14-pill-5", dot: ".s14-pd-5", start: 71.35, end: 90.7 },
-      ];
-      actWindows.forEach(function (w, idx) {
-        const pillEl = root.querySelector(w.pill);
-        const dotEl = root.querySelector(w.dot);
-        tl.fromTo(
-          pillEl,
-          { autoAlpha: 0, x: 18 },
-          { autoAlpha: 1, x: 0, duration: 0.45, ease: "power2.out" },
-          w.start
-        );
-        tl.to(
-          dotEl,
-          { backgroundColor: "#e86b52", duration: 0.35, ease: "power1.out" },
-          w.start
-        );
-        if (idx < actWindows.length - 1) {
-          tl.to(
-            pillEl,
-            { autoAlpha: 0, x: -12, duration: 0.35, ease: "power2.in" },
-            w.end
-          );
-          tl.to(
-            dotEl,
-            { backgroundColor: "rgba(242, 237, 227, 0.38)", duration: 0.3 },
-            w.end
-          );
-        }
-      });
+      // SHOT 2 (37.25s - 59.6s)
+      tl.fromTo(q("#s14-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 37.25);
+      show("#s14-s2-k", 37.95, 0.55);
+      show("#s14-s2-t", 46.1, 0.6);
+      show("#s14-c1", 51.2, 0.55);
+      tl.to(q("#s14-ct1"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 51.3);
+      show("#s14-c2", 55.1, 0.55);
+      tl.to(q("#s14-ct2"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 55.2);
+      show("#s14-c3", 56.9, 0.55);
+      tl.to(q("#s14-ct3"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 57.0);
+      tl.to(q("#s14-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 58.95);
 
-      // 2. ACT 2: Dual-Pin Timeline Distinction (28.01s - 37.35s)
-      const act2Bar = root.querySelector(".s14-act2-bar");
-      tl.fromTo(
-        act2Bar,
-        { autoAlpha: 0, y: 24 },
-        { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" },
-        27.95
-      );
-      tl.fromTo(
-        root.querySelector(".s14-pin-left"),
-        { autoAlpha: 0, x: -18 },
-        { autoAlpha: 1, x: 0, duration: 0.5, ease: "power2.out" },
-        28.1
-      );
-      tl.fromTo(
-        root.querySelector(".s14-neq-badge"),
-        { autoAlpha: 0, scale: 0.72 },
-        { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" },
-        31.9
-      );
-      tl.fromTo(
-        root.querySelector(".s14-pin-right"),
-        { autoAlpha: 0, x: 18 },
-        { autoAlpha: 1, x: 0, duration: 0.5, ease: "power2.out" },
-        32.1
-      );
-      tl.to(
-        act2Bar,
-        { autoAlpha: 0, y: 16, duration: 0.45, ease: "power2.in" },
-        37.35
-      );
+      // SHOT 3 (59.05s - 90.84s)
+      tl.fromTo(q("#s14-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 59.05);
+      tl.fromTo(q("#s14-s3-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 31.8, ease: "none" }, 59.05);
+      show("#s14-s3-k", 59.8, 0.55);
+      show("#s14-s3-t", 74.4, 0.6);
+      tl.to(q("#s14-s3-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 74.9);
+      show("#s14-s3-b1", 62.6, 0.6);
+      show("#s14-s3-b2", 79.8, 0.6);
 
-      // 3. ACT 3: Right-Side Forensic Confirmation Stack (37.85s - 59.25s)
-      const act3Panel = root.querySelector(".s14-act3-panel");
-      tl.set(act3Panel, { autoAlpha: 1 }, 37.85);
-      tl.fromTo(
-        root.querySelector(".s14-xue-card"),
-        { autoAlpha: 0, x: 26 },
-        { autoAlpha: 1, x: 0, duration: 0.55, ease: "power2.out" },
-        39.2
-      );
-      tl.fromTo(
-        root.querySelector(".s14-police-box"),
-        { autoAlpha: 0, y: 22 },
-        { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" },
-        46.05
-      );
-      tl.fromTo(
-        root.querySelector(".s14-chk-1"),
-        { autoAlpha: 0, x: 24 },
-        { autoAlpha: 1, x: 0, duration: 0.48, ease: "power2.out" },
-        51.24
-      );
-      tl.fromTo(
-        root.querySelector(".s14-chk-2"),
-        { autoAlpha: 0, x: 24 },
-        { autoAlpha: 1, x: 0, duration: 0.45, ease: "power2.out" },
-        55.13
-      );
-      tl.fromTo(
-        root.querySelector(".s14-chk-3"),
-        { autoAlpha: 0, x: 24 },
-        { autoAlpha: 1, x: 0, duration: 0.45, ease: "power2.out" },
-        56.9
-      );
-      tl.to(
-        act3Panel,
-        { autoAlpha: 0, x: 28, duration: 0.45, ease: "power2.in" },
-        59.25
-      );
+      // 85.8s: Focus-Pull Finale
+      tl.to(q("#s14-s3-ed"), { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 85.6);
+      tl.to(q("#s14-s3-photo"), { filter: "blur(8px) saturate(0.45) brightness(0.36)", duration: 1.05, ease: "power2.inOut" }, 85.75);
+      tl.to(q("#s14-s3-veil"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 85.75);
+      tl.fromTo(q("#s14-s3-finale"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 86.15);
+      tl.fromTo(q("#s14-s3-finale"), { scale: 0.96 }, { scale: 1.03, duration: 4.5, ease: "none" }, 86.15);
 
-      // 4. ACT 4: Twin-University Comparison Plates (59.70s - 71.00s)
-      const act4Layer = root.querySelector(".s14-act4-layer");
-      tl.set(act4Layer, { autoAlpha: 1 }, 59.7);
-      tl.fromTo(
-        root.querySelector(".s14-uni-thu"),
-        { autoAlpha: 0, y: 26 },
-        { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" },
-        59.85
-      );
-      tl.fromTo(
-        root.querySelector(".s14-uni-pku"),
-        { autoAlpha: 0, y: 26 },
-        { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" },
-        62.6
-      );
-      tl.fromTo(
-        root.querySelector(".s14-fault-pill"),
-        { autoAlpha: 0, scale: 0.88 },
-        { autoAlpha: 1, scale: 1, duration: 0.48, ease: "power2.out" },
-        65.5
-      );
-      tl.to(
-        act4Layer,
-        { autoAlpha: 0, y: 18, duration: 0.45, ease: "power2.in" },
-        71.0
-      );
-
-      // 5. ACT 5: Closing Archival Weight Pill (83.35s - 90.7s)
-      tl.fromTo(
-        root.querySelector(".s14-act5-badge"),
-        { autoAlpha: 0, y: 16 },
-        { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" },
-        83.35
-      );
-
-      // Ensure timeline spans full duration
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};
       window.__timelines["s14"] = tl;

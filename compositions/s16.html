@@ -6,202 +6,355 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #070a0f;
+      background: #06090e;
     }
-    [data-composition-id="s16"] .overlay-stage {
+    [data-composition-id="s16"] .doc-film-stage {
       position: absolute;
-      top: 56px;
-      left: 76px;
-      right: 76px;
-      bottom: 172px;
-      z-index: 30;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 20;
+      overflow: hidden;
       pointer-events: none;
     }
-    [data-composition-id="s16"] .phase-pill {
+    [data-composition-id="s16"] .film-shot {
       position: absolute;
-      top: 0;
-      left: 0;
-      padding: 8px 18px;
-      background: rgba(9, 13, 20, 0.86);
-      border: 1px solid rgba(200, 75, 49, 0.65);
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #ff9a85;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
       opacity: 0;
+      overflow: hidden;
     }
-    [data-composition-id="s16"] .corner-chip {
+    [data-composition-id="s16"] .film-tag {
       position: absolute;
-      padding: 10px 20px;
-      background: rgba(9, 14, 22, 0.88);
-      border: 1px solid rgba(242, 237, 227, 0.24);
-      font-family: var(--font-sans);
-      font-size: 21px;
-      font-weight: 700;
-      color: #f4efe6;
-      letter-spacing: 0.05em;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-    }
-    [data-composition-id="s16"] .corner-chip.crimson {
-      border-color: rgba(217, 75, 50, 0.8);
-      background: rgba(28, 12, 12, 0.9);
-      color: #ffd5cc;
-    }
-    [data-composition-id="s16"] .corner-chip.blue {
-      border-color: rgba(76, 166, 255, 0.72);
-      background: rgba(10, 20, 34, 0.9);
-      color: #d7ecff;
-    }
-    [data-composition-id="s16"] .corner-chip.amber {
-      border-color: rgba(240, 164, 77, 0.75);
-      background: rgba(28, 20, 10, 0.9);
-      color: #ffe2bd;
-    }
-    [data-composition-id="s16"] .chip-sub {
-      display: block;
-      margin-top: 3px;
+      top: 54px;
+      left: 78px;
       font-family: var(--font-mono);
       font-size: 15px;
-      font-weight: 400;
-      color: #b4bfd0;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.68);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 18;
     }
-    [data-composition-id="s16"] .big-metric {
+    [data-composition-id="s16"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
+    }
+    [data-composition-id="s16"] .film-tag-dot.red {
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.88);
+    }
+    [data-composition-id="s16"] .shot-photo-wrap {
       position: absolute;
-      left: 50%;
-      top: 46%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      padding: 18px 38px;
-      background: rgba(8, 11, 17, 0.82);
-      border: 1px solid rgba(217, 75, 50, 0.66);
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s16"] .shot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    [data-composition-id="s16"] .global-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.36) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 26;
+    }
+    [data-composition-id="s16"] .scrim-left {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.95) 0%, rgba(6, 9, 14, 0.78) 42%, rgba(6, 9, 14, 0.16) 74%, rgba(6, 9, 14, 0.28) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.06) 32%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s16"] .dark-slate {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 52% 44%, #111824 0%, #06090e 76%);
+    }
+    [data-composition-id="s16"] .ed-left {
+      position: absolute;
+      left: 104px;
+      top: 156px;
+      width: 780px;
+      z-index: 12;
+    }
+    [data-composition-id="s16"] .kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
       opacity: 0;
     }
-    [data-composition-id="s16"] .big-metric-val {
-      font-family: var(--font-mono);
-      font-size: 86px;
+    [data-composition-id="s16"] .title-lg {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 50px;
       font-weight: 700;
-      color: #ff7e66;
-      line-height: 1.05;
-      letter-spacing: 0.04em;
+      line-height: 1.26;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
     }
-    [data-composition-id="s16"] .big-metric-lbl {
+    [data-composition-id="s16"] .rule {
+      width: 160px;
+      height: 1.5px;
+      margin: 22px 0 28px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s16"] .block { margin-bottom: 22px; opacity: 0; }
+    [data-composition-id="s16"] .bh {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.05em;
+    }
+    [data-composition-id="s16"] .bp {
       margin-top: 6px;
       font-family: var(--font-sans);
-      font-size: 22px;
-      font-weight: 700;
-      color: #f2ede3;
-      letter-spacing: 0.12em;
+      font-size: 20px;
+      line-height: 1.55;
+      color: rgba(214, 224, 238, 0.86);
     }
-    [data-composition-id="s16"] .center-quote {
+    [data-composition-id="s16"] .s2-wrap {
       position: absolute;
-      left: 50%;
-      top: 48%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      padding: 30px 48px;
-      background: rgba(9, 12, 18, 0.88);
-      border: 1px solid rgba(217, 75, 50, 0.65);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
-      opacity: 0;
+      left: 108px;
+      right: 108px;
+      top: 146px;
+      z-index: 12;
     }
-    [data-composition-id="s16"] .duo-wrap {
-      position: absolute;
-      top: 92px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1200px;
-      height: 540px;
+    [data-composition-id="s16"] .split-grid {
+      margin-top: 40px;
       display: grid;
-      grid-template-columns: 0.94fr 1.06fr;
-      gap: 36px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 44px;
+    }
+    [data-composition-id="s16"] .sg-col {
+      position: relative;
+      padding-top: 24px;
       opacity: 0;
+    }
+    [data-composition-id="s16"] .sg-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2.5px;
+      background: rgba(164, 198, 232, 0.8);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s16"] .sg-top.red { background: #d9533a; }
+    [data-composition-id="s16"] .sg-top.muted { background: rgba(166, 176, 192, 0.42); }
+    [data-composition-id="s16"] .sg-num {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      color: #f7f2e8;
+    }
+    [data-composition-id="s16"] .sg-p {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(210, 222, 238, 0.84);
+    }
+    [data-composition-id="s16"] .tong-quote {
+      margin-top: 46px;
+      padding-left: 26px;
+      position: relative;
+      opacity: 0;
+    }
+    [data-composition-id="s16"] .tong-quote::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2.5px;
+      background: #ff8269;
+    }
+    [data-composition-id="s16"] .tq-txt {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      color: #f7f0e4;
+      letter-spacing: 0.06em;
+    }
+    [data-composition-id="s16"] .tq-src {
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      color: rgba(240, 196, 134, 0.86);
+    }
+    [data-composition-id="s16"] .s2-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 9, 14, 0.82);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 14;
+    }
+    [data-composition-id="s16"] .s2-finale {
+      position: absolute;
+      left: 50%;
+      top: 438px;
+      transform: translate(-50%, -50%);
+      width: 1260px;
+      text-align: center;
+      opacity: 0;
+      z-index: 16;
+    }
+    [data-composition-id="s16"] .s2-f-k {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      letter-spacing: 0.26em;
+      color: #ff8269;
+      margin-bottom: 18px;
+    }
+    [data-composition-id="s16"] .s2-f-m {
+      font-family: var(--font-serif);
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
     }
   </style>
+
   <div id="root" data-composition-id="s16" data-width="1920" data-height="1080" data-duration="74.07">
-    <div class="scene-stage">
-      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
-      <div class="scrim-vignette" data-layout-ignore></div>
+    <div id="s16-doc-stage" class="doc-film-stage" data-layout-ignore>
 
-      <div class="overlay-stage">
-        <div id="b16-1" class="phase-pill">2002 — 2005.11 · 网络风暴初起</div>
-        <div id="b16-2" class="phase-pill">2005.12.30 · 《孙维的声明》</div>
-        <div id="b16-3" class="phase-pill">物化 2 班 31 人 · 三派分野</div>
-        <div id="b16-4" class="phase-pill">2006 大年初一 · 转折骤至</div>
-
-        <div id="c16-net" class="corner-chip blue" style="top:0; right:0;">
-          2002.03 新语丝 → 2005.11 天涯
-          <span class="chip-sub">十年旧案重回公众视野</span>
+      <!-- SHOT 1 (0 - 35.1s): 2002-2005 Online Reignition & Sun Wei's Statement -->
+      <div id="s16-shot-1" class="film-shot" style="z-index: 4;">
+        <div class="shot-photo-wrap">
+          <img id="s16-s1-photo" class="shot-photo" src="assets/images/s16_bbs_night_2005.jpg" alt="2005年冬夜电脑屏幕微光情景示意" />
+        </div>
+        <div class="scrim-left"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>2002.03 — 2005.12 · 互联网舆论重启 · 情景示意</span>
         </div>
 
-        <div id="c16-stmt" class="corner-chip amber" style="top:0; right:0;">
-          2005.12.30 · 实名否认
-          <span class="chip-sub">称铊溶液系别人配好放桌上</span>
-        </div>
-
-        <div id="c16-quote" class="center-quote" style="top:72%; padding:20px 38px; border-color:rgba(245,196,105,0.72);">
-          <div style="font-family:var(--font-serif); font-size:34px; font-weight:700; color:#fff2d6;">
-            “清白不该用人品担保，而该用事实说明。”
+        <div class="ed-left">
+          <div id="s16-s1-k" class="kicker">沉寂十年的旧案重回公众视野</div>
+          <div id="s16-s1-t" class="title-lg">天涯长帖与实名声明</div>
+          <div id="s16-s1-r" class="rule"></div>
+          <div id="s16-s1-b1" class="block">
+            <div class="bh">2002.03《新语丝》 → 2005.11《天妒红颜》</div>
+            <div class="bp">贝志城首次在网络公开质疑；三年后天涯长帖刷屏全网</div>
           </div>
-          <div class="chip-sub" style="margin-top:10px; font-size:17px; color:#f5c469;">—— 童宇峰 · 物化 2 班同学</div>
-        </div>
-
-        <div id="c16-hook" class="big-metric" style="border-color:rgba(255,90,61,0.8);">
-          <div class="big-metric-val" style="font-size:66px;">“邮件门”</div>
-          <div class="big-metric-lbl">2006.01.29 · 农历大年初一</div>
+          <div id="s16-s1-b2" class="block">
+            <div class="bh" style="color:#f0a44d;">2005.12.30 · 孙维发表《孙维的声明》</div>
+            <div class="bp">否认投毒与“唯一接触”，称实验用铊溶液为别人早已配好放在桌上</div>
+          </div>
         </div>
       </div>
 
-      <div class="crt-scanlines" data-layout-ignore></div>
-      <div class="crt-bezel" data-layout-ignore></div>
-      <div class="crt-corners" data-layout-ignore></div>
+      <!-- SHOT 2 (34.5s - 74.07s): Class of 31 Splits in Three -> Mailgate Tease -->
+      <div id="s16-shot-2" class="film-shot" style="z-index: 6;">
+        <div class="dark-slate"></div>
+        <div id="s16-s2-veil" class="s2-veil"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot red"></span>
+          <span>2005.12 — 2006.01 · 物化二班三十一人的分野</span>
+        </div>
+
+        <div id="s16-s2-wrap" class="s2-wrap">
+          <div id="s16-s2-k" class="kicker" style="color:#ff8269;">声明一出，三十一人的物化二班在网上分化</div>
+          <div id="s16-s2-t" class="title-lg">声援、质疑与过半沉默</div>
+
+          <div class="split-grid">
+            <div id="s16-c1" class="sg-col">
+              <div id="s16-ct1" class="sg-top"></div>
+              <div class="sg-num" style="color:rgba(164,198,232,0.95);">力挺与相信</div>
+              <div class="sg-p">约六名亲密同学集中发帖力挺；四五名男生实名发言，凭当年相处印象不相信她作案。</div>
+            </div>
+            <div id="s16-c2" class="sg-col">
+              <div id="s16-ct2" class="sg-top red"></div>
+              <div class="sg-num" style="color:#ff8269;">实名质疑</div>
+              <div class="sg-p">曾发起“帮助朱令基金会”的同学童宇峰转而实名提出质疑，要求回归事实核查。</div>
+            </div>
+            <div id="s16-c3" class="sg-col">
+              <div id="s16-ct3" class="sg-top muted"></div>
+              <div class="sg-num" style="color:rgba(186,196,210,0.8);">超过半数沉默</div>
+              <div class="sg-p">全班超过一半的同窗在舆论漩涡中选择了克制与沉默。</div>
+            </div>
+          </div>
+
+          <div id="s16-tq" class="tong-quote">
+            <div class="tq-txt">“清白不该用人品担保，而该用事实说明。”</div>
+            <div class="tq-src">—— 同班同学童宇峰</div>
+          </div>
+        </div>
+
+        <div id="s16-s2-finale" class="s2-finale">
+          <div class="s2-f-k">仅仅一个月后 · 2006 年农历大年初一</div>
+          <div class="s2-f-m">一场突如其来的“邮件门”<br />暴露了声援背后的协同运作</div>
+        </div>
+      </div>
+
+      <div class="global-scrim"></div>
     </div>
   </div>
+
   <script>
     (function () {
       const root = document.querySelector('[data-composition-id="s16"]');
       if (!root) return;
+      const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
       const D = 74.07;
-      const q = (sel) => root.querySelector(sel);
 
-      const canvasEl = root.querySelector(".webgl-layer");
-      const draw3d = window.CRT3D
-        ? window.CRT3D.mount(canvasEl, "ch5-s16-tianya", { duration: D, ts: {"tianya":9.31,"act2":19.68,"act3":34.99,"gSupport":39.44,"gBoys":42.68,"gTong":47.58,"gSilent":58.49,"act4":65.57} })
-        : null;
-      const clockState = { t: 0 };
-      if (draw3d) {
-        tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: function () { draw3d(clockState.t); } }, 0);
+      function show(sel, at, dur = 0.6, dy = 16) {
+        const el = q(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
 
-      const show = (sel, at, dur = 0.45) => {
-        const el = q(sel);
-        if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
-      };
-      const hide = (sel, at, dur = 0.35) => {
-        const el = q(sel);
-        if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
-      };
+      // SHOT 1 (0 - 35.1s)
+      tl.fromTo(q("#s16-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
+      tl.fromTo(q("#s16-s1-photo"), { scale: 1.03, x: 12, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 35.2, ease: "none" }, 0);
+      show("#s16-s1-k", 0.85, 0.55);
+      show("#s16-s1-t", 9.4, 0.6);
+      tl.to(q("#s16-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 9.9);
+      show("#s16-s1-b1", 1.2, 0.6);
+      show("#s16-s1-b2", 19.8, 0.6);
+      tl.to(q("#s16-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 34.45);
 
-      show("#b16-1", 0.35);
-      hide("#b16-1", 19.53);
-      show("#b16-2", 19.78);
-      hide("#b16-2", 34.84);
-      show("#b16-3", 35.09);
-      hide("#b16-3", 65.41999999999999);
-      show("#b16-4", 65.66999999999999);
+      // SHOT 2 (34.55s - 74.07s)
+      tl.fromTo(q("#s16-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 34.55);
+      show("#s16-s2-k", 35.15, 0.55);
+      show("#s16-s2-t", 36.2, 0.6);
+      show("#s16-c1", 39.5, 0.55);
+      tl.to(q("#s16-ct1"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 39.6);
+      show("#s16-c2", 47.6, 0.55);
+      tl.to(q("#s16-ct2"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 47.7);
+      show("#s16-tq", 52.5, 0.65);
+      show("#s16-c3", 58.5, 0.55);
+      tl.to(q("#s16-ct3"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 58.6);
 
-      show("#c16-net", 1.0);
-      hide("#c16-net", 19.48);
-      show("#c16-stmt", 19.88);
-      hide("#c16-stmt", 34.79);
-
-      show("#c16-quote", 52.48, 0.5);
-      hide("#c16-quote", 65.32);
-
-      show("#c16-hook", 65.72, 0.55);
+      // 65.5s: Mailgate Tease Finale
+      tl.to(q("#s16-s2-wrap"), { opacity: 0.14, duration: 0.75, ease: "power2.inOut" }, 65.2);
+      tl.to(q("#s16-s2-veil"), { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 65.2);
+      tl.fromTo(q("#s16-s2-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 65.6);
+      tl.fromTo(q("#s16-s2-finale"), { scale: 0.96 }, { scale: 1.03, duration: 8.2, ease: "none" }, 65.6);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

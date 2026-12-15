@@ -6,232 +6,211 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #070a0f;
+      background: #06090e;
     }
-    [data-composition-id="s15"] .overlay-stage {
+    [data-composition-id="s15"] .doc-film-stage {
       position: absolute;
-      top: 56px;
-      left: 76px;
-      right: 76px;
-      bottom: 172px;
-      z-index: 30;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 22;
+      opacity: 0;
+      overflow: hidden;
       pointer-events: none;
     }
-    [data-composition-id="s15"] .phase-pill {
+    [data-composition-id="s15"] .film-shot {
       position: absolute;
-      top: 0;
-      left: 0;
-      padding: 8px 18px;
-      background: rgba(9, 13, 20, 0.86);
-      border: 1px solid rgba(200, 75, 49, 0.65);
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #ff9a85;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
       opacity: 0;
+      overflow: hidden;
     }
-    [data-composition-id="s15"] .corner-chip {
+    [data-composition-id="s15"] .film-tag {
       position: absolute;
-      padding: 10px 20px;
-      background: rgba(9, 14, 22, 0.88);
-      border: 1px solid rgba(242, 237, 227, 0.24);
-      font-family: var(--font-sans);
-      font-size: 21px;
-      font-weight: 700;
-      color: #f4efe6;
-      letter-spacing: 0.05em;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-    }
-    [data-composition-id="s15"] .corner-chip.crimson {
-      border-color: rgba(217, 75, 50, 0.8);
-      background: rgba(28, 12, 12, 0.9);
-      color: #ffd5cc;
-    }
-    [data-composition-id="s15"] .corner-chip.blue {
-      border-color: rgba(76, 166, 255, 0.72);
-      background: rgba(10, 20, 34, 0.9);
-      color: #d7ecff;
-    }
-    [data-composition-id="s15"] .corner-chip.amber {
-      border-color: rgba(240, 164, 77, 0.75);
-      background: rgba(28, 20, 10, 0.9);
-      color: #ffe2bd;
-    }
-    [data-composition-id="s15"] .chip-sub {
-      display: block;
-      margin-top: 3px;
+      top: 54px;
+      left: 78px;
       font-family: var(--font-mono);
       font-size: 15px;
-      font-weight: 400;
-      color: #b4bfd0;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.68);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 18;
     }
-    [data-composition-id="s15"] .big-metric {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      padding: 18px 38px;
-      background: rgba(8, 11, 17, 0.82);
-      border: 1px solid rgba(217, 75, 50, 0.66);
-      opacity: 0;
+    [data-composition-id="s15"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.88);
     }
-    [data-composition-id="s15"] .big-metric-val {
-      font-family: var(--font-mono);
-      font-size: 86px;
-      font-weight: 700;
-      color: #ff7e66;
-      line-height: 1.05;
-      letter-spacing: 0.04em;
+    [data-composition-id="s15"] .film-tag-dot.amber {
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
     }
-    [data-composition-id="s15"] .big-metric-lbl {
-      margin-top: 6px;
-      font-family: var(--font-sans);
-      font-size: 22px;
-      font-weight: 700;
-      color: #f2ede3;
-      letter-spacing: 0.12em;
-    }
-    [data-composition-id="s15"] .center-quote {
-      position: absolute;
-      left: 50%;
-      top: 48%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      padding: 30px 48px;
-      background: rgba(9, 12, 18, 0.88);
-      border: 1px solid rgba(217, 75, 50, 0.65);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
-      opacity: 0;
-    }
-    [data-composition-id="s15"] .duo-wrap {
-      position: absolute;
-      top: 92px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1200px;
-      height: 540px;
-      display: grid;
-      grid-template-columns: 0.94fr 1.06fr;
-      gap: 36px;
-      opacity: 0;
-    }
-    /* Direction 1: Full-Bleed Cinematic Illustrations + Borderless Editorial Cards */
-    [data-composition-id="s15"] .cine-bg-layer {
+    [data-composition-id="s15"] .shot-photo-wrap {
       position: absolute;
       inset: 0;
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      z-index: 18;
-      opacity: 0;
-      pointer-events: none;
     }
-    [data-composition-id="s15"] .cine-bg-layer img {
+    [data-composition-id="s15"] .shot-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transform-origin: center center;
-      filter: contrast(1.04) saturate(0.95);
     }
-    [data-composition-id="s15"] .cine-scrim {
+    [data-composition-id="s15"] .global-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(6, 9, 14, 0.62) 0%,
-        rgba(6, 9, 14, 0.08) 32%,
-        rgba(6, 9, 14, 0.16) 64%,
-        rgba(6, 9, 14, 0.9) 100%
-      );
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.36) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 26;
+    }
+    [data-composition-id="s15"] .scrim-left {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.95) 0%, rgba(6, 9, 14, 0.78) 42%, rgba(6, 9, 14, 0.16) 74%, rgba(6, 9, 14, 0.28) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.06) 32%, rgba(6, 9, 14, 0.92) 100%);
       pointer-events: none;
     }
-    [data-composition-id="s15"] .cine-slate {
+    [data-composition-id="s15"] .dark-slate {
       position: absolute;
-      top: 0;
-      left: 0;
-      max-width: 560px;
-      padding: 20px 28px;
-      background: rgba(8, 12, 18, 0.74);
-      border: none;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.56);
-      opacity: 0;
+      inset: 0;
+      background: radial-gradient(ellipse at 52% 44%, #111824 0%, #06090e 76%);
     }
-    [data-composition-id="s15"] .cine-slate-kicker {
+    [data-composition-id="s15"] .ed-left {
+      position: absolute;
+      left: 104px;
+      top: 156px;
+      width: 780px;
+      z-index: 12;
+    }
+    [data-composition-id="s15"] .kicker {
       font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.16em;
-      color: #f0b26e;
-      margin-bottom: 6px;
-    }
-    [data-composition-id="s15"] .cine-slate-title {
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 700;
-      color: #f6f1e7;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
-    }
-    [data-composition-id="s15"] .cine-slate-body {
-      font-family: var(--font-sans);
-      font-size: 17px;
-      line-height: 1.56;
-      color: #cfd8e6;
-    }
-    [data-composition-id="s15"] .cine-callout {
-      position: absolute;
-      left: 0;
-      bottom: 24px;
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      padding: 13px 22px;
-      background: rgba(8, 12, 18, 0.74);
-      border: none;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.5);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
       opacity: 0;
     }
-    [data-composition-id="s15"] .cine-callout-tag {
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 700;
-      color: #ff9a85;
-      letter-spacing: 0.1em;
-    }
-    [data-composition-id="s15"] .cine-callout-sep {
-      width: 1px;
-      height: 18px;
-      background: rgba(242, 237, 227, 0.24);
-    }
-    [data-composition-id="s15"] .cine-callout-txt {
+    [data-composition-id="s15"] .kicker.red { color: #ff8269; }
+    [data-composition-id="s15"] .title-lg {
+      margin-top: 12px;
       font-family: var(--font-serif);
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s15"] .rule {
+      width: 160px;
+      height: 1.5px;
+      margin: 22px 0 28px;
+      background: linear-gradient(90deg, rgba(217, 83, 58, 0.9), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s15"] .block { margin-bottom: 22px; opacity: 0; }
+    [data-composition-id="s15"] .bh {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.05em;
+    }
+    [data-composition-id="s15"] .bp {
+      margin-top: 6px;
+      font-family: var(--font-sans);
       font-size: 20px;
-      color: #f2ede3;
-      letter-spacing: 0.04em;
+      line-height: 1.55;
+      color: rgba(214, 224, 238, 0.86);
+    }
+    [data-composition-id="s15"] .sun-ghost {
+      position: absolute;
+      right: 112px;
+      top: 120px;
+      width: 280px;
+      height: 340px;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 44%, #000 36%, transparent 94%);
+      mask-image: radial-gradient(ellipse 68% 72% at 50% 44%, #000 36%, transparent 94%);
+      opacity: 0;
+      z-index: 10;
+    }
+    [data-composition-id="s15"] .sun-ghost img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      filter: saturate(0.55) contrast(1.06) brightness(0.84);
+    }
+    [data-composition-id="s15"] .s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 9;
+    }
+    [data-composition-id="s15"] .s4-wrap {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 150px;
+      z-index: 12;
+    }
+    [data-composition-id="s15"] .s4-track {
+      margin-top: 46px;
+      position: relative;
+      padding-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px;
+    }
+    [data-composition-id="s15"] .s4-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f0a44d, rgba(164, 198, 232, 0.4), #d9533a);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s15"] .s4-node { opacity: 0; }
+    [data-composition-id="s15"] .s4-dt {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: #f0a44d;
+    }
+    [data-composition-id="s15"] .s4-h {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: #f7f2e8;
+      line-height: 1.32;
+    }
+    [data-composition-id="s15"] .s4-p {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      line-height: 1.58;
+      color: rgba(210, 222, 238, 0.84);
     }
   </style>
+
   <div id="root" data-composition-id="s15" data-width="1920" data-height="1080" data-duration="137.72">
     <div class="scene-stage">
-      <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
-
-      <!-- Act 0A (3.2s - 17.6s): 1995-1998 Investigation Archive Room Illustration -->
-      <div id="s15-bg-0a" class="cine-bg-layer" data-layout-ignore>
-        <img id="s15-kb-0a" src="assets/images/s15_case_archive_1995.jpg" alt="1995至1998年案卷室情景示意" />
-        <div class="cine-scrim"></div>
-      </div>
-
-      <!-- Act 0B (17.4s - 39.8s): 1995 Autumn State Seismological Bureau Illustration -->
-      <div id="s15-bg-0b" class="cine-bg-layer" data-layout-ignore>
-        <img id="s15-kb-0b" src="assets/images/s15_seismological_bureau.jpg" alt="1995年夏秋国家地震局办公室情景示意" />
-        <div class="cine-scrim"></div>
-      </div>
-
       <div class="chapter-overlay ch-card">
         <div class="chapter-num">第五章</div>
         <div class="chapter-rule"></div>
@@ -239,165 +218,220 @@
         <div class="chapter-sub">1995 — 2013 · 三年侦查与互联网舆论海啸</div>
       </div>
 
-      <div class="scrim-vignette" data-layout-ignore></div>
+      <div id="s15-doc-stage" class="doc-film-stage" data-layout-ignore>
 
-      <div class="overlay-stage">
-        <div id="s15-b1" class="phase-pill">1995 夏秋 · 首次进入视线</div>
-        <div id="s15-b2" class="phase-pill">1995 · 七人接触拓扑</div>
-        <div id="s15-b3" class="phase-pill">1995 末 — 1997.02 · 一层窗户纸</div>
-        <div id="s15-b4" class="phase-pill">1997.03.25 — 04.02 · 八小时突审</div>
-
-        <!-- Act 0A Borderless Film Slate & Callout -->
-        <div id="s15-slate-0a" class="cine-slate">
-          <div class="cine-slate-kicker">1995 — 1998 · 三年侦查顿挫 · 情景示意</div>
-          <div class="cine-slate-title">从实验室线索到法庭铁证</div>
-          <div class="cine-slate-body">毒源虽已指向实验室，但要把侦查线索转化为法庭上的定罪铁证，远比想象中艰难。</div>
-        </div>
-        <div id="s15-note-0a" class="cine-callout">
-          <span class="cine-callout-tag">关键三年</span>
-          <span class="cine-callout-sep"></span>
-          <span class="cine-callout-txt">1995 至 1998 年 · 侦查写满令人费解的顿挫</span>
-        </div>
-
-        <!-- Act 0B Borderless Film Slate & Callout -->
-        <div id="s15-slate-0b" class="cine-slate">
-          <div class="cine-slate-kicker">1995 夏秋 · 国家地震局 · 情景示意</div>
-          <div class="cine-slate-title">警方首次侧面摸排两家关系</div>
-          <div class="cine-slate-body">吴承之从单位领导处得知，警方悄悄打听他在特殊年代是否与孙维父亲有过过节。</div>
-        </div>
-        <div id="s15-note-0b" class="cine-callout">
-          <span class="cine-callout-tag">核查结果</span>
-          <span class="cine-callout-sep"></span>
-          <span class="cine-callout-txt">两家互不相识 · 无历史过节 → 视线转向 114 室室友孙维</span>
-        </div>
-
-        <div id="s15-c1" class="corner-chip amber" style="top:0; right:0;">
-          1995 夏秋 · 走访地震局
-          <span class="chip-sub">两家互不相识</span>
-        </div>
-
-        <!-- Front-facing Archival Portraits of Sun Wei -->
-        <div id="s15-duo" class="duo-wrap">
-          <div id="s15-img1" class="photo-frame" style="background:#0a0e14; opacity:0;">
-            <div class="photo-inner contain" style="height:calc(100% - 52px);" data-layout-allow-overflow>
-              <img src="assets/images/sun_wei_college.jpg" alt="大学时期的孙维" />
-            </div>
-            <div class="photo-caption" style="font-size:18px; text-align:center;">大学时期的孙维 · 物化 2 班 114 室</div>
+        <!-- SHOT 1 (3.15s - 17.7s): 1995-1998 Investigation Archive Room -->
+        <div id="s15-shot-1" class="film-shot" style="z-index: 4;">
+          <div class="shot-photo-wrap">
+            <img id="s15-s1-photo" class="shot-photo" src="assets/images/s15_case_archive_1995.jpg" alt="1995至1998年侦查案卷室情景示意" />
           </div>
-          <div id="s15-img2" class="photo-frame" style="background:#0a0e14; opacity:0;">
-            <div class="photo-inner contain" style="height:calc(100% - 52px);" data-layout-allow-overflow>
-              <img src="assets/images/sun_wei_album.jpg" alt="孙维留赠朱令相册照" />
+          <div class="scrim-left"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot amber"></span>
+            <span>1995 — 1998 · 三年关键侦查 · 情景示意</span>
+          </div>
+          <div class="ed-left">
+            <div id="s15-s1-k" class="kicker">从实验室线索走向法庭定罪的距离</div>
+            <div id="s15-s1-t" class="title-lg">写满顿挫的三年侦查</div>
+            <div id="s15-s1-r" class="rule"></div>
+            <div id="s15-s1-b1" class="block">
+              <div class="bh">毒源指向实验室，铁证却步履维艰</div>
+              <div class="bp">1995 至 1998 年，这起案件最关键的三年里充满令人费解的起落</div>
             </div>
-            <div class="photo-caption" style="font-size:18px; text-align:center;">留赠相册照 · “朱令，祝你早日康复！”</div>
           </div>
         </div>
 
-        <!-- Minimal 3D Topology Anchors -->
-        <div id="s15-count" class="corner-chip blue" style="top:0; right:0;">
-          清华可接触铊 · 7 人
-          <span class="chip-sub">王一风后来公开回忆</span>
-        </div>
-        <div id="s15-lock" class="corner-chip crimson" style="bottom:16px; right:0;">
-          双线交汇：孙维
-          <span class="chip-sub">接触铊 × 114 室同室</span>
+        <!-- SHOT 2 (17.1s - 40.3s): 1995 Autumn Seismological Bureau & Only Formal Suspect -->
+        <div id="s15-shot-2" class="film-shot" style="z-index: 6;">
+          <div class="shot-photo-wrap">
+            <img id="s15-s2-photo" class="shot-photo" src="assets/images/s15_seismological_bureau.jpg" alt="1995年夏秋国家地震局办公廊道情景示意" />
+          </div>
+          <div class="scrim-left"></div>
+          <div id="s15-sun-ghost" class="sun-ghost">
+            <img src="assets/images/sun_wei_college.jpg" alt="孙维大学时期资料照片" />
+          </div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1995 夏秋 · 国家地震局 · 情景示意</span>
+          </div>
+          <div class="ed-left">
+            <div id="s15-s2-k" class="kicker red">1995 年夏秋 · 警方侧面排查背景</div>
+            <div id="s15-s2-t" class="title-lg">同班同室室友进入视线</div>
+            <div id="s15-s2-r" class="rule"></div>
+            <div id="s15-s2-b1" class="block">
+              <div class="bh">国家地震局的悄然打听</div>
+              <div class="bp">吴承之从单位领导处得知，警方曾询问他早年是否与孙维父亲有过节；两家并不相识</div>
+            </div>
+            <div id="s15-s2-b2" class="block">
+              <div class="bh" style="color:#ff8269;">唯一曾被正式列为犯罪嫌疑人的人物</div>
+              <div class="bp">同住 114 室的同学孙维，首次出现在朱令父母视野之中</div>
+            </div>
+          </div>
         </div>
 
-        <!-- Minimal Interrogation Anchors -->
-        <div id="s15-letter" class="corner-chip amber" style="top:0; right:0;">
-          1997.03.25 · 致信局长
-          <span class="chip-sub">毕业季临近催破</span>
+        <!-- SHOT 3 (39.7s - 76.9s): Frameless 7-Person Contact Intersection SVG -->
+        <div id="s15-shot-3" class="film-shot" style="z-index: 8;">
+          <div class="dark-slate"></div>
+          <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none">
+            <!-- Two intersecting circles: Contact Thallium (7 people) & Close to Zhu Ling (Dorm 114) -->
+            <circle id="s15-c-tl" cx="1220" cy="490" r="228" fill="rgba(217, 83, 58, 0.08)" stroke="rgba(255, 130, 105, 0.65)" stroke-width="2" opacity="0" />
+            <circle id="s15-c-dorm" cx="1510" cy="490" r="205" fill="rgba(164, 198, 232, 0.07)" stroke="rgba(164, 198, 232, 0.6)" stroke-width="2" opacity="0" />
+            <text id="s15-lbl-tl" x="1140" y="238" text-anchor="middle" fill="#ff947e" font-family="ArchiveSans, sans-serif" font-size="22" font-weight="700" opacity="0">接触铊盐（七人）</text>
+            <text id="s15-lbl-dorm" x="1555" y="262" text-anchor="middle" fill="#a4c6e8" font-family="ArchiveSans, sans-serif" font-size="22" font-weight="700" opacity="0">同住 114 室</text>
+
+            <!-- 6 non-overlapping nodes -->
+            <g id="s15-n-prof" opacity="0">
+              <circle cx="1040" cy="390" r="6" fill="#f0a44d" />
+              <circle cx="1040" cy="430" r="6" fill="#f0a44d" />
+              <text x="1058" y="415" fill="#e5d9c8" font-family="ArchiveSans, sans-serif" font-size="18">教师：李隆弟、童爱军</text>
+            </g>
+            <g id="s15-n-grad" opacity="0">
+              <circle cx="1040" cy="500" r="6" fill="#a4c6e8" />
+              <circle cx="1040" cy="534" r="6" fill="#a4c6e8" />
+              <circle cx="1040" cy="568" r="6" fill="#a4c6e8" />
+              <text x="1058" y="528" fill="#cdd9e8" font-family="ArchiveSans, sans-serif" font-size="18">87/88/89 级三名女研究生</text>
+              <text x="1058" y="556" fill="#9fb0c8" font-family="ArchiveSans, sans-serif" font-size="16">（均住其他宿舍楼）</text>
+            </g>
+            <g id="s15-n-boy" opacity="0">
+              <circle cx="1110" cy="648" r="6" fill="#a4c6e8" />
+              <text x="1128" y="654" fill="#cdd9e8" font-family="ArchiveSans, sans-serif" font-size="18">90 级男生吴某</text>
+            </g>
+
+            <!-- Intersection single node -->
+            <g id="s15-n-sun" opacity="0">
+              <circle cx="1392" cy="462" r="13" fill="#d9533a" />
+              <circle cx="1392" cy="462" r="26" stroke="rgba(255, 130, 105, 0.85)" stroke-width="2" />
+              <text x="1392" y="516" text-anchor="middle" fill="#ffd2c8" font-family="ArchiveSerif, serif" font-size="25" font-weight="700">92 级 · 孙维</text>
+              <text x="1392" y="544" text-anchor="middle" fill="#f0a44d" font-family="ArchiveSans, sans-serif" font-size="17">唯一交汇点</text>
+            </g>
+          </svg>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1995 · 七人接触拓扑 · 据同班同学王一风公开回忆</span>
+          </div>
+          <div class="ed-left" style="width: 700px;">
+            <div id="s15-s3-k" class="kicker red">两条核心线索的唯一交汇</div>
+            <div id="s15-s3-t" class="title-lg">“接触铊”与“贴近朱令”</div>
+            <div id="s15-s3-r" class="rule"></div>
+            <div id="s15-s3-b1" class="block">
+              <div class="bh">当年清华能接触铊的共七人</div>
+              <div class="bp">两名教师、三名住他楼的女研究生、两名本科生（90 级男生与 92 级女生孙维）</div>
+            </div>
+            <div id="s15-s3-b2" class="block">
+              <div class="bh" style="color:#ff8269;">七人之中，唯独同住 114 室的孙维</div>
+              <div class="bp">能够近距离接触朱令在宿舍内的日常用品</div>
+            </div>
+          </div>
         </div>
-        <div id="s15-clock" class="corner-chip crimson" style="top:0; right:0;">
-          1997.04.02 · 8 小时突审
-          <span class="chip-sub">犯罪嫌疑人签字记录</span>
+
+        <!-- SHOT 4 (76.3s - 137.72s): 1995 End -> 1997.04.02 Eight-Hour Interrogation -->
+        <div id="s15-shot-4" class="film-shot" style="z-index: 10;">
+          <div class="dark-slate"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1995 末 — 1997.04.02 · 从“只差一层窗户纸”到八小时突审</span>
+          </div>
+
+          <div class="s4-wrap">
+            <div id="s15-s4-k" class="kicker red">两年沉寂后的程序节点</div>
+            <div id="s15-s4-t" class="title-lg">从“短兵相接”到连续讯问八小时</div>
+
+            <div class="s4-track">
+              <div id="s15-s4-line" class="s4-line"></div>
+              <div id="s15-t1" class="s4-node">
+                <div class="s4-dt">1995 年底</div>
+                <div class="s4-h">“只差一层窗户纸”</div>
+                <div class="s4-p">派出所与办案人员向家属透露“有对象”“上面批准后开始短兵相接”。</div>
+              </div>
+              <div id="s15-t2" class="s4-node">
+                <div class="s4-dt" style="color:rgba(164,198,232,0.9);">1996 全年</div>
+                <div class="s4-h">陷入漫长沉寂</div>
+                <div class="s4-p">市局十四处坦言难度很大；1997 年 2 月校方再提配合侦破，仍迟迟无下文。</div>
+              </div>
+              <div id="s15-t3" class="s4-node">
+                <div class="s4-dt">1997.03.25</div>
+                <div class="s4-h">家属致信催促</div>
+                <div class="s4-p">毕业季临近，朱令父母致信北京市公安局局长恳请加快侦破。</div>
+              </div>
+              <div id="s15-t4" class="s4-node">
+                <div class="s4-dt" style="color:#ff8269;">1997.04.02</div>
+                <div class="s4-h" style="color:#ffb19f;">突审八小时签字</div>
+                <div class="s4-p">市局十四处将孙维带走讯问八小时，其在“犯罪嫌疑人”纸上签字，当晚由家人接回。</div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <div class="global-scrim"></div>
       </div>
-
-      <div class="crt-scanlines" data-layout-ignore></div>
-      <div class="crt-bezel" data-layout-ignore></div>
-      <div class="crt-corners" data-layout-ignore></div>
     </div>
   </div>
+
   <script>
     (function () {
       const root = document.querySelector('[data-composition-id="s15"]');
       if (!root) return;
+      const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
       const D = 137.72;
-      const q = (sel) => root.querySelector(sel);
 
-      const canvasEl = root.querySelector(".webgl-layer");
-      const draw3d = window.CRT3D
-        ? window.CRT3D.mount(canvasEl, "ch5-s15-investigation", { duration: D, ts: {"netStart":40.23,"teach":55.6,"grad":58.13,"under":62.56,"away":67.68,"focus":70.42,"act3":76.78,"m1":82.45,"m2":91.7,"m3":103.61,"act4":113.8,"clock0":122,"clock1":136.22} })
-        : null;
-      const clockState = { t: 0 };
-      if (draw3d) {
-        tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: function () { draw3d(clockState.t); } }, 0);
+      function show(sel, at, dur = 0.6, dy = 16) {
+        const el = q(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
 
-      const chCard = root.querySelector(".ch-card");
-      if (chCard) {
-        tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
-        tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
-        tl.set(chCard, { pointerEvents: "none" }, 3.6);
+      const ch = q(".ch-card");
+      if (ch) {
+        tl.fromTo(ch, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
+        tl.to(ch, { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 2.95);
       }
+      tl.fromTo(q("#s15-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
 
-      const show = (sel, at, dur = 0.45) => {
-        const el = q(sel);
-        if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
-      };
-      const hide = (sel, at, dur = 0.35) => {
-        const el = q(sel);
-        if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
-      };
+      // SHOT 1 (3.15s - 17.7s)
+      tl.fromTo(q("#s15-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
+      tl.fromTo(q("#s15-s1-photo"), { scale: 1.03, x: 12, y: 6 }, { scale: 1.14, x: -16, y: -10, duration: 14.8, ease: "none" }, 3.15);
+      show("#s15-s1-k", 3.9, 0.55);
+      show("#s15-s1-t", 10.7, 0.6);
+      tl.to(q("#s15-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 11.2);
+      show("#s15-s1-b1", 11.4, 0.6);
+      tl.to(q("#s15-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 17.05);
 
-      // Act 0A (3.0s - 17.8s): Full-bleed Archive Room Illustration + Slow Ken Burns + Borderless Slate
-      tl.set(q("#s15-bg-0a"), { opacity: 1 }, 2.9);
-      tl.fromTo(q("#s15-kb-0a"), { scale: 1.0, x: 0 }, { scale: 1.075, x: -14, duration: 15.6, ease: "none" }, 2.9);
-      show("#s15-slate-0a", 3.85, 0.55);
-      show("#s15-note-0a", 10.7, 0.5);
-      hide("#s15-slate-0a", 17.15, 0.4);
-      hide("#s15-note-0a", 17.15, 0.4);
-      tl.to(q("#s15-bg-0a"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 17.55);
+      // SHOT 2 (17.15s - 40.3s)
+      tl.fromTo(q("#s15-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 17.15);
+      tl.fromTo(q("#s15-s2-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 23.4, ease: "none" }, 17.15);
+      show("#s15-s2-k", 17.8, 0.55);
+      show("#s15-s2-t", 28.5, 0.6);
+      tl.to(q("#s15-s2-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 29.0);
+      show("#s15-s2-b1", 23.2, 0.6);
+      tl.fromTo(q("#s15-sun-ghost"), { opacity: 0, y: 12 }, { opacity: 0.86, y: 0, duration: 0.85 }, 30.0);
+      show("#s15-s2-b2", 34.7, 0.6);
+      tl.to(q("#s15-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 39.65);
 
-      // Act 0B (17.35s - 39.9s): Full-bleed Seismological Bureau Illustration + Slow Ken Burns + Borderless Slate
-      tl.fromTo(q("#s15-bg-0b"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 17.35);
-      tl.fromTo(q("#s15-kb-0b"), { scale: 1.0, x: 0 }, { scale: 1.075, x: 14, duration: 22.8, ease: "none" }, 17.35);
-      show("#s15-slate-0b", 17.8, 0.55);
-      show("#s15-note-0b", 23.8, 0.5);
-      hide("#s15-slate-0b", 28.0, 0.4);
-      hide("#s15-note-0b", 28.0, 0.4);
-      // Softly dim backdrop behind Sun Wei archival portraits (28.4 - 39.8s), then clear before 3D topology
-      tl.to(q("#s15-bg-0b"), { opacity: 0.22, duration: 0.65, ease: "power2.inOut" }, 28.25);
-      tl.to(q("#s15-bg-0b"), { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 39.65);
+      // SHOT 3 (39.75s - 76.9s)
+      tl.fromTo(q("#s15-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 39.75);
+      show("#s15-s3-k", 40.4, 0.55);
+      show("#s15-s3-t", 43.7, 0.6);
+      tl.to(q("#s15-s3-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 44.2);
+      tl.to([q("#s15-c-tl"), q("#s15-lbl-tl")], { opacity: 1, duration: 0.8 }, 44.2);
+      tl.to([q("#s15-c-dorm"), q("#s15-lbl-dorm")], { opacity: 1, duration: 0.8 }, 45.4);
+      show("#s15-s3-b1", 51.7, 0.6);
+      tl.to(q("#s15-n-prof"), { opacity: 1, duration: 0.5 }, 55.7);
+      tl.to(q("#s15-n-grad"), { opacity: 1, duration: 0.5 }, 58.3);
+      tl.to(q("#s15-n-boy"), { opacity: 1, duration: 0.5 }, 62.7);
+      tl.to(q("#s15-n-sun"), { opacity: 1, duration: 0.7 }, 70.4);
+      show("#s15-s3-b2", 70.5, 0.6);
+      tl.to(q("#s15-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 76.25);
 
-      // Phase pills (begin cleanly at portrait beat so Act 0A/0B remain 100% borderless)
-      show("#s15-b1", 28.45);
-      hide("#s15-b1", 40.08);
-      show("#s15-b2", 40.33);
-      hide("#s15-b2", 76.63);
-      show("#s15-b3", 76.88);
-      hide("#s15-b3", 113.64999999999999);
-      show("#s15-b4", 113.89999999999999);
-
-      // Act 1: 1995 夏秋 & Portraits
-      show("#s15-c1", 28.55);
-      hide("#s15-c1", 40.029999999999994);
-      tl.to(q("#s15-duo"), { opacity: 1, duration: 0.35 }, 28.4);
-      show("#s15-img1", 28.5, 0.55);
-      show("#s15-img2", 34.63, 0.55);
-      hide("#s15-duo", 39.98, 0.45);
-
-      // Act 2: 7-person arena chips
-      show("#s15-count", 51.64);
-      show("#s15-lock", 70.42);
-      hide("#s15-count", 76.58);
-      hide("#s15-lock", 76.58);
-
-      // Act 4: Letter -> 8h Interrogation
-      show("#s15-letter", 113.95);
-      hide("#s15-letter", 121.75);
-      show("#s15-clock", 126.2);
+      // SHOT 4 (76.35s - 137.72s)
+      tl.fromTo(q("#s15-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 76.35);
+      show("#s15-s4-k", 77.1, 0.55);
+      show("#s15-s4-t", 82.4, 0.6);
+      tl.to(q("#s15-s4-line"), { scaleX: 1, duration: 1.4, ease: "power2.out" }, 86.5);
+      show("#s15-t1", 86.8, 0.6);
+      show("#s15-t2", 91.8, 0.6);
+      show("#s15-t3", 114.0, 0.6);
+      show("#s15-t4", 122.1, 0.65);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

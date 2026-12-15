@@ -6,1069 +6,509 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #080a0d;
+      background: #06090e;
     }
-
-    [data-composition-id="s08"] .s08-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Header (76px) + 4-Act Progress Indicator */
-    [data-composition-id="s08"] .s08-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      height: 76px;
-      margin-bottom: 14px;
-      flex-shrink: 0;
-    }
-
-    [data-composition-id="s08"] .s08-title-stack {
-      position: relative;
-      width: 820px;
-      height: 74px;
-    }
-    [data-composition-id="s08"] .s08-head-mode {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    [data-composition-id="s08"] .s08-steps {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 4px;
-    }
-    [data-composition-id="s08"] .s08-step-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(13, 18, 27, 0.86);
-      border: 1px solid rgba(242, 237, 227, 0.16);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 700;
-      color: #8f9eb3;
-      letter-spacing: 0.04em;
-    }
-    [data-composition-id="s08"] .s08-step-pill .num {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      color: #7d8da3;
-    }
-    [data-composition-id="s08"] .s08-step-pill.active-1,
-    [data-composition-id="s08"] .s08-step-pill.active-2,
-    [data-composition-id="s08"] .s08-step-pill.active-3,
-    [data-composition-id="s08"] .s08-step-pill.active-4 {
-      color: #f4efe6;
-    }
-
-    /* Main 1752 x 720 Stage shared by all 4 Acts (strictly above bottom captions) */
-    [data-composition-id="s08"] .s08-stage {
-      position: relative;
-      width: 1752px;
-      height: 720px;
-      flex-shrink: 0;
-    }
-
-    [data-composition-id="s08"] .s08-act {
-      position: absolute;
-      inset: 0;
-      width: 1752px;
-      height: 720px;
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    /* Full-bleed Three.js Canvas Layer for Act 1 (fades cleanly before Act 2) */
-    [data-composition-id="s08"] .s08-webgl {
+    [data-composition-id="s08"] .doc-film-stage {
       position: absolute;
       inset: 0;
       width: 1920px;
       height: 1080px;
-      z-index: 4;
+      background: #06090e;
+      z-index: 20;
+      overflow: hidden;
       pointer-events: none;
     }
-
-    /* ==================== ACT 1: 初诊擦肩 + 3D 临床诊断 & Mees 纹（米氏线） ==================== */
-    [data-composition-id="s08"] .a1-clinic-col {
-      position: absolute;
-      left: 0;
-      top: 10px;
-      bottom: 10px;
-      width: 556px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-    }
-    [data-composition-id="s08"] .a1-date-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-    [data-composition-id="s08"] .a1-date-chip {
-      padding: 7px 16px;
-      background: rgba(200, 75, 49, 0.24);
-      border: 1px solid rgba(232, 92, 68, 0.78);
-      font-family: var(--font-mono);
-      font-size: 22px;
-      font-weight: 700;
-      color: #ff9c8a;
-      letter-spacing: 0.08em;
-    }
-    [data-composition-id="s08"] .a1-place {
-      font-family: var(--font-sans);
-      font-size: 21px;
-      font-weight: 700;
-      color: #dce5f2;
-      letter-spacing: 0.04em;
-    }
-    [data-composition-id="s08"] .a1-photo {
-      height: 368px;
-    }
-    [data-composition-id="s08"] .a1-quote {
-      padding: 20px 26px;
-      background: rgba(11, 16, 24, 0.92);
-      border: 1px solid rgba(235, 92, 68, 0.45);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.68);
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s08"] .a1-quote-txt {
-      font-family: var(--font-serif);
-      font-size: 30px;
-      line-height: 1.42;
-      font-weight: 700;
-      color: #f6f1e7;
-    }
-    [data-composition-id="s08"] .a1-quote-src {
-      margin-top: 12px;
-      font-family: var(--font-sans);
-      font-size: 18px;
-      color: #c2cedf;
-      letter-spacing: 0.03em;
-    }
-
-    /* Phase 1C: Mees' Lines (米氏线) HUD framing the 3D Bilateral Hands & 3.5x Macro Loupe */
-    [data-composition-id="s08"] .a1-mees-hud {
+    [data-composition-id="s08"] .film-shot {
       position: absolute;
       inset: 0;
-      pointer-events: none;
+      width: 1920px;
+      height: 1080px;
       opacity: 0;
-      visibility: hidden;
+      overflow: hidden;
     }
-    [data-composition-id="s08"] .a1-mees-badge {
+    [data-composition-id="s08"] .film-tag {
+      position: absolute;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.68);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 18;
+    }
+    [data-composition-id="s08"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.88);
+    }
+    [data-composition-id="s08"] .film-tag-dot.amber {
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
+    }
+    [data-composition-id="s08"] .shot-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s08"] .shot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    [data-composition-id="s08"] .global-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.36) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 26;
+    }
+    [data-composition-id="s08"] .scrim-left {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.95) 0%, rgba(6, 9, 14, 0.78) 44%, rgba(6, 9, 14, 0.22) 74%, rgba(6, 9, 14, 0.34) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.48) 0%, rgba(6, 9, 14, 0.08) 32%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    /* SHOT 1 (0 - 32.1s): Prof. Li Shunwei's Alert + Clinical Nail Mees' Lines */
+    [data-composition-id="s08"] .s1-doc-portrait {
+      position: absolute;
+      right: 112px;
+      top: 136px;
+      width: 340px;
+      height: 410px;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 44%, #000 36%, transparent 94%);
+      mask-image: radial-gradient(ellipse 68% 72% at 50% 44%, #000 36%, transparent 94%);
+      opacity: 0;
+      z-index: 10;
+    }
+    [data-composition-id="s08"] .s1-doc-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      filter: saturate(0.62) contrast(1.06) brightness(0.86);
+    }
+    [data-composition-id="s08"] .s1-ed {
+      position: absolute;
+      left: 104px;
+      top: 158px;
+      width: 780px;
+      z-index: 12;
+    }
+    [data-composition-id="s08"] .kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      opacity: 0;
+    }
+    [data-composition-id="s08"] .kicker.red { color: #ff8269; }
+    [data-composition-id="s08"] .title-lg {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s08"] .rule {
+      width: 164px;
+      height: 1.5px;
+      margin: 24px 0 30px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s08"] .s1-quote {
+      position: relative;
+      padding-left: 24px;
+      opacity: 0;
+    }
+    [data-composition-id="s08"] .s1-quote::before {
+      content: "";
       position: absolute;
       left: 0;
       top: 6px;
-      padding: 12px 22px;
-      background: rgba(10, 15, 24, 0.88);
-      border: 1px solid rgba(123, 212, 255, 0.52);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      bottom: 6px;
+      width: 2.5px;
+      background: #f0a44d;
     }
-    [data-composition-id="s08"] .a1-mees-kicker {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #8ccbff;
-      margin-bottom: 4px;
-    }
-    [data-composition-id="s08"] .a1-mees-title {
+    [data-composition-id="s08"] .s1-q-txt {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 36px;
       font-weight: 700;
-      color: #f6f1e7;
-      letter-spacing: 0.04em;
+      color: #f7ecd8;
+      letter-spacing: 0.06em;
     }
-    [data-composition-id="s08"] .a1-mees-strip {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 4px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-    [data-composition-id="s08"] .a1-mees-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 14px 24px;
-      background: rgba(9, 14, 22, 0.9);
-      border: 1px solid rgba(242, 237, 227, 0.24);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s08"] .a1-mees-card.metal {
-      border-color: rgba(235, 92, 68, 0.56);
-      background: rgba(26, 13, 14, 0.9);
-    }
-    [data-composition-id="s08"] .a1-mc-tag {
-      padding: 5px 14px;
-      background: rgba(123, 212, 255, 0.16);
-      border: 1px solid rgba(123, 212, 255, 0.65);
-      font-family: var(--font-sans);
-      font-size: 18px;
-      font-weight: 700;
-      color: #dff4ff;
-      white-space: nowrap;
-    }
-    [data-composition-id="s08"] .a1-mees-card.metal .a1-mc-tag {
-      background: rgba(232, 92, 68, 0.22);
-      border-color: rgba(235, 92, 68, 0.72);
-      color: #ffab9a;
-    }
-    [data-composition-id="s08"] .a1-mc-txt {
+    [data-composition-id="s08"] .s1-q-sub {
+      margin-top: 8px;
       font-family: var(--font-sans);
       font-size: 20px;
-      font-weight: 700;
-      color: #eef3fa;
-      line-height: 1.35;
+      color: rgba(214, 224, 238, 0.84);
     }
-
-    /* ==================== ACT 2: 四个阻断环节 ==================== */
-    [data-composition-id="s08"] .a2-wrap {
+    [data-composition-id="s08"] .s1-mees-row {
+      margin-top: 38px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
       gap: 32px;
-      height: 100%;
-    }
-    [data-composition-id="s08"] .a2-span-bar {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 28px;
-      padding: 20px 30px;
-      background: rgba(13, 18, 27, 0.92);
-      border: 1px solid rgba(242, 237, 227, 0.2);
-    }
-    [data-composition-id="s08"] .a2-endpoint {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    [data-composition-id="s08"] .a2-ep-date {
-      font-family: var(--font-mono);
-      font-size: 26px;
-      font-weight: 700;
-      color: #f6c98e;
-    }
-    [data-composition-id="s08"] .a2-ep-date.end {
-      color: #ff8e78;
-    }
-    [data-composition-id="s08"] .a2-ep-lbl {
-      font-size: 18px;
-      color: #cfd8e6;
-    }
-    [data-composition-id="s08"] .a2-track {
-      position: relative;
-      height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    [data-composition-id="s08"] .a2-track-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 3px;
-      background: linear-gradient(90deg, rgba(240, 164, 77, 0.7), rgba(224, 86, 62, 0.9));
-      transform: translateY(-50%);
-    }
-    [data-composition-id="s08"] .a2-days-badge {
-      position: relative;
-      z-index: 2;
-      padding: 6px 24px;
-      background: #171014;
-      border: 1px solid rgba(232, 92, 68, 0.78);
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 700;
-      color: #ff9c8a;
-      letter-spacing: 0.08em;
-    }
-
-    [data-composition-id="s08"] .a2-locks-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      height: 368px;
-    }
-    [data-composition-id="s08"] .a2-lock-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 26px 26px 24px;
-      background: rgba(13, 18, 27, 0.94);
-      border: 1px solid rgba(232, 92, 68, 0.52);
-      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.62);
       opacity: 0;
-      visibility: hidden;
     }
-    [data-composition-id="s08"] .a2-lock-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    [data-composition-id="s08"] .a2-lock-num {
-      font-family: var(--font-mono);
-      font-size: 46px;
-      font-weight: 700;
-      color: #ff8c75;
-      line-height: 1;
-    }
-    [data-composition-id="s08"] .a2-lock-tag {
-      padding: 4px 12px;
-      background: rgba(200, 75, 49, 0.22);
-      border: 1px solid rgba(232, 92, 68, 0.68);
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffb2a3;
-      letter-spacing: 0.1em;
-    }
-    [data-composition-id="s08"] .a2-lock-icon {
-      margin: 14px 0 10px;
-      height: 72px;
-      display: flex;
-      align-items: center;
-    }
-    [data-composition-id="s08"] .a2-lock-title {
+    [data-composition-id="s08"] .s1-mees-txt-h {
       font-family: var(--font-serif);
       font-size: 32px;
       font-weight: 700;
-      color: #f6f1e7;
-      line-height: 1.25;
-      margin-bottom: 12px;
+      color: #ff947e;
+      letter-spacing: 0.06em;
     }
-    [data-composition-id="s08"] .a2-lock-sub {
-      padding-top: 16px;
-      border-top: 1px solid rgba(242, 237, 227, 0.12);
-      font-family: var(--font-sans);
-      font-size: 20px;
-      line-height: 1.5;
-      color: #cfd8e6;
-    }
-
-    /* ==================== ACT 3: 司法结论（单页纸质档案） ==================== */
-    [data-composition-id="s08"] .a3-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
-    [data-composition-id="s08"] .a3-paper {
-      width: 1180px;
-      padding: 46px 58px;
-      background: #ebe3d3;
-      color: #1a1e26;
-      border: 1px solid #bfb39c;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
-    }
-    [data-composition-id="s08"] .a3-paper-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding-bottom: 22px;
-      border-bottom: 2px solid rgba(26, 30, 38, 0.22);
-      margin-bottom: 30px;
-    }
-    [data-composition-id="s08"] .a3-kicker {
-      font-family: var(--font-sans);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #8f2514;
-      margin-bottom: 8px;
-    }
-    [data-composition-id="s08"] .a3-title {
-      font-family: var(--font-serif);
-      font-size: 40px;
-      font-weight: 700;
-      color: #161920;
-    }
-    [data-composition-id="s08"] .a3-stamp {
-      padding: 8px 20px;
-      border: 3px solid #9c2716;
-      color: #9c2716;
-      background: rgba(156, 39, 22, 0.08);
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s08"] .a3-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-    [data-composition-id="s08"] .a3-row {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 24px;
-      align-items: baseline;
-      padding: 18px 24px;
-      background: rgba(26, 30, 38, 0.055);
-      border: 1px solid rgba(26, 30, 38, 0.14);
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s08"] .a3-year {
-      font-family: var(--font-mono);
-      font-size: 26px;
-      font-weight: 700;
-      color: #8f2514;
-    }
-    [data-composition-id="s08"] .a3-desc {
-      font-family: var(--font-sans);
-      font-size: 26px;
-      font-weight: 700;
-      color: #1a1e26;
-      line-height: 1.45;
-    }
-
-    /* ==================== ACT 4: ICU 心电监护仪（方案 A，含 12:30） ==================== */
-    [data-composition-id="s08"] .a4-monitor {
-      position: relative;
-      width: 1752px;
-      height: 720px;
-      background: linear-gradient(180deg, rgba(8, 13, 18, 0.98) 0%, rgba(6, 9, 14, 0.99) 100%);
-      border: 1px solid rgba(242, 237, 227, 0.24);
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.62), 0 24px 64px rgba(0, 0, 0, 0.72);
-      overflow: hidden;
-    }
-    [data-composition-id="s08"] .a4-svg {
-      position: absolute;
-      inset: 0;
-      width: 1752px;
-      height: 720px;
-      display: block;
-    }
-
-    /* Single-Focus Spotlight Bar (upper-left clean zone y: 26..154, zero waveform overlap) */
-    [data-composition-id="s08"] .a4-focus {
-      position: absolute;
-      left: 38px;
-      top: 26px;
-      width: 690px;
-      min-height: 124px;
-      padding: 18px 24px;
-      background: rgba(10, 15, 22, 0.94);
-      border: 1px solid rgba(66, 232, 136, 0.56);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68);
-      opacity: 0;
-      visibility: hidden;
-      z-index: 12;
-    }
-    [data-composition-id="s08"] .a4-focus.amber {
-      border-color: rgba(244, 169, 77, 0.68);
-    }
-    [data-composition-id="s08"] .a4-focus.crimson {
-      border-color: rgba(255, 93, 71, 0.82);
-      background: rgba(42, 13, 12, 0.94);
-    }
-    [data-composition-id="s08"] .a4-focus.blue {
-      border-color: rgba(89, 176, 255, 0.72);
-      background: rgba(11, 22, 36, 0.94);
-    }
-    [data-composition-id="s08"] .a4-focus.ice {
-      border-color: rgba(154, 196, 232, 0.66);
-      background: rgba(10, 17, 26, 0.96);
-    }
-    [data-composition-id="s08"] .a4-fc-date {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #5ef09e;
-      margin-bottom: 6px;
-    }
-    [data-composition-id="s08"] .a4-focus.amber .a4-fc-date { color: #f6c98e; }
-    [data-composition-id="s08"] .a4-focus.crimson .a4-fc-date { color: #ff9c8a; }
-    [data-composition-id="s08"] .a4-focus.blue .a4-fc-date { color: #8ccbff; }
-    [data-composition-id="s08"] .a4-focus.ice .a4-fc-date { color: #b8d7f5; }
-
-    [data-composition-id="s08"] .a4-fc-title {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      color: #f6f1e7;
-      line-height: 1.24;
-    }
-    [data-composition-id="s08"] .a4-fc-sub {
+    [data-composition-id="s08"] .s1-mees-txt-p {
       margin-top: 6px;
       font-family: var(--font-sans);
-      font-size: 19px;
-      color: #d2dce9;
+      font-size: 20px;
+      color: rgba(218, 226, 238, 0.86);
     }
 
-    /* Right Telemetry Sidebar (x: 1450..1718, completely separated from waveforms) */
-    [data-composition-id="s08"] .a4-sidebar {
-      position: absolute;
-      top: 26px;
-      right: 30px;
-      bottom: 26px;
-      width: 274px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      z-index: 10;
-    }
-    [data-composition-id="s08"] .a4-tele-box {
-      flex: 1;
-      position: relative;
-      padding: 16px 18px;
-      background: rgba(11, 16, 24, 0.94);
-      border: 1px solid rgba(242, 237, 227, 0.18);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    [data-composition-id="s08"] .a4-tele-lbl {
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #a6b4c8;
-    }
-    [data-composition-id="s08"] .a4-tele-val-wrap {
-      position: relative;
-      height: 58px;
-    }
-    [data-composition-id="s08"] .a4-tele-val {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      font-family: var(--font-mono);
-      font-size: 38px;
-      font-weight: 700;
-      line-height: 1.1;
-      color: #5ef09e;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-    }
-    [data-composition-id="s08"] .a4-tele-val.sm {
-      font-family: var(--font-sans);
-      font-size: 26px;
-      line-height: 1.25;
-    }
-    [data-composition-id="s08"] .a4-tele-val.amber { color: #f6c98e; }
-    [data-composition-id="s08"] .a4-tele-val.crimson { color: #ff856f; }
-    [data-composition-id="s08"] .a4-tele-val.blue { color: #8ccbff; }
-    [data-composition-id="s08"] .a4-tele-val.muted { color: #8c9bb0; }
-
-    /* Minimal Footer (24px, strictly above bottom captions) */
-    [data-composition-id="s08"] .s08-footer {
-      position: relative;
-      height: 26px;
-      margin-top: 8px;
-      flex-shrink: 0;
-    }
-    [data-composition-id="s08"] .s08-foot-row {
+    /* SHOT 2 (31.5s - 69.3s): Four Diagnostic Blockers (Frameless Horizontal Spine) */
+    [data-composition-id="s08"] .s2-dark-bg {
       position: absolute;
       inset: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 15px;
-      color: #aebbd0;
+      background: radial-gradient(ellipse at 50% 42%, #101724 0%, #06090e 76%);
+    }
+    [data-composition-id="s08"] .s2-wrap {
+      position: absolute;
+      left: 104px;
+      right: 104px;
+      top: 150px;
+      z-index: 12;
+    }
+    [data-composition-id="s08"] .s2-gates {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 38px;
+    }
+    [data-composition-id="s08"] .s2-gate {
+      position: relative;
+      padding-top: 26px;
       opacity: 0;
-      visibility: hidden;
+    }
+    [data-composition-id="s08"] .s2-g-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, #d9533a, rgba(217, 83, 58, 0.25));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s08"] .s2-g-idx {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.22em;
+      color: #ff8269;
+    }
+    [data-composition-id="s08"] .s2-g-h {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f7f2e8;
+      letter-spacing: 0.05em;
+    }
+    [data-composition-id="s08"] .s2-g-p {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.65;
+      color: rgba(206, 218, 234, 0.84);
+    }
+
+    /* SHOT 3 (68.7s - 85.6s): Objective Judicial Conclusion (1996-2000) */
+    [data-composition-id="s08"] .s3-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 42%, #0e1726 0%, #06090e 78%);
+    }
+    [data-composition-id="s08"] .s3-wrap {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 182px;
+      z-index: 12;
+    }
+    [data-composition-id="s08"] .s3-timeline {
+      margin-top: 56px;
+      position: relative;
+      padding-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 56px;
+    }
+    [data-composition-id="s08"] .s3-axis {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(164, 198, 232, 0.85), rgba(240, 164, 77, 0.85), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s08"] .s3-step { opacity: 0; }
+    [data-composition-id="s08"] .s3-yr {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(164, 198, 232, 0.94);
+    }
+    [data-composition-id="s08"] .s3-h {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+    }
+    [data-composition-id="s08"] .s3-p {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 21px;
+      line-height: 1.6;
+      color: rgba(210, 222, 238, 0.84);
+    }
+
+    /* SHOT 4 (85.0s - 114.43s): March 1995 ICU Deterioration + Deterministic EKG */
+    [data-composition-id="s08"] #s08-ekg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 9;
+    }
+    [data-composition-id="s08"] .s4-ed {
+      position: absolute;
+      left: 104px;
+      top: 148px;
+      width: 780px;
+      z-index: 12;
+    }
+    [data-composition-id="s08"] .s4-events {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    [data-composition-id="s08"] .s4-ev {
+      display: flex;
+      align-items: baseline;
+      gap: 22px;
+      opacity: 0;
+    }
+    [data-composition-id="s08"] .s4-date {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff8269;
+      min-width: 152px;
+    }
+    [data-composition-id="s08"] .s4-txt {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.05em;
+    }
+    [data-composition-id="s08"] .s4-sub {
+      font-family: var(--font-sans);
+      font-size: 19px;
+      color: rgba(206, 218, 234, 0.8);
+      margin-top: 4px;
     }
   </style>
 
   <div id="root" data-composition-id="s08" data-width="1920" data-height="1080" data-duration="114.43">
-    <div class="scene-stage">
-      <!-- Subtle Beijing Satellite Backdrop (dims further during Act 4 ICU Monitor) -->
-      <div class="map-stage s08-map-wrap" style="opacity:0.14;">
-        <img class="map-img" src="assets/maps/map_beijing_metro.jpg" data-color-grading='{"intensity":0.85,"adjust":{"contrast":0.1,"saturation":-0.25,"temperature":-0.08},"details":{"vignette":0.16,"grain":0.06,"grainSize":0.16,"grainRoughness":0.55},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="北京卫星底图" />
-      </div>
-      <!-- Deterministic Three.js 3D Stage for Act 1 (Li Shunwei Diagnosis + Bilateral Hands & Mees' Lines) -->
-      <canvas class="webgl-layer s08-webgl" width="1920" height="1080"></canvas>
-      <div class="scrim-vignette" data-layout-ignore></div>
+    <div id="s08-doc-stage" class="doc-film-stage" data-layout-ignore>
 
-      <div class="content-zone s08-wrap" style="z-index: 12;">
-        <!-- Top Header & 4-Act Navigation Strip -->
-        <div class="s08-header">
-          <div class="s08-title-stack">
-            <div class="s08-head-mode s08-hm-123">
-              <div class="kicker" style="margin-bottom:4px; color:#ff8c75;">五十天误诊链 · 1995.03.09 — 04.28</div>
-              <div class="card-h2" style="margin-bottom:0; font-size:34px;">擦肩而过的真相</div>
-            </div>
-            <div class="s08-head-mode s08-hm-4">
-              <div class="kicker" style="margin-bottom:4px; color:#ff856f;">1995.03 北京协和医院 · 重症病程监护示意</div>
-              <div class="card-h2" style="margin-bottom:0; font-size:34px;">失控的十九天：从住院到深度昏迷</div>
-            </div>
-          </div>
-
-          <div class="s08-steps">
-            <div class="s08-step-pill s08-st-1"><span class="num">01</span>协和初诊</div>
-            <div class="s08-step-pill s08-st-2"><span class="num">02</span>四道阻断</div>
-            <div class="s08-step-pill s08-st-3"><span class="num">03</span>司法结论</div>
-            <div class="s08-step-pill s08-st-4"><span class="num">04</span>重症恶化</div>
-          </div>
+      <!-- SHOT 1 (0 - 32.1s): PUMCH Clinic, Prof. Li Shunwei & Mees' Lines -->
+      <div id="s08-shot-1" class="film-shot" style="z-index: 4;">
+        <div class="shot-photo-wrap">
+          <img id="s08-s1-photo" class="shot-photo" src="assets/images/s08_pumch_corridor_1995.jpg" alt="1995年北京协和医院诊室走廊情景示意" />
+        </div>
+        <div class="scrim-left"></div>
+        <div id="s08-doc-portrait" class="s1-doc-portrait">
+          <img src="assets/images/li_shunwei.jpg" alt="李舜伟教授资料照片" />
+        </div>
+        <div class="film-tag">
+          <span class="film-tag-dot amber"></span>
+          <span>1995.03.09 · 北京协和医院神经内科</span>
         </div>
 
-        <!-- Unified 1752 x 720 Single-Focus Stage -->
-        <div class="s08-stage">
+        <div class="s1-ed">
+          <div id="s08-s1-k" class="kicker">1995 年 3 月 9 日 · 最令人扼腕的擦肩而过</div>
+          <div id="s08-s1-t" class="title-lg">李舜伟教授当即警惕“铊”</div>
+          <div id="s08-s1-r" class="rule"></div>
 
-          <!-- ==================== ACT 1: 1995.03.09 协和初诊 · 3D 临床诊断 + Mees 纹（米氏线） ==================== -->
-          <div class="s08-act s08-act-1">
-            <!-- Phase 1A/1B: Left Documentary Portrait & Quote (Right 64% open for 3D Diagnostic Rig) -->
-            <div class="a1-clinic-col a1-el-clinic">
-              <div class="a1-date-row a1-el-date">
-                <div class="a1-date-chip">1995.03.09</div>
-                <div class="a1-place">北京协和医院 · 神经内科初诊</div>
-              </div>
-
-              <div class="photo-frame a1-photo a1-el-photo">
-                <div class="photo-inner">
-                  <img class="kb-img" data-layout-allow-overflow src="assets/images/li_shunwei.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="李舜伟教授" />
-                </div>
-                <div class="photo-caption">北京协和医院神经内科主任 · 李舜伟教授</div>
-              </div>
-
-              <div class="a1-quote a1-el-quote">
-                <div class="a1-quote-txt">“太像 60 年代清华大学的一例铊盐中毒。”</div>
-                <div class="a1-quote-src">—— 李舜伟教授当即高度警惕，建议请职业病专家会诊</div>
-              </div>
-            </div>
-
-            <!-- Phase 1C: Mees' Lines (米氏线) HUD framing the 3D Bilateral Hands & 3.5x Macro Loupe -->
-            <div class="a1-mees-hud a1-el-mees">
-              <div class="a1-mees-badge">
-                <div class="a1-mees-kicker">体征补充 · 两手指甲三维示意</div>
-                <div class="a1-mees-title">Mees 纹（米氏线 / Mees' Lines）</div>
-              </div>
-
-              <div class="a1-mees-strip">
-                <div class="a1-mees-card a1-mees-c1">
-                  <div class="a1-mc-tag">形态特征</div>
-                  <div class="a1-mc-txt">两手指甲出现明显横向白色条纹，横贯甲板、与甲半月平行</div>
-                </div>
-                <div class="a1-mees-card metal a1-mees-c2">
-                  <div class="a1-mc-tag">毒理指向</div>
-                  <div class="a1-mc-txt">可见于铊（Tl）、砷（As）等重金属中毒</div>
-                </div>
-              </div>
-            </div>
+          <div id="s08-s1-q" class="s1-quote">
+            <div class="s1-q-txt">“太像六十年代清华的一例铊盐中毒”</div>
+            <div class="s1-q-sub">面对腹痛、足痛加脱发三联征，当场建议请职业病专家会诊</div>
           </div>
 
-          <!-- ==================== ACT 2: 五十天误诊链 · 四个阻断环节 (32.0s - 63.8s) ==================== -->
-          <div class="s08-act s08-act-2">
-            <div class="a2-wrap">
-              <div class="a2-span-bar a2-el-bar">
-                <div class="a2-endpoint">
-                  <div class="a2-ep-date">1995.03.09</div>
-                  <div class="a2-ep-lbl">初诊高度怀疑铊中毒</div>
-                </div>
-                <div class="a2-track">
-                  <div class="a2-track-line"></div>
-                  <div class="a2-days-badge">四个环节 · 延误 50 天</div>
-                </div>
-                <div class="a2-endpoint" style="text-align:right;">
-                  <div class="a2-ep-date end">1995.04.28</div>
-                  <div class="a2-ep-lbl">实验室化验确诊</div>
-                </div>
-              </div>
-
-              <div class="a2-locks-grid">
-                <div class="a2-lock-card a2-lock-1">
-                  <div>
-                    <div class="a2-lock-top">
-                      <div class="a2-lock-num">01</div>
-                      <div class="a2-lock-tag">阻断</div>
-                    </div>
-                    <div class="a2-lock-icon">
-                      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-                        <line x1="6" y1="28" x2="17" y2="28" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round"/>
-                        <line x1="39" y1="28" x2="50" y2="28" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4 4"/>
-                        <circle cx="28" cy="28" r="13" fill="rgba(200,75,49,0.22)" stroke="#ff8c75" stroke-width="2.8"/>
-                        <line x1="19.5" y1="36.5" x2="36.5" y2="19.5" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round"/>
-                      </svg>
-                    </div>
-                    <div class="a2-lock-title">无接触证明</div>
-                  </div>
-                  <div class="a2-lock-sub">本人否认接触史；校方书面称本科生无铊盐接触史</div>
-                </div>
-
-                <div class="a2-lock-card a2-lock-2">
-                  <div>
-                    <div class="a2-lock-top">
-                      <div class="a2-lock-num">02</div>
-                      <div class="a2-lock-tag">阻断</div>
-                    </div>
-                    <div class="a2-lock-icon">
-                      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-                        <line x1="6" y1="28" x2="17" y2="28" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round"/>
-                        <line x1="39" y1="28" x2="50" y2="28" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4 4"/>
-                        <circle cx="28" cy="28" r="13" fill="rgba(200,75,49,0.22)" stroke="#ff8c75" stroke-width="2.8"/>
-                        <line x1="19.5" y1="36.5" x2="36.5" y2="19.5" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round"/>
-                      </svg>
-                    </div>
-                    <div class="a2-lock-title">无测铊条件</div>
-                  </div>
-                  <div class="a2-lock-sub">协和当时不具备铊重金属专项实验室检测能力</div>
-                </div>
-
-                <div class="a2-lock-card a2-lock-3">
-                  <div>
-                    <div class="a2-lock-top">
-                      <div class="a2-lock-num">03</div>
-                      <div class="a2-lock-tag">阻断</div>
-                    </div>
-                    <div class="a2-lock-icon">
-                      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-                        <line x1="6" y1="28" x2="17" y2="28" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round"/>
-                        <line x1="39" y1="28" x2="50" y2="28" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4 4"/>
-                        <circle cx="28" cy="28" r="13" fill="rgba(200,75,49,0.22)" stroke="#ff8c75" stroke-width="2.8"/>
-                        <line x1="19.5" y1="36.5" x2="36.5" y2="19.5" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round"/>
-                      </svg>
-                    </div>
-                    <div class="a2-lock-title">排除急性拖延</div>
-                  </div>
-                  <div class="a2-lock-sub">未料及有人持续投毒，认为单次中毒不会拖延数月</div>
-                </div>
-
-                <div class="a2-lock-card a2-lock-4">
-                  <div>
-                    <div class="a2-lock-top">
-                      <div class="a2-lock-num">04</div>
-                      <div class="a2-lock-tag">阻断</div>
-                    </div>
-                    <div class="a2-lock-icon">
-                      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-                        <line x1="6" y1="28" x2="17" y2="28" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round"/>
-                        <line x1="39" y1="28" x2="50" y2="28" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4 4"/>
-                        <circle cx="28" cy="28" r="13" fill="rgba(200,75,49,0.22)" stroke="#ff8c75" stroke-width="2.8"/>
-                        <line x1="19.5" y1="36.5" x2="36.5" y2="19.5" stroke="#ff8c75" stroke-width="2.8" stroke-linecap="round"/>
-                      </svg>
-                    </div>
-                    <div class="a2-lock-title">排砷未测铊</div>
-                  </div>
-                  <div class="a2-lock-sub">排查了砷中毒，始终未送检铊，按脑脊髓炎治疗</div>
-                </div>
-              </div>
+          <div id="s08-s1-mees" class="s1-mees-row">
+            <svg width="108" height="128" viewBox="0 0 108 128" fill="none">
+              <path d="M 18 118 L 18 46 C 18 18 90 18 90 46 L 90 118" stroke="rgba(242,237,227,0.52)" stroke-width="2" fill="rgba(242,237,227,0.06)" />
+              <path d="M 24 88 Q 54 78 84 88" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <path id="s08-mees-band" d="M 24 62 Q 54 53 84 62" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0" />
+            </svg>
+            <div>
+              <div class="s1-mees-txt-h">指甲出现明显米氏线</div>
+              <div class="s1-mees-txt-p">指甲上的横向白色条纹，常见于铊、砷等重金属中毒</div>
             </div>
-          </div>
-
-          <!-- ==================== ACT 3: 司法鉴定与终审结论 (52.0s - 71.0s) ==================== -->
-          <div class="s08-act s08-act-3">
-            <div class="a3-wrap">
-              <div class="a3-paper">
-                <div class="a3-paper-head">
-                  <div>
-                    <div class="a3-kicker">客观司法记录 · 医疗纠纷终审档案</div>
-                    <div class="a3-title">司法鉴定与法院终审结论（1996—2000）</div>
-                  </div>
-                  <div class="a3-stamp a3-el-stamp">判令补偿 10 万元</div>
-                </div>
-
-                <div class="a3-rows">
-                  <div class="a3-row a3-row-1">
-                    <div class="a3-year">1996 年底</div>
-                    <div class="a3-desc">朱令家属向法院提起医疗诉讼</div>
-                  </div>
-                  <div class="a3-row a3-row-2">
-                    <div class="a3-year">1997 年</div>
-                    <div class="a3-desc">医疗事故技术鉴定：不属医疗事故</div>
-                  </div>
-                  <div class="a3-row a3-row-3">
-                    <div class="a3-year">2000 年终审</div>
-                    <div class="a3-desc">虽非医疗事故，但医院诊疗存在一定不当之处，判令补偿十万元</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ==================== ACT 4: ICU 心电监护仪专场 (71.6s - 98.35s · 包含 12:30) ==================== -->
-          <div class="s08-act s08-act-4">
-            <div class="a4-monitor">
-              <svg class="a4-svg" viewBox="0 0 1752 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="1995年3月朱令病房恶化至ICU深度昏迷心电与呼吸监测示意">
-                <defs>
-                  <filter id="a4-glow-green" x="-20%" y="-30%" width="140%" height="160%">
-                    <feGaussianBlur stdDeviation="3.5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                  <filter id="a4-glow-red" x="-20%" y="-30%" width="140%" height="160%">
-                    <feGaussianBlur stdDeviation="4.5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                  <linearGradient id="a4-crisis-band" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#ff5d47" stop-opacity="0.22" />
-                    <stop offset="100%" stop-color="#ff5d47" stop-opacity="0.03" />
-                  </linearGradient>
-                  <linearGradient id="a4-plasma-band" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#59b0ff" stop-opacity="0.16" />
-                    <stop offset="100%" stop-color="#59b0ff" stop-opacity="0.02" />
-                  </linearGradient>
-                  <linearGradient id="a4-coma-band" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#89b4d9" stop-opacity="0.18" />
-                    <stop offset="100%" stop-color="#89b4d9" stop-opacity="0.04" />
-                  </linearGradient>
-                  <clipPath id="a4-resp3-clip">
-                    <rect class="a4-resp3-clip-rect" x="630" y="532" width="0" height="28" />
-                  </clipPath>
-                </defs>
-
-                <!-- Subtle Medical Monitor Grid (Waveform Plot Zone: x 40..1416, y 180..608) -->
-                <g stroke="rgba(66,232,136,0.07)" stroke-width="1">
-                  <line x1="40" y1="184" x2="1416" y2="184" />
-                  <line x1="40" y1="244" x2="1416" y2="244" />
-                  <line x1="40" y1="304" x2="1416" y2="304" />
-                  <line x1="40" y1="364" x2="1416" y2="364" />
-                  <line x1="40" y1="424" x2="1416" y2="424" />
-                  <line x1="40" y1="484" x2="1416" y2="484" />
-                  <line x1="40" y1="544" x2="1416" y2="544" />
-                  <line x1="40" y1="604" x2="1416" y2="604" />
-                </g>
-
-                <!-- Channel Divider & Sidebar Divider -->
-                <line x1="40" y1="404" x2="1416" y2="404" stroke="rgba(242,237,227,0.14)" stroke-width="1" stroke-dasharray="6 6" />
-                <line x1="1434" y1="26" x2="1434" y2="694" stroke="rgba(242,237,227,0.16)" stroke-width="1.5" />
-
-                <!-- Phase Highlight Vertical Bands (fade in with narration) -->
-                <rect class="a4-band-crisis" x="598" y="184" width="290" height="420" fill="url(#a4-crisis-band)" opacity="0" />
-                <rect class="a4-band-plasma" x="888" y="184" width="242" height="420" fill="url(#a4-plasma-band)" opacity="0" />
-                <rect class="a4-band-coma" x="1130" y="184" width="286" height="420" fill="url(#a4-coma-band)" opacity="0" />
-
-                <!-- Top-Right Legend (strictly inside y 26..150, right of focus bar) -->
-                <g font-family="ArchiveMono, ArchiveSans, monospace" font-size="16" font-weight="700">
-                  <rect x="760" y="34" width="656" height="44" fill="rgba(12,18,27,0.88)" stroke="rgba(242,237,227,0.16)" />
-                  <circle cx="786" cy="56" r="5" fill="#5ef09e" />
-                  <text x="802" y="62" fill="#d5e1ee">CH-1 心律节律示意</text>
-                  <circle cx="1018" cy="56" r="5" fill="#5ad6b5" />
-                  <text x="1034" y="62" fill="#d5e1ee">CH-2 自主呼吸示意</text>
-                  <text x="1396" y="62" text-anchor="end" fill="#a6b4c8">1995.03</text>
-                </g>
-
-                <!-- Channel Left Labels -->
-                <text x="46" y="210" fill="#5ef09e" font-family="ArchiveMono, monospace" font-size="15" font-weight="700" letter-spacing="1.2">ECG · II</text>
-                <text x="46" y="432" fill="#67d9ba" font-family="ArchiveMono, monospace" font-size="15" font-weight="700" letter-spacing="1.2">RESP · 呼吸</text>
-
-                <!-- Vertical Date Guide Lines -->
-                <g stroke="rgba(242,237,227,0.12)" stroke-width="1" stroke-dasharray="4 6">
-                  <line x1="320" y1="184" x2="320" y2="626" />
-                  <line x1="630" y1="184" x2="630" y2="626" />
-                  <line x1="916" y1="184" x2="916" y2="626" />
-                  <line x1="1150" y1="184" x2="1150" y2="626" />
-                  <line x1="1320" y1="184" x2="1320" y2="626" />
-                </g>
-
-                <!-- 8 Plasma Exchange Vertical Ticks (visible at Beat 4.3) -->
-                <g class="a4-plasma-ticks" opacity="0" stroke="#59b0ff" stroke-width="2" stroke-dasharray="3 4">
-                  <line x1="916" y1="210" x2="916" y2="388" />
-                  <line x1="944" y1="210" x2="944" y2="388" />
-                  <line x1="972" y1="210" x2="972" y2="388" />
-                  <line x1="1000" y1="210" x2="1000" y2="388" />
-                  <line x1="1028" y1="210" x2="1028" y2="388" />
-                  <line x1="1056" y1="210" x2="1056" y2="388" />
-                  <line x1="1084" y1="210" x2="1084" y2="388" />
-                  <line x1="1112" y1="210" x2="1112" y2="388" />
-                  <rect x="932" y="192" width="164" height="28" fill="rgba(11,26,44,0.92)" stroke="#59b0ff" stroke-width="1" stroke-dasharray="none" />
-                  <text x="1014" y="211" text-anchor="middle" fill="#9ed0ff" font-family="ArchiveSans, sans-serif" font-size="15" font-weight="700" stroke="none">8 次血浆置换保命</text>
-                </g>
-
-                <!-- ==================== CHANNEL 1: ECG WAVEFORM (5 Contiguous Segments) ==================== -->
-                <!-- Seg 1: 03.09 -> 03.15 (Green normal-to-elevated) -->
-                <path class="a4-ecg-1"
-                  d="M 110 304 L 146 304 Q 154 294 162 304 L 172 304 L 178 318 L 188 228 L 198 334 L 206 304 L 220 304 Q 232 286 244 304 L 266 304 Q 274 294 282 304 L 290 304 L 296 318 L 306 232 L 316 332 L 320 304"
-                  fill="none" stroke="#42e888" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#a4-glow-green)" />
-
-                <!-- Seg 2: 03.15 -> 03.22 (Amber tachycardic & unstable · ON SCREEN AT 12:30!) -->
-                <path class="a4-ecg-2"
-                  d="M 320 304 L 340 304 Q 348 292 356 304 L 366 322 L 376 238 L 386 338 L 394 304 L 414 304 Q 422 290 430 304 L 442 304 L 448 326 L 458 222 L 468 342 L 478 304 L 496 304 Q 504 290 512 304 L 520 324 L 530 242 L 540 340 L 552 304 L 570 304 L 578 326 L 588 232 L 598 346 L 610 304 L 630 304"
-                  fill="none" stroke="#f4a94d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-
-                <!-- Seg 3: 03.22-23 -> 03.24 (Crimson erratic crisis) -->
-                <path class="a4-ecg-3"
-                  d="M 630 304 L 642 332 L 652 208 L 664 366 L 676 232 L 688 352 L 700 264 L 714 334 L 728 218 L 740 360 L 754 248 L 768 338 L 784 274 L 800 326 L 818 242 L 832 346 L 848 294 L 868 314 L 888 304 L 916 304"
-                  fill="none" stroke="#ff5d47" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#a4-glow-red)" />
-
-                <!-- Seg 4: 03.24 -> 03.26 (Blue plasma exchange stabilization) -->
-                <path class="a4-ecg-4"
-                  d="M 916 304 L 940 304 L 948 318 L 958 246 L 968 326 L 976 304 L 1004 304 Q 1014 292 1024 304 L 1044 304 L 1052 316 L 1062 252 L 1072 324 L 1080 304 L 1112 304 Q 1122 294 1132 304 L 1150 304"
-                  fill="none" stroke="#59b0ff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-
-                <!-- Seg 5: 03.26 -> 03.28+ (Cold slow mechanical ICU rhythm) -->
-                <path class="a4-ecg-5"
-                  d="M 1150 304 L 1196 304 L 1204 314 L 1212 268 L 1220 318 L 1228 304 L 1296 304 L 1304 312 L 1312 276 L 1320 314 L 1328 304 L 1408 304"
-                  fill="none" stroke="#9ac4e8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-
-                <!-- ==================== CHANNEL 2: RESP WAVEFORM (3 Contiguous Segments) ==================== -->
-                <!-- Resp 1: 03.09 -> 03.15 (Steady spontaneous breathing) -->
-                <path class="a4-resp-1"
-                  d="M 110 512 C 138 468, 166 468, 194 512 C 222 556, 250 556, 278 512 C 292 486, 306 486, 320 512"
-                  fill="none" stroke="#5ad6b5" stroke-width="3" stroke-linecap="round" />
-
-                <!-- Resp 2: 03.15 -> 03.22 (Labored, shallow, weakening toward failure) -->
-                <path class="a4-resp-2"
-                  d="M 320 512 C 340 478, 360 478, 380 512 C 400 546, 420 546, 440 512 C 458 486, 476 486, 494 512 C 512 536, 530 536, 548 512 C 566 496, 584 498, 602 518 C 612 528, 622 536, 630 546"
-                  fill="none" stroke="#f4a94d" stroke-width="3" stroke-linecap="round" />
-
-                <!-- Resp 3: 03.22-23 -> 03.28+ (Spontaneous breathing flatlines -> Tracheotomy / Ventilator) -->
-                <g clip-path="url(#a4-resp3-clip)">
-                  <line x1="630" y1="546" x2="1408" y2="546" stroke="rgba(255,93,71,0.34)" stroke-width="10" />
-                  <line x1="630" y1="546" x2="1408" y2="546" stroke="#ff6852" stroke-width="3.2" stroke-dasharray="10 8" stroke-linecap="round" />
-                </g>
-
-                <!-- Inline Respiratory Arrest Callout (cleanly above flatline y 476..514) -->
-                <g class="a4-resp-alert" opacity="0">
-                  <rect x="646" y="472" width="320" height="38" fill="rgba(54,16,14,0.92)" stroke="#ff6852" stroke-width="1.5" />
-                  <text x="806" y="497" text-anchor="middle" fill="#ffb2a3" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">自主呼吸消失 → 紧急气管切开</text>
-                </g>
-
-                <!-- Coma Band Callout (cleanly centered inside coma zone y 458..524) -->
-                <g class="a4-coma-badge" opacity="0">
-                  <rect x="1152" y="446" width="246" height="72" fill="rgba(11,20,31,0.94)" stroke="#9ac4e8" stroke-width="1.5" />
-                  <text x="1275" y="477" text-anchor="middle" fill="#b8d7f5" font-family="ArchiveSans, sans-serif" font-size="18" font-weight="700">深度昏迷</text>
-                  <text x="1275" y="506" text-anchor="middle" fill="#f6f1e7" font-family="ArchiveSerif, serif" font-size="26" font-weight="700">长达五个月</text>
-                </g>
-
-                <!-- ==================== BOTTOM DATE AXIS (y = 626) ==================== -->
-                <line x1="40" y1="626" x2="1416" y2="626" stroke="rgba(242,237,227,0.3)" stroke-width="1.5" />
-
-                <!-- 5 Date Nodes (light up sequentially as trace reaches each date) -->
-                <g class="a4-node-1" opacity="0.28">
-                  <circle cx="320" cy="626" r="7" fill="#f4a94d" stroke="#080a0d" stroke-width="2" />
-                  <text x="320" y="658" text-anchor="middle" fill="#f6c98e" font-family="ArchiveMono, monospace" font-size="18" font-weight="700">03.15</text>
-                  <text x="320" y="684" text-anchor="middle" fill="#d5e0ee" font-family="ArchiveSans, sans-serif" font-size="16">据报道住院</text>
-                </g>
-                <g class="a4-node-2" opacity="0.28">
-                  <circle cx="630" cy="626" r="8" fill="#ff5d47" stroke="#080a0d" stroke-width="2" />
-                  <text x="630" y="658" text-anchor="middle" fill="#ff9c8a" font-family="ArchiveMono, monospace" font-size="18" font-weight="700">03.22–23</text>
-                  <text x="630" y="684" text-anchor="middle" fill="#ffb8ab" font-family="ArchiveSans, sans-serif" font-size="16">气管切开</text>
-                </g>
-                <g class="a4-node-3" opacity="0.28">
-                  <circle cx="916" cy="626" r="7" fill="#59b0ff" stroke="#080a0d" stroke-width="2" />
-                  <text x="916" y="658" text-anchor="middle" fill="#8ccbff" font-family="ArchiveMono, monospace" font-size="18" font-weight="700">03.24 起</text>
-                  <text x="916" y="684" text-anchor="middle" fill="#d5e0ee" font-family="ArchiveSans, sans-serif" font-size="16">血浆置换 ×8</text>
-                </g>
-                <g class="a4-node-4" opacity="0.28">
-                  <circle cx="1150" cy="626" r="7" fill="#9ac4e8" stroke="#080a0d" stroke-width="2" />
-                  <text x="1150" y="658" text-anchor="middle" fill="#b8d7f5" font-family="ArchiveMono, monospace" font-size="18" font-weight="700">03.26</text>
-                  <text x="1150" y="684" text-anchor="middle" fill="#d5e0ee" font-family="ArchiveSans, sans-serif" font-size="16">转入 ICU</text>
-                </g>
-                <g class="a4-node-5" opacity="0.28">
-                  <circle cx="1320" cy="626" r="8" fill="#ff856f" stroke="#080a0d" stroke-width="2" />
-                  <text x="1320" y="658" text-anchor="middle" fill="#ff9c8a" font-family="ArchiveMono, monospace" font-size="18" font-weight="700">03.28</text>
-                  <text x="1320" y="684" text-anchor="middle" fill="#f6f1e7" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">深度昏迷</text>
-                </g>
-              </svg>
-
-              <!-- Single-Focus Spotlight Cards (ONLY ONE visible at any time!) -->
-              <div class="a4-focus a4-fc-0">
-                <div class="a4-fc-date">1995.03 · 北京协和医院病房</div>
-                <div class="a4-fc-title">死神正在加速</div>
-                <div class="a4-fc-sub">未确诊的 50 天里，重症急剧演进</div>
-              </div>
-
-              <div class="a4-focus amber a4-fc-1">
-                <div class="a4-fc-date">1995.03.15 · 据报道正式住院</div>
-                <div class="a4-fc-title">面眼麻痹 · 新发再次掉光</div>
-                <div class="a4-fc-sub">神经系统症状全面爆发</div>
-              </div>
-
-              <div class="a4-focus crimson a4-fc-2">
-                <div class="a4-fc-date">1995.03.22 — 03.23 · 生命危急</div>
-                <div class="a4-fc-title">自主呼吸消失 · 紧急气管切开</div>
-                <div class="a4-fc-sub">失去自主呼吸功能，改由机械通气维生</div>
-              </div>
-
-              <div class="a4-focus blue a4-fc-3">
-                <div class="a4-fc-date">1995.03.24 起 · 紧急保命</div>
-                <div class="a4-fc-title">8 次血浆置换保命</div>
-                <div class="a4-fc-sub">据媒体报道因此感染丙肝</div>
-              </div>
-
-              <div class="a4-focus ice a4-fc-4">
-                <div class="a4-fc-date">1995.03.26 — 03.28 · 重症监护室</div>
-                <div class="a4-fc-title">转入 ICU · 深度昏迷五个月</div>
-                <div class="a4-fc-sub">确诊仍在三十天之外</div>
-              </div>
-
-              <!-- Right-Side Numeric Telemetry Panel (100% deterministic GSAP stacked values) -->
-              <div class="a4-sidebar">
-                <div class="a4-tele-box">
-                  <div class="a4-tele-lbl">病程日期</div>
-                  <div class="a4-tele-val-wrap">
-                    <div class="a4-tele-val a4-d-0">03.09</div>
-                    <div class="a4-tele-val amber a4-d-1">03.15</div>
-                    <div class="a4-tele-val crimson a4-d-2">03.22</div>
-                    <div class="a4-tele-val blue a4-d-3">03.24</div>
-                    <div class="a4-tele-val blue a4-d-4">03.26</div>
-                    <div class="a4-tele-val crimson a4-d-5">03.28</div>
-                  </div>
-                </div>
-
-                <div class="a4-tele-box">
-                  <div class="a4-tele-lbl">呼吸状态</div>
-                  <div class="a4-tele-val-wrap">
-                    <div class="a4-tele-val sm a4-r-0">自主呼吸</div>
-                    <div class="a4-tele-val sm amber a4-r-1">神经麻痹加剧</div>
-                    <div class="a4-tele-val sm crimson a4-r-2">气切 · 呼吸机</div>
-                  </div>
-                </div>
-
-                <div class="a4-tele-box">
-                  <div class="a4-tele-lbl">血浆置换</div>
-                  <div class="a4-tele-val-wrap">
-                    <div class="a4-tele-val muted a4-p-0">0 次</div>
-                    <div class="a4-tele-val blue a4-p-1">8 次</div>
-                  </div>
-                </div>
-
-                <div class="a4-tele-box">
-                  <div class="a4-tele-lbl">昏迷时长</div>
-                  <div class="a4-tele-val-wrap">
-                    <div class="a4-tele-val muted a4-c-0">—</div>
-                    <div class="a4-tele-val crimson a4-c-1">5 个月</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Minimal Footer Note (strictly above bottom captions) -->
-        <div class="s08-footer">
-          <div class="s08-foot-row s08-foot-123">
-            <span>注：50 天按 1995.03.09 怀疑至 04.28 化验确诊计算（据本片采用公开报道日期）。</span>
-            <span>档案依据：央视《社会记录》·《三联生活周刊》· 司法公开报道</span>
-          </div>
-          <div class="s08-foot-row s08-foot-4">
-            <span>注：波形为病情演变示意，非实测监护数据；入院日期报道记 3/15，2007 公安部复函第 1 页记 3/11，保留差异。</span>
-            <span>北京协和医院 · 1995.03 重症病程</span>
           </div>
         </div>
       </div>
 
-      <div class="crt-scanlines" data-layout-ignore></div>
-      <div class="crt-bezel" data-layout-ignore></div>
-      <div class="crt-corners" data-layout-ignore></div>
+      <!-- SHOT 2 (31.5s - 69.3s): Four Diagnostic Blockers -->
+      <div id="s08-shot-2" class="film-shot" style="z-index: 6;">
+        <div class="s2-dark-bg"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>1995.03.09 — 04.28 · 延误五十天的四个阻断环节</span>
+        </div>
+
+        <div class="s2-wrap">
+          <div id="s08-s2-k" class="kicker red">喊出了“铊”字，却硬生生拖了五十天</div>
+          <div id="s08-s2-t" class="title-lg">复盘公开报道：四个环节阻断了确诊</div>
+
+          <div class="s2-gates">
+            <div id="s08-g1" class="s2-gate">
+              <div id="s08-gt1" class="s2-g-top"></div>
+              <div class="s2-g-idx">阻断 零一</div>
+              <div class="s2-g-h">否认接触史<br />校方书面证明</div>
+              <div class="s2-g-p">朱令本人否认接触过铊；清华大学亦出具书面证明，称本科生无铊盐接触史。</div>
+            </div>
+            <div id="s08-g2" class="s2-gate">
+              <div id="s08-gt2" class="s2-g-top"></div>
+              <div class="s2-g-idx">阻断 零二</div>
+              <div class="s2-g-h">院内缺乏<br />测铊检测条件</div>
+              <div class="s2-g-p">当时北京协和医院尚不具备直接检测重金属铊的实验仪器与化验条件。</div>
+            </div>
+            <div id="s08-g3" class="s2-gate">
+              <div id="s08-gt3" class="s2-g-top"></div>
+              <div class="s2-g-idx">阻断 零三</div>
+              <div class="s2-g-h">未设想持续投毒<br />误排病程</div>
+              <div class="s2-g-p">会诊专家认为一般急性铊中毒不会自去年十一月拖至次年三月，据此予以排除。</div>
+            </div>
+            <div id="s08-g4" class="s2-gate">
+              <div id="s08-gt4" class="s2-g-top"></div>
+              <div class="s2-g-idx">阻断 零四</div>
+              <div class="s2-g-h">排查了砷中毒<br />始终未测铊</div>
+              <div class="s2-g-p">医院送检排查了砷中毒，却始终未把样本送往具备测铊能力的院外机构化验。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOT 3 (68.7s - 85.6s): Objective Judicial Conclusion (1996-2000) -->
+      <div id="s08-shot-3" class="film-shot" style="z-index: 8;">
+        <div class="s3-bg"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot amber"></span>
+          <span>1996 — 2000 · 司法裁判与客观记录</span>
+        </div>
+
+        <div class="s3-wrap">
+          <div id="s08-s3-k" class="kicker" style="color:rgba(164,198,232,0.92);">客观交代司法结论</div>
+          <div id="s08-s3-t" class="title-lg">医疗纠纷诉讼与终审裁定</div>
+
+          <div class="s3-timeline">
+            <div id="s08-s3-axis" class="s3-axis"></div>
+            <div id="s08-st1" class="s3-step">
+              <div class="s3-yr">1996 年底</div>
+              <div class="s3-h">朱家提起民事诉讼</div>
+              <div class="s3-p">就长达五十余天的误诊与诊疗过程诉诸法院。</div>
+            </div>
+            <div id="s08-st2" class="s3-step">
+              <div class="s3-yr">1997 年</div>
+              <div class="s3-h">鉴定不属医疗事故</div>
+              <div class="s3-p">医疗事故技术鉴定委员会作出不构成医疗事故的结论。</div>
+            </div>
+            <div id="s08-st3" class="s3-step">
+              <div class="s3-yr" style="color:#f0a44d;">2000 年终审</div>
+              <div class="s3-h">存在不当 · 补偿十万元</div>
+              <div class="s3-p">法院终审裁定虽非医疗事故，但医院诊疗存在一定不当之处，判令补偿十万元。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOT 4 (85.0s - 114.43s): March 1995 ICU Deterioration + EKG -->
+      <div id="s08-shot-4" class="film-shot" style="z-index: 10;">
+        <div class="shot-photo-wrap">
+          <img id="s08-s4-photo" class="shot-photo" src="assets/images/s08_icu_monitor_1995.jpg" alt="1995年重症监护室幽暗监护仪情景示意" />
+        </div>
+        <div class="scrim-left"></div>
+        <canvas id="s08-ekg-canvas" width="1920" height="1080"></canvas>
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>1995.03.15 — 03.28 · 病房倒计时 · 情景示意</span>
+        </div>
+
+        <div class="s4-ed">
+          <div id="s08-s4-k" class="kicker red">1995 年 3 月 · 死神正在加速</div>
+          <div id="s08-s4-t" class="title-lg">十四天内滑向深度昏迷</div>
+
+          <div class="s4-events">
+            <div id="s08-e1" class="s4-ev">
+              <div class="s4-date">3 月 15 日</div>
+              <div>
+                <div class="s4-txt">正式住院 · 面部眼部麻痹</div>
+                <div class="s4-sub">刚刚长出的新发再次掉光</div>
+              </div>
+            </div>
+            <div id="s08-e2" class="s4-ev">
+              <div class="s4-date">3 月 22—23 日</div>
+              <div>
+                <div class="s4-txt">自主呼吸消失 · 紧急气管切开</div>
+                <div class="s4-sub">随后实施八次血浆置换保命，据报道因此感染丙肝</div>
+              </div>
+            </div>
+            <div id="s08-e3" class="s4-ev">
+              <div class="s4-date">3 月 26 日</div>
+              <div>
+                <div class="s4-txt">转入重症监护室</div>
+                <div class="s4-sub">全身依靠呼吸机与静脉营养维持生命体征</div>
+              </div>
+            </div>
+            <div id="s08-e4" class="s4-ev">
+              <div class="s4-date" style="color:#f0a44d;">3 月 28 日</div>
+              <div>
+                <div class="s4-txt" style="color:#ffb19f;">陷入长达五个月的深度昏迷</div>
+                <div class="s4-sub">确诊依然遥遥无期，死亡一步步逼近</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="global-scrim"></div>
     </div>
   </div>
 
@@ -1076,254 +516,98 @@
     (function () {
       const root = document.querySelector('[data-composition-id="s08"]');
       if (!root) return;
+      const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      /* S08_TIMING_START */
-      const T = {
-        "D": 114.43,
-        "a1Date": 0.78,
-        "a1Photo": 2.55,
-        "a1Triad": 10.79,
-        "a1Quote": 15.36,
-        "a1Mees": 21.47,
-        "a1Band": 26.28,
-        "a1Metal": 28.82,
-        "a1End": 31.64,
-        "a2Start": 32.05,
-        "a2Lock1": 39.69,
-        "a2Lock2": 47.37,
-        "a2Lock3": 50.29,
-        "a2Lock4": 59.71,
-        "a2End": 63.65,
-        "a3Start": 63.95,
-        "a3Row1": 71.8,
-        "a3Row2": 74.5,
-        "a3Row3": 77.36,
-        "a3Stamp": 80.4,
-        "a3End": 84.99,
-        "a4Start": 85.5,
-        "a4Beat0": 85.65,
-        "a4Beat1": 90.2,
-        "a4Beat2": 96.45,
-        "a4Beat3": 101.41,
-        "a4Beat4": 107.31,
-        "a4Coma": 109.8
-      };
-      /* S08_TIMING_END */
-      const D = T.D;
+      const D = 114.43;
 
-      // Mount Deterministic Three.js 3D Stage across Act 1 (Li Shunwei Triad + Bilateral Hands & Mees' Lines)
-      const canvasEl = root.querySelector(".s08-webgl");
-      const ACT1_3D_DUR = T.a2Start + 0.5;
-      const draw3d = window.CRT3D
-        ? window.CRT3D.mount(canvasEl, "mees-clinic", {
-            duration: ACT1_3D_DUR,
-            triadAt: T.a1Triad,
-            quoteAt: T.a1Quote,
-            meesAt: T.a1Mees,
-            bandAt: T.a1Band,
-            metalAt: T.a1Metal,
-          })
-        : null;
-      const clock3d = { t: 0 };
-      if (draw3d) {
-        tl.to(
-          clock3d,
-          {
-            t: ACT1_3D_DUR,
-            duration: ACT1_3D_DUR,
-            ease: "none",
-            onUpdate: function () {
-              draw3d(clock3d.t);
-            },
-          },
-          0
-        );
-      }
-
-      // Helper: highlight active step pill (deterministic color & border transitions)
-      function setStepActive(stepIdx, at) {
-        for (let i = 1; i <= 4; i++) {
-          const pill = root.querySelector(".s08-st-" + i);
-          if (!pill) continue;
-          const isCur = i === stepIdx;
-          const isPast = i < stepIdx;
-          tl.to(pill, {
-            borderColor: isCur ? "rgba(235, 92, 68, 0.82)" : (isPast ? "rgba(242, 237, 227, 0.24)" : "rgba(242, 237, 227, 0.14)"),
-            backgroundColor: isCur ? "rgba(56, 18, 14, 0.88)" : "rgba(13, 18, 27, 0.86)",
-            color: isCur ? "#f6f1e7" : (isPast ? "#b4c1d4" : "#7d8da3"),
-            duration: 0.35,
-            ease: "power2.out"
-          }, at);
-        }
-      }
-
-      function swapAutoAlpha(showSel, hideSel, at, dur) {
-        const d = dur || 0.42;
-        if (hideSel) {
-          const h = root.querySelector(hideSel);
-          if (h) tl.to(h, { autoAlpha: 0, duration: d * 0.8, ease: "power2.in" }, at);
-        }
-        if (showSel) {
-          const s = root.querySelector(showSel);
-          if (s) tl.fromTo(s, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: d, ease: "power2.out" }, at + (hideSel ? 0.12 : 0));
-        }
-      }
-
-      function prepPath(sel) {
-        const p = root.querySelector(sel);
-        if (!p) return null;
-        const len = p.getTotalLength();
-        p.style.strokeDasharray = len;
-        p.style.strokeDashoffset = len;
-        return { el: p, len: len };
-      }
-
-      function drawSeg(seg, at, dur, ease) {
-        if (!seg) return;
-        tl.to(seg.el, { strokeDashoffset: 0, duration: dur, ease: ease || "none" }, at);
-      }
-
-      // Header & Footer initial mode (Acts 1-3)
-      tl.fromTo(root.querySelector(".s08-hm-123"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 0.15);
-      tl.fromTo(root.querySelector(".s08-foot-123"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 0.15);
-
-      // Slow Ken Burns on Li Shunwei portrait during Act 1 Phase 1A/1B
-      root.querySelectorAll(".kb-img").forEach(function (img) {
-        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: -10, y: -8, duration: T.a1Mees, ease: "none" }, 0);
-      });
-
-      // ============================================================
-      // ACT 1: 1995.03.09 协和初诊 · 3D 诊断 + Mees 纹（米氏线）
-      // ============================================================
-      setStepActive(1, 0.1);
-      tl.fromTo(root.querySelector(".s08-act-1"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0.2);
-      tl.fromTo(root.querySelector(".a1-el-date"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, T.a1Date);
-      tl.fromTo(root.querySelector(".a1-el-photo"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, T.a1Photo);
-      tl.fromTo(root.querySelector(".a1-el-quote"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, T.a1Quote);
-
-      // Transition to Phase 1C: Left Portrait & Quote slide out; 3D Bilateral Hands & Mees' Lines take full stage!
-      tl.to(root.querySelector(".a1-el-clinic"), { autoAlpha: 0, x: -26, duration: 0.48, ease: "power2.in" }, T.a1Mees - 0.45);
-      tl.fromTo(root.querySelector(".a1-el-mees"), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" }, T.a1Mees + 0.05);
-      tl.fromTo(root.querySelector(".a1-mees-c1"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.48, ease: "power2.out" }, T.a1Band - 0.1);
-      tl.fromTo(root.querySelector(".a1-mees-c2"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.48, ease: "power2.out" }, T.a1Metal - 0.1);
-
-      // Clean exit of Act 1 + Three.js Canvas before Act 2
-      tl.to(root.querySelector(".s08-act-1"), { autoAlpha: 0, duration: 0.45, ease: "power2.in" }, T.a1End);
-      if (canvasEl) tl.to(canvasEl, { opacity: 0, duration: 0.52, ease: "power2.inOut" }, T.a1End);
-
-      // ============================================================
-      // ACT 2: 五十天误诊链 · 四个阻断环节
-      // ============================================================
-      setStepActive(2, T.a2Start);
-      tl.fromTo(root.querySelector(".s08-act-2"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.48, ease: "power2.out" }, T.a2Start);
-      tl.fromTo(root.querySelector(".a2-el-bar"), { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, T.a2Start + 0.05);
-
-      const lockTimes = [
-        { sel: ".a2-lock-1", at: T.a2Lock1 },
-        { sel: ".a2-lock-2", at: T.a2Lock2 },
-        { sel: ".a2-lock-3", at: T.a2Lock3 },
-        { sel: ".a2-lock-4", at: T.a2Lock4 }
-      ];
-      lockTimes.forEach(function (item, idx) {
-        const el = root.querySelector(item.sel);
+      function show(sel, at, dur = 0.6, dy = 16) {
+        const el = q(sel);
         if (!el) return;
-        tl.fromTo(el,
-          { autoAlpha: 0, y: 22, scale: 0.97 },
-          { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.5, ease: "power2.out" },
-          item.at
-        );
-        if (idx > 0) {
-          const prev = root.querySelector(lockTimes[idx - 1].sel);
-          if (prev) tl.to(prev, { borderColor: "rgba(232, 92, 68, 0.28)", duration: 0.4 }, item.at);
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+      }
+
+      // Deterministic EKG heartbeat trace in Shot 4 (85.0s - 114.43s)
+      const ekgCanvas = q("#s08-ekg-canvas");
+      const ekgCtx = ekgCanvas ? ekgCanvas.getContext("2d") : null;
+      function drawEkg(t) {
+        if (!ekgCtx) return;
+        ekgCtx.clearRect(0, 0, ekgCanvas.width, ekgCanvas.height);
+        if (t < 84.8) return;
+        const lt = t - 85.0;
+        const env = Math.min(1, lt / 1.2);
+        const yBase = 796;
+        const x1 = 104;
+        const x2 = 1816;
+        const speed = t > 109.5 ? 110 : 185;
+        const ampScale = t > 109.5 ? 0.55 : 1.0;
+
+        ekgCtx.strokeStyle = `rgba(94, 240, 158, ${(0.42 * env).toFixed(3)})`;
+        ekgCtx.lineWidth = 2;
+        ekgCtx.beginPath();
+        for (let x = x1; x <= x2; x += 6) {
+          const phase = ((x + lt * speed) % 210) / 210;
+          let yOff = 0;
+          if (phase > 0.38 && phase < 0.43) yOff = -10 * Math.sin(((phase - 0.38) / 0.05) * Math.PI);
+          else if (phase >= 0.48 && phase < 0.51) yOff = 14;
+          else if (phase >= 0.51 && phase < 0.55) yOff = -52 * ampScale;
+          else if (phase >= 0.55 && phase < 0.59) yOff = 22 * ampScale;
+          else if (phase >= 0.68 && phase < 0.78) yOff = -12 * Math.sin(((phase - 0.68) / 0.1) * Math.PI);
+          const y = yBase + yOff;
+          if (x === x1) ekgCtx.moveTo(x, y);
+          else ekgCtx.lineTo(x, y);
         }
-      });
-      tl.to(root.querySelector(".s08-act-2"), { autoAlpha: 0, duration: 0.45, ease: "power2.in" }, T.a2End);
+        ekgCtx.stroke();
+      }
 
-      // ============================================================
-      // ACT 3: 司法鉴定与终审结论
-      // ============================================================
-      setStepActive(3, T.a3Start);
-      tl.fromTo(root.querySelector(".s08-act-3"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" }, T.a3Start);
-      tl.fromTo(root.querySelector(".a3-row-1"), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power2.out" }, T.a3Row1);
-      tl.fromTo(root.querySelector(".a3-row-2"), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power2.out" }, T.a3Row2);
-      tl.fromTo(root.querySelector(".a3-row-3"), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.48, ease: "power2.out" }, T.a3Row3);
-      tl.fromTo(root.querySelector(".a3-el-stamp"), { autoAlpha: 0, scale: 1.18 }, { autoAlpha: 1, scale: 1.0, duration: 0.42, ease: "back.out(1.6)" }, T.a3Stamp);
-      tl.to(root.querySelector(".s08-act-3"), { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, T.a3End);
+      const clockState = { t: 0 };
+      tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: () => drawEkg(clockState.t) }, 0);
 
-      // ============================================================
-      // ACT 4: 1995.03 ICU 心电监护屏
-      // ============================================================
-      setStepActive(4, T.a4Start);
-      tl.to(root.querySelector(".s08-map-wrap"), { opacity: 0.05, duration: 0.7 }, T.a4Start - 0.1);
-      swapAutoAlpha(".s08-hm-4", ".s08-hm-123", T.a4Start - 0.1, 0.45);
-      swapAutoAlpha(".s08-foot-4", ".s08-foot-123", T.a4Start - 0.1, 0.45);
-      tl.fromTo(root.querySelector(".s08-act-4"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: "power2.out" }, T.a4Start + 0.05);
+      // SHOT 1 (0 - 32.1s)
+      tl.fromTo(q("#s08-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
+      tl.fromTo(q("#s08-s1-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 32.2, ease: "none" }, 0);
+      show("#s08-s1-k", 0.85, 0.55);
+      show("#s08-s1-t", 2.6, 0.6);
+      tl.to(q("#s08-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 3.1);
+      tl.fromTo(q("#s08-doc-portrait"), { opacity: 0, y: 12 }, { opacity: 0.9, y: 0, duration: 0.85, ease: "power2.out" }, 2.7);
+      show("#s08-s1-q", 10.8, 0.65);
+      show("#s08-s1-mees", 21.5, 0.6);
+      tl.to(q("#s08-mees-band"), { opacity: 0.95, duration: 0.9, ease: "power2.out" }, 22.8);
+      tl.to(q("#s08-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 31.45);
 
-      // Prepare SVG trace segments
-      const ecg1 = prepPath(".a4-ecg-1");
-      const ecg2 = prepPath(".a4-ecg-2");
-      const ecg3 = prepPath(".a4-ecg-3");
-      const ecg4 = prepPath(".a4-ecg-4");
-      const ecg5 = prepPath(".a4-ecg-5");
-      const resp1 = prepPath(".a4-resp-1");
-      const resp2 = prepPath(".a4-resp-2");
-      const resp3Clip = root.querySelector(".a4-resp3-clip-rect");
+      // SHOT 2 (31.55s - 69.3s)
+      tl.fromTo(q("#s08-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 31.55);
+      show("#s08-s2-k", 32.15, 0.55);
+      show("#s08-s2-t", 36.3, 0.6);
+      show("#s08-g1", 39.75, 0.6);
+      tl.to(q("#s08-gt1"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 39.85);
+      show("#s08-g2", 47.45, 0.6);
+      tl.to(q("#s08-gt2"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 47.55);
+      show("#s08-g3", 50.35, 0.6);
+      tl.to(q("#s08-gt3"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 50.45);
+      show("#s08-g4", 59.8, 0.6);
+      tl.to(q("#s08-gt4"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 59.9);
+      tl.to(q("#s08-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 68.65);
 
-      // Beat 4.0: "而在 1995 年 3 月的病房里，死神正在加速"
-      const d40 = Math.max(2.0, T.a4Beat1 - T.a4Beat0);
-      tl.fromTo(root.querySelector(".a4-fc-0"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.42 }, T.a4Beat0);
-      tl.set(root.querySelectorAll(".a4-d-0, .a4-r-0, .a4-p-0, .a4-c-0"), { autoAlpha: 1 }, T.a4Start + 0.1);
-      drawSeg(ecg1, T.a4Beat0 + 0.05, d40, "none");
-      drawSeg(resp1, T.a4Beat0 + 0.05, d40, "none");
+      // SHOT 3 (68.75s - 85.6s)
+      tl.fromTo(q("#s08-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 68.75);
+      show("#s08-s3-k", 69.4, 0.55);
+      show("#s08-s3-t", 70.1, 0.6);
+      tl.to(q("#s08-s3-axis"), { scaleX: 1, duration: 1.0, ease: "power2.out" }, 71.8);
+      show("#s08-st1", 72.0, 0.55);
+      show("#s08-st2", 74.7, 0.55);
+      show("#s08-st3", 77.5, 0.55);
+      tl.to(q("#s08-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 84.95);
 
-      // Beat 4.1: "3 月 15 日朱令正式住院，面部眼部麻痹、新发再次掉光"
-      const d41 = Math.max(2.0, T.a4Beat2 - T.a4Beat1);
-      swapAutoAlpha(".a4-fc-1", ".a4-fc-0", T.a4Beat1 - 0.1, 0.4);
-      swapAutoAlpha(".a4-d-1", ".a4-d-0", T.a4Beat1, 0.3);
-      swapAutoAlpha(".a4-r-1", ".a4-r-0", T.a4Beat1 + 0.2, 0.3);
-      tl.to(root.querySelector(".a4-node-1"), { opacity: 1, duration: 0.35 }, T.a4Beat1);
-      drawSeg(ecg2, T.a4Beat1 + 0.1, d41, "none");
-      drawSeg(resp2, T.a4Beat1 + 0.1, d41, "none");
+      // SHOT 4 (85.05s - 114.43s)
+      tl.fromTo(q("#s08-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 85.05);
+      tl.fromTo(q("#s08-s4-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 29.5, ease: "none" }, 85.05);
+      show("#s08-s4-k", 85.65, 0.55);
+      show("#s08-s4-t", 86.5, 0.6);
+      show("#s08-e1", 90.35, 0.6);
+      show("#s08-e2", 96.6, 0.6);
+      show("#s08-e3", 107.4, 0.6);
+      show("#s08-e4", 109.9, 0.65);
 
-      // Beat 4.2: "22 到 23 日自主呼吸消失、紧急气管切开"
-      const d42 = Math.max(2.0, T.a4Beat3 - T.a4Beat2);
-      swapAutoAlpha(".a4-fc-2", ".a4-fc-1", T.a4Beat2 - 0.1, 0.4);
-      swapAutoAlpha(".a4-d-2", ".a4-d-1", T.a4Beat2, 0.3);
-      swapAutoAlpha(".a4-r-2", ".a4-r-1", T.a4Beat2 + 0.1, 0.3);
-      tl.to(root.querySelector(".a4-node-1"), { opacity: 0.62, duration: 0.35 }, T.a4Beat2);
-      tl.to(root.querySelector(".a4-node-2"), { opacity: 1, duration: 0.35 }, T.a4Beat2);
-      tl.to(root.querySelector(".a4-band-crisis"), { opacity: 1, duration: 0.5 }, T.a4Beat2);
-      tl.to(root.querySelector(".a4-resp-alert"), { opacity: 1, duration: 0.45 }, T.a4Beat2 + 0.4);
-      drawSeg(ecg3, T.a4Beat2 + 0.1, d42, "none");
-      if (resp3Clip) tl.to(resp3Clip, { attr: { width: 780 }, duration: Math.max(8, D - T.a4Beat2 - 1.5), ease: "none" }, T.a4Beat2 + 0.1);
-
-      // Beat 4.3: "随后做了八次血浆置换保命，却据媒体报道因此感染丙肝"
-      const d43 = Math.max(2.0, T.a4Beat4 - T.a4Beat3);
-      swapAutoAlpha(".a4-fc-3", ".a4-fc-2", T.a4Beat3 - 0.1, 0.4);
-      swapAutoAlpha(".a4-d-3", ".a4-d-2", T.a4Beat3, 0.3);
-      swapAutoAlpha(".a4-p-1", ".a4-p-0", T.a4Beat3 + 0.5, 0.35);
-      tl.to(root.querySelector(".a4-node-2"), { opacity: 0.68, duration: 0.35 }, T.a4Beat3);
-      tl.to(root.querySelector(".a4-node-3"), { opacity: 1, duration: 0.35 }, T.a4Beat3);
-      tl.to(root.querySelector(".a4-band-plasma"), { opacity: 1, duration: 0.5 }, T.a4Beat3);
-      tl.to(root.querySelector(".a4-plasma-ticks"), { opacity: 1, duration: 0.6 }, T.a4Beat3 + 0.3);
-      drawSeg(ecg4, T.a4Beat3 + 0.1, d43, "none");
-
-      // Beat 4.4: "3 月 26 日转入 ICU，3 月 28 日陷入长达五个月的深度昏迷"
-      swapAutoAlpha(".a4-fc-4", ".a4-fc-3", T.a4Beat4 - 0.1, 0.45);
-      swapAutoAlpha(".a4-d-4", ".a4-d-3", T.a4Beat4, 0.3);
-      tl.to(root.querySelector(".a4-node-3"), { opacity: 0.68, duration: 0.35 }, T.a4Beat4);
-      tl.to(root.querySelector(".a4-node-4"), { opacity: 1, duration: 0.35 }, T.a4Beat4);
-      tl.to(root.querySelector(".a4-band-coma"), { opacity: 1, duration: 0.7 }, T.a4Beat4 + 0.1);
-      drawSeg(ecg5, T.a4Beat4 + 0.1, Math.max(3.0, D - T.a4Beat4 - 1.2), "none");
-
-      // 03.28 Coma climax
-      swapAutoAlpha(".a4-d-5", ".a4-d-4", T.a4Coma, 0.35);
-      swapAutoAlpha(".a4-c-1", ".a4-c-0", T.a4Coma + 0.2, 0.4);
-      tl.to(root.querySelector(".a4-node-4"), { opacity: 0.72, duration: 0.35 }, T.a4Coma);
-      tl.to(root.querySelector(".a4-node-5"), { opacity: 1, duration: 0.4 }, T.a4Coma);
-      tl.to(root.querySelector(".a4-coma-badge"), { opacity: 1, duration: 0.55, ease: "power2.out" }, T.a4Coma + 0.2);
-
-      // Ensure timeline spans full duration
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};
       window.__timelines["s08"] = tl;

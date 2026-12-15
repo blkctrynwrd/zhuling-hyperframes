@@ -6,102 +6,289 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #080a0d;
+      background: #06090e;
     }
-    
+    [data-composition-id="s24"] .doc-film-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 20;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    [data-composition-id="s24"] .film-shot {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    [data-composition-id="s24"] .film-tag {
+      position: absolute;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.68);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 18;
+    }
+    [data-composition-id="s24"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5ba4e8;
+      box-shadow: 0 0 10px rgba(91, 164, 232, 0.88);
+    }
+    [data-composition-id="s24"] .film-tag-dot.red {
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.88);
+    }
+    [data-composition-id="s24"] .dark-slate {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 52% 44%, #101724 0%, #06090e 76%);
+    }
+    [data-composition-id="s24"] .global-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.36) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 26;
+    }
+    [data-composition-id="s24"] .ed-left {
+      position: absolute;
+      left: 104px;
+      top: 158px;
+      width: 820px;
+      z-index: 12;
+    }
+    [data-composition-id="s24"] .kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: rgba(154, 198, 240, 0.94);
+      opacity: 0;
+    }
+    [data-composition-id="s24"] .title-lg {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      opacity: 0;
+    }
+    [data-composition-id="s24"] .rule {
+      width: 160px;
+      height: 1.5px;
+      margin: 24px 0 30px;
+      background: linear-gradient(90deg, rgba(154, 198, 240, 0.9), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s24"] .block { margin-bottom: 24px; opacity: 0; }
+    [data-composition-id="s24"] .bh {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.05em;
+    }
+    [data-composition-id="s24"] .bp {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.58;
+      color: rgba(214, 224, 238, 0.86);
+    }
+    [data-composition-id="s24"] .rostrum-right {
+      position: absolute;
+      right: 112px;
+      top: 124px;
+      width: 660px;
+      height: 710px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    [data-composition-id="s24"] .rostrum-doc {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      box-shadow: 0 38px 98px rgba(0, 0, 0, 0.92), 0 10px 26px rgba(0, 0, 0, 0.65);
+      filter: contrast(1.04) brightness(0.92);
+    }
+    [data-composition-id="s24"] .s2-wrap {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 146px;
+      z-index: 12;
+    }
+    [data-composition-id="s24"] .pts-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+    [data-composition-id="s24"] .pt-col {
+      position: relative;
+      padding-top: 24px;
+      opacity: 0;
+    }
+    [data-composition-id="s24"] .pt-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, rgba(154, 198, 240, 0.9), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s24"] .pt-top.red {
+      background: linear-gradient(90deg, #d9533a, transparent);
+    }
+    [data-composition-id="s24"] .pt-h {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: #f7f2e8;
+      line-height: 1.36;
+    }
+    [data-composition-id="s24"] .pt-p {
+      margin-top: 12px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.62;
+      color: rgba(210, 222, 238, 0.86);
+    }
+    [data-composition-id="s24"] .s2-bottom-rule {
+      margin-top: 54px;
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #f4bc74;
+      opacity: 0;
+    }
   </style>
-  <div data-hf-id="hf-oc67" id="root" data-composition-id="s24" data-width="1920" data-height="1080" data-duration="72.35">
-    <div data-hf-id="hf-8iv5" class="scene-stage">
-      <canvas data-hf-id="hf-j2nf" class="webgl-layer" width="1920" height="1080" data-layout-ignore=""></canvas>
-      
-          <div data-hf-id="hf-egwg" class="scrim-vignette" data-layout-ignore=""></div>
-          <div data-hf-studio-original-inline-translate="" data-hf-id="hf-hg59" class="content-zone" style="display: grid; grid-template-columns: 440px 1fr; gap: 34px; align-items: start; bottom: auto; translate: 33.663px 180.937px">
-            <div data-hf-id="hf-24pj" style="display:flex; flex-direction:column; gap:18px;">
-              <div data-hf-id="hf-sm0e" style="display:grid; grid-template-columns:1fr; gap:14px;">
-                <div data-hf-id="hf-o8wc" class="photo-frame reveal-item" data-at="12.90" style="height: 410px; background:#e9e1d0;">
-                  <div data-hf-id="hf-dqfq" class="photo-inner contain" style="height:calc(100% - 62px);"><img data-hf-id="hf-rkz7" src="assets/images/reply_letter.jpg" alt="北京市人民检察院《群众来信回复函》原件照片，落款日期：2024 年 11 月 8 日"></div>
-                  <div data-hf-id="hf-dzhe" class="photo-caption" style="font-size:16px; padding:10px 12px; line-height:1.35;">北京市人民检察院《群众来信回复函》 · 落款：2024.11.08</div>
-                </div>
-              </div>
-              <div data-hf-id="hf-if9c" class="dossier-card blue reveal-item" data-at="5.91" style="padding:18px 22px;">
-                <div data-hf-id="hf-wket" class="kicker blue">2024 年司法监督时间线</div>
-                <div data-hf-id="hf-mku8" class="card-body" style="font-size:19px;">
-                  • <strong data-hf-id="hf-f5wg">2024.04.15</strong> 递交《侦查监督申请》至最高检<br data-hf-id="hf-szow">
-                  • <strong data-hf-id="hf-iiw4">2024.10.29</strong> 北京市检察院副检察长等四人面见答复<br data-hf-id="hf-sldv">
-                  • <strong data-hf-id="hf-amke">2024.11.11</strong> 收到正式书面答复
-                </div>
-              </div>
+
+  <div id="root" data-composition-id="s24" data-width="1920" data-height="1080" data-duration="72.35">
+    <div id="s24-doc-stage" class="doc-film-stage" data-layout-ignore>
+
+      <!-- SHOT 1 (0 - 29.5s): 2024 Supervision Application & Official Written Reply -->
+      <div id="s24-shot-1" class="film-shot" style="z-index: 4;">
+        <div class="dark-slate"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>2024.04.15 — 2024.11.11 · 北京市检察院书面答复原件</span>
+        </div>
+
+        <div class="ed-left">
+          <div id="s24-s1-k" class="kicker">2024 年 4 月 15 日 · 递交《侦查监督申请》</div>
+          <div id="s24-s1-t" class="title-lg">北京市检察院的正式答复</div>
+          <div id="s24-s1-r" class="rule"></div>
+          <div id="s24-s1-b1" class="block">
+            <div class="bh">10 月 29 日专程面见 · 11 月 11 日送达书面答复</div>
+            <div class="bp">北京市检察院副检察长等四人专程面见两位老人并通报审查情况</div>
+          </div>
+          <div id="s24-s1-b2" class="block">
+            <div class="bh" style="color:rgba(154,198,240,0.96);">权威书面结论：未发现侦查违法情形</div>
+            <div class="bp">经全面审查案卷，公安机关当年接报后采取了当时条件下的各种侦查措施</div>
+          </div>
+        </div>
+
+        <div class="rostrum-right">
+          <img id="s24-reply" class="rostrum-doc" src="assets/images/reply_letter.jpg" alt="2024年11月11日北京市检察院书面答复原件" />
+        </div>
+      </div>
+
+      <!-- SHOT 2 (28.9s - 72.35s): Key Oral Reply Points & Rule of Law Principle -->
+      <div id="s24-shot-2" class="film-shot" style="z-index: 6;">
+        <div class="dark-slate"></div>
+        <div class="film-tag">
+          <span class="film-tag-dot red"></span>
+          <span>2024.10.29 · 据家属转述的检方当面答复要点</span>
+        </div>
+
+        <div class="s2-wrap">
+          <div id="s24-s2-k" class="kicker">程序状态与证据标准的明确界定</div>
+          <div id="s24-s2-t" class="title-lg">未撤销、挂案与法定起诉门槛</div>
+
+          <div class="pts-grid">
+            <div id="s24-p1" class="pt-col">
+              <div id="s24-pt1" class="pt-top red"></div>
+              <div class="pt-h">嫌疑程序状态</div>
+              <div class="pt-p">孙维曾被认定为犯罪嫌疑人，无解除嫌疑人手续；有解除出境限制手续。</div>
             </div>
-
-            <div data-hf-id="hf-hrx0" style="display:flex; flex-direction:column; gap:20px;">
-              <div data-hf-id="hf-8xsm" class="dossier-card paper reveal-item" data-at="16.65" style="padding:24px 30px;">
-                <div data-hf-id="hf-ejos" class="kicker" style="color:#9e311d;">第一区 · 官方书面答复核心结论</div>
-                <div data-hf-id="hf-z3c9" style="font-family:var(--font-serif); font-size:30px; font-weight:700; color:#1a1e26; margin:8px 0;">
-                  “审查中，未发现公安机关存在侦查违法情形。”
-                </div>
-                <div data-hf-id="hf-j1h8" class="card-body" style="font-size:19px;">回复函载明全面开展监督审查工作。其原文记“1995 年 5 月 2 日，确诊为铊中毒”，与 2007 复函的 4/25、2013 警方通报及化验报道的 4/28 有异；这是书面原文，非家属转述。</div>
-              </div>
-
-              <div data-hf-id="hf-o7jq" class="dossier-card reveal-item" data-at="32.85" style="padding:24px 30px;">
-                <div data-hf-id="hf-n8ik" class="kicker amber">第二区 · 2024.10.29 当面答复要点（据家属转述）</div>
-                <div data-hf-id="hf-29xj" class="card-body" style="font-size:20px;">
-                  1. <strong data-hf-id="hf-v30j">未撤案，系挂案</strong>（因客观条件无法侦破）；<br data-hf-id="hf-qluq">
-                  2. 孙维曾被认定为犯罪嫌疑人，<strong>没有解除其犯罪嫌疑人的手续</strong>；侦查机关<strong>有解除其出境限制的手续</strong>；<br>
-                  3. 移送审查起诉须达“证据确实、充分”法定标准，现有证据不足；<br data-hf-id="hf-q7jp">
-                  4. 清华当年铊盐管理不严，校内多处活动及他人亦可进宿舍，不能排除他人投毒可能；<br data-hf-id="hf-regs">
-                  5. 论文倒推早期暴露与现有记录未能衔接；9 月进组与 11 月含铊实验接触是不同节点，未足以推动起诉。
-                </div>
-              </div>
-
-              <div data-hf-id="hf-ptj5" class="dossier-card blue reveal-item" data-at="58.20" style="padding:16px 24px;">
-                <div data-hf-id="hf-ftzx" class="card-body" style="font-size:20px; color:#d8e6f7;">
-                  刑事司法的铁律：在没有铁证闭环前，法律宁可承受悬案之痛，也绝不能以舆论定罪。
-                </div>
-              </div>
+            <div id="s24-p2" class="pt-col">
+              <div id="s24-pt2" class="pt-top"></div>
+              <div class="pt-h">挂案与起诉标准</div>
+              <div class="pt-p">本案并未撤销，系因无法侦破挂案；移送审查起诉须达证据确实充分，现有证据不足。</div>
+            </div>
+            <div id="s24-p3" class="pt-col">
+              <div id="s24-pt3" class="pt-top"></div>
+              <div class="pt-h">无法排除他源与时间差</div>
+              <div class="pt-p">校内管理不严，不能排除他人投毒可能；论文倒推与九月进组、十一月实验记录未能衔接。</div>
             </div>
           </div>
-          
-    <div data-hf-id="hf-e06v" class="crt-scanlines" data-layout-ignore=""></div>
-    <div data-hf-id="hf-u20r" class="crt-bezel" data-layout-ignore=""></div>
-    <div data-hf-id="hf-p179" class="crt-corners" data-layout-ignore=""></div>
-    
-  
-        
+
+          <div id="s24-law" class="s2-bottom-rule">
+            法治底线：在证据不足时，不能以舆论定罪。
+          </div>
+        </div>
+      </div>
+
+      <div class="global-scrim"></div>
     </div>
   </div>
+
   <script>
     (function () {
       const root = document.querySelector('[data-composition-id="s24"]');
       if (!root) return;
+      const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
       const D = 72.35;
-      const t0 = 0.3;
-      
-      const canvasEl = root.querySelector(".webgl-layer");
-      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "truth-chasm", {"duration":72.35}) : null;
-      const clockState = { t: 0 };
-      if (draw3d) {
-        tl.to(clockState, {
-          t: 72.35,
-          duration: 72.35,
-          ease: "none",
-          onUpdate: function () { draw3d(clockState.t); }
-        }, 0);
+
+      function show(sel, at, dur = 0.6, dy = 16) {
+        const el = q(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
-    
-      
-      // Subtle slow Ken Burns on any .kb-img inside scene
-      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
-        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
-      });
-      // Stagger reveal helper for .reveal-item elements
-      const items = root.querySelectorAll(".reveal-item");
-      items.forEach(function (el, idx) {
-        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
-        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
-      });
-      
-      // Ensure timeline spans full duration
+
+      // SHOT 1 (0 - 29.5s)
+      tl.fromTo(q("#s24-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
+      tl.fromTo(q("#s24-reply"), { scale: 0.96, y: 14 }, { scale: 1.05, y: -12, duration: 29.6, ease: "none" }, 0);
+      show("#s24-s1-k", 0.85, 0.55);
+      show("#s24-s1-t", 2.7, 0.6);
+      tl.to(q("#s24-s1-r"), { scaleX: 1, duration: 0.7 }, 3.2);
+      show("#s24-s1-b1", 8.5, 0.6);
+      show("#s24-s1-b2", 16.6, 0.6);
+      tl.to(q("#s24-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 28.85);
+
+      // SHOT 2 (28.95s - 72.35s)
+      tl.fromTo(q("#s24-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 28.95);
+      show("#s24-s2-k", 29.65, 0.55);
+      show("#s24-s2-t", 30.5, 0.6);
+      show("#s24-p1", 32.8, 0.6);
+      tl.to(q("#s24-pt1"), { scaleX: 1, duration: 0.7 }, 32.9);
+      show("#s24-p2", 41.2, 0.6);
+      tl.to(q("#s24-pt2"), { scaleX: 1, duration: 0.7 }, 41.3);
+      show("#s24-p3", 52.3, 0.6);
+      tl.to(q("#s24-pt3"), { scaleX: 1, duration: 0.7 }, 52.4);
+      show("#s24-law", 65.8, 0.7);
+
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};
       window.__timelines["s24"] = tl;

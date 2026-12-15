@@ -6,104 +6,557 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #080a0d;
+      background: #06090e;
     }
-    
+    [data-composition-id="s03"] .doc-film-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 22;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    [data-composition-id="s03"] .film-shot {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    [data-composition-id="s03"] .film-tag {
+      position: absolute;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.68);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 18;
+    }
+    [data-composition-id="s03"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
+    }
+    [data-composition-id="s03"] .film-tag-dot.crimson {
+      background: #d9533a;
+      box-shadow: 0 0 10px rgba(217, 83, 58, 0.88);
+    }
+    [data-composition-id="s03"] .shot-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s03"] .shot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    [data-composition-id="s03"] .global-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.36) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 26;
+    }
+
+    /* SHOT 1 (3.15s - 19.2s): 1973 Beijing Intellectual Home + Parents */
+    [data-composition-id="s03"] #s03-shot-1 { z-index: 6; background: #06090e; }
+    [data-composition-id="s03"] .s1-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.76) 40%, rgba(6, 9, 14, 0.16) 72%, rgba(6, 9, 14, 0.22) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.42) 0%, rgba(6, 9, 14, 0.04) 30%, rgba(6, 9, 14, 0.9) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s03"] .s1-editorial {
+      position: absolute;
+      left: 104px;
+      top: 162px;
+      width: 760px;
+      z-index: 12;
+    }
+    [data-composition-id="s03"] .s1-date {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #f0a44d;
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s1-title {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s1-rule {
+      width: 160px;
+      height: 1.5px;
+      margin: 26px 0 34px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s03"] .s1-parents {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    [data-composition-id="s03"] .s1-parent {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s1-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 24%;
+      filter: sepia(0.24) contrast(1.06) brightness(0.92);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+      flex-shrink: 0;
+    }
+    [data-composition-id="s03"] .s1-p-name {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.08em;
+    }
+    [data-composition-id="s03"] .s1-p-role {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      color: rgba(206, 218, 234, 0.86);
+      letter-spacing: 0.06em;
+    }
+
+    /* SHOT 2 (18.7s - 39.6s): Compact Archival Family Photo + Poetic "今 -> 令" */
+    [data-composition-id="s03"] #s03-shot-2 {
+      z-index: 8;
+      background: radial-gradient(ellipse at 68% 46%, #151a22 0%, #06090e 74%);
+    }
+    [data-composition-id="s03"] .s2-plate {
+      position: absolute;
+      right: 112px;
+      top: 168px;
+      width: 720px;
+      height: 540px;
+      overflow: hidden;
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.92), 0 10px 28px rgba(0, 0, 0, 0.65);
+      z-index: 8;
+    }
+    [data-composition-id="s03"] .s2-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% 34%;
+      filter: sepia(0.18) contrast(1.05) brightness(0.9);
+      display: block;
+    }
+    [data-composition-id="s03"] .s2-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.78) 42%, rgba(6, 9, 14, 0.18) 76%, rgba(6, 9, 14, 0.34) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.08) 32%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s03"] .s2-editorial {
+      position: absolute;
+      left: 104px;
+      top: 158px;
+      width: 780px;
+      z-index: 12;
+    }
+    [data-composition-id="s03"] .s2-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s2-names {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 42px;
+    }
+    [data-composition-id="s03"] .s2-glyph-stage {
+      position: relative;
+      width: 240px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s2-glyph-char {
+      font-family: var(--font-serif);
+      font-size: 204px;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(247, 242, 232, 0.92);
+      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.95);
+    }
+    [data-composition-id="s03"] .s2-glyph-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      margin-left: -10px;
+      margin-top: 52px;
+      border-radius: 50%;
+      background: #ff6e52;
+      box-shadow: 0 0 28px rgba(255, 110, 82, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s2-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    [data-composition-id="s03"] .s2-name-row { opacity: 0; }
+    [data-composition-id="s03"] .s2-nr-lbl {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      color: rgba(240, 196, 134, 0.88);
+    }
+    [data-composition-id="s03"] .s2-nr-val {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.08em;
+    }
+    [data-composition-id="s03"] .s2-meaning {
+      margin-top: 34px;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      color: #ff8e76;
+      letter-spacing: 0.12em;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+
+    /* SHOT 3 (39.1s - 62.42s): Compact Archival Sister Photo -> 1989 Spring Shadow */
+    [data-composition-id="s03"] #s03-shot-3 {
+      z-index: 10;
+      background: radial-gradient(ellipse at 68% 46%, #131924 0%, #06090e 74%);
+    }
+    [data-composition-id="s03"] .s3-plate {
+      position: absolute;
+      right: 124px;
+      top: 212px;
+      width: 600px;
+      height: 390px;
+      overflow: hidden;
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.92), 0 10px 28px rgba(0, 0, 0, 0.65);
+      z-index: 8;
+    }
+    [data-composition-id="s03"] .s3-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 52%;
+      transform-origin: 50% 52%;
+      filter: contrast(1.05) saturate(0.86) brightness(0.9);
+      display: block;
+    }
+    [data-composition-id="s03"] .s3-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.74) 40%, rgba(6, 9, 14, 0.18) 72%, rgba(6, 9, 14, 0.34) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.08) 32%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+    }
+    [data-composition-id="s03"] .s3-cold-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, rgba(8, 12, 20, 0.56) 0%, rgba(4, 6, 10, 0.92) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+    [data-composition-id="s03"] .s3-editorial {
+      position: absolute;
+      left: 104px;
+      top: 186px;
+      width: 740px;
+      z-index: 10;
+    }
+    [data-composition-id="s03"] .s3-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s3-title {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s3-rule {
+      width: 158px;
+      height: 1.5px;
+      margin: 26px 0 32px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s03"] .s3-item {
+      margin-bottom: 24px;
+      opacity: 0;
+    }
+    [data-composition-id="s03"] .s3-item-h {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 700;
+      color: #f7f2e8;
+      letter-spacing: 0.06em;
+    }
+    [data-composition-id="s03"] .s3-item-p {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      color: rgba(214, 224, 238, 0.86);
+    }
+    [data-composition-id="s03"] .s3-turn {
+      position: absolute;
+      left: 50%;
+      top: 438px;
+      transform: translate(-50%, -50%);
+      width: 1220px;
+      text-align: center;
+      opacity: 0;
+      z-index: 16;
+    }
+    [data-composition-id="s03"] .s3-turn-k {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      letter-spacing: 0.28em;
+      color: #ff8269;
+      margin-bottom: 18px;
+    }
+    [data-composition-id="s03"] .s3-turn-m {
+      font-family: var(--font-serif);
+      font-size: 58px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #f7f2e8;
+      text-shadow: 0 10px 42px rgba(0, 0, 0, 0.99);
+    }
   </style>
+
   <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="62.42">
     <div class="scene-stage">
-      
-      
-          
-    <div class="chapter-overlay ch-card">
-      <div class="chapter-num">第一章</div>
-      <div class="chapter-rule"></div>
-      <div class="chapter-title">光环与阴影</div>
-      <div class="chapter-sub">1973 — 1994 · 北京知识分子家庭</div>
-    </div>
-  
-          <div class="content-zone" style="display:grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items:center;">
-            <div class="photo-frame reveal-item" data-at="4.61" style="height:640px;">
-              <div class="photo-inner">
-                <img class="kb-img" src="assets/images/zhu_ling_family_happy_cctv.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' alt="一家四口合影" />
-              </div>
-              <div class="photo-caption">一家四口昔日合影 · 父亲吴承之、母亲朱明新、姐姐吴今、妹妹朱令</div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:20px;">
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
-                <div class="dossier-card blue reveal-item" data-at="8.61" style="padding:18px; display:flex; align-items:center; gap:16px;">
-                  <img src="assets/images/father_wu_chengzhi.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' style="width:92px; height:92px; object-fit:cover; border:2px solid rgba(242,237,227,0.35);" alt="父亲吴承之" />
-                  <div>
-                    <div class="kicker blue" style="margin-bottom:4px;">父亲</div>
-                    <div style="font-size:24px; font-weight:700;">吴承之</div>
-                    <div style="font-size:17px; color:var(--text-muted);">中科大地球物理系<br/>国家地震局高级工程师</div>
-                  </div>
-                </div>
-                <div class="dossier-card blue reveal-item" data-at="12.20" style="padding:18px; display:flex; align-items:center; gap:16px;">
-                  <img src="assets/images/mother_zhu_mingxin.jpg" data-color-grading='{"preset":"vintage-wash","intensity":0.5,"details":{"vignette":0.12,"grain":0.1,"grainSize":0.18,"grainRoughness":0.58},"effects":{"scanlines":0.2,"scanlineCount":0.17,"scanlineSoftness":1,"chromaticAberration":0.04,"chromaticAngle":0}}' style="width:92px; height:92px; object-fit:cover; border:2px solid rgba(242,237,227,0.35);" alt="母亲朱明新" />
-                  <div>
-                    <div class="kicker blue" style="margin-bottom:4px;">母亲</div>
-                    <div style="font-size:24px; font-weight:700;">朱明新</div>
-                    <div style="font-size:17px; color:var(--text-muted);">中科大地球物理系<br/>中国远洋公司高级工程师</div>
-                  </div>
+      <!-- Chapter 1 Title Card (0.0s -> 3.6s) -->
+      <div class="chapter-overlay ch-card">
+        <div class="chapter-num">第一章</div>
+        <div class="chapter-rule"></div>
+        <div class="chapter-title">光环与阴影</div>
+        <div class="chapter-sub">1973 — 1994 · 北京知识分子家庭</div>
+      </div>
+
+      <div id="s03-doc-stage" class="doc-film-stage" data-layout-ignore>
+
+        <!-- SHOT 1 (3.15s - 19.2s): 1973 Beijing Intellectual Home + Parents -->
+        <div id="s03-shot-1" class="film-shot">
+          <div class="shot-photo-wrap">
+            <img id="s03-s1-photo" class="shot-photo" src="assets/images/s03_beijing_home_1973.jpg" alt="北京知识分子家庭立式钢琴与秋日书房情景示意" />
+          </div>
+          <div class="s1-scrim"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>1973.11.24 · 北京 · 情景示意</span>
+          </div>
+
+          <div class="s1-editorial">
+            <div id="s03-s1-date" class="s1-date">1973 年 11 月 24 日</div>
+            <div id="s03-s1-title" class="s1-title">书香门第与双星之家</div>
+            <div id="s03-s1-rule" class="s1-rule"></div>
+
+            <div class="s1-parents">
+              <div id="s03-p-dad" class="s1-parent">
+                <img class="s1-avatar" src="assets/images/father_wu_chengzhi.jpg" alt="父亲吴承之" />
+                <div>
+                  <div class="s1-p-name">父亲 · 吴承之</div>
+                  <div class="s1-p-role">中国科技大学地球物理系 · 国家地震局高级工程师</div>
                 </div>
               </div>
-              <div class="dossier-card paper reveal-item" data-at="22.39">
-                <div class="kicker" style="color:#9e311d;">名字的由来与寓意</div>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:8px;">
-                  <div style="border-right:1px solid #c0b49c; padding-right:14px;">
-                    <div style="font-size:19px; color:#555;">姐姐（随父姓）</div>
-                    <div style="font-family:var(--font-serif); font-size:32px; font-weight:700; margin-top:4px;">吴瑾 → 吴今</div>
-                  </div>
-                  <div>
-                    <div style="font-size:19px; color:#555;">妹妹（随母姓 · 比“今”多一点）</div>
-                    <div style="font-family:var(--font-serif); font-size:32px; font-weight:700; color:#a62f1a; margin-top:4px;">朱玲玲 → 朱令令</div>
-                  </div>
+              <div id="s03-p-mom" class="s1-parent">
+                <img class="s1-avatar" src="assets/images/mother_zhu_mingxin.jpg" alt="母亲朱明新" />
+                <div>
+                  <div class="s1-p-name">母亲 · 朱明新</div>
+                  <div class="s1-p-role">中国科技大学地球物理系 · 中国远洋公司高级工程师</div>
                 </div>
-              </div>
-              <div class="dossier-card reveal-item" data-at="40.53">
-                <div class="kicker amber">学业与成长记录</div>
-                <div class="card-body">姐妹先后就读北京光明小学、汇文中学。姐姐中小学曾获保送；1987 年高考，吴今以崇文区理科状元、北京市前十考入北京大学生物系。</div>
               </div>
             </div>
           </div>
-          
-    <div class="crt-scanlines" data-layout-ignore></div>
-    <div class="crt-bezel" data-layout-ignore></div>
-    <div class="crt-corners" data-layout-ignore></div>
-    
-  
-        
+        </div>
+
+        <!-- SHOT 2 (18.7s - 39.6s): Compact Archival Family Photo + "今 -> 令" -->
+        <div id="s03-shot-2" class="film-shot">
+          <div class="s2-plate">
+            <img id="s03-s2-photo" class="s2-photo" src="assets/images/zhu_ling_family_happy_cctv.jpg" alt="朱令一家四口昔日历史合影" />
+          </div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>昔日合影 · 历史照片存档</span>
+          </div>
+
+          <div class="s2-editorial">
+            <div id="s03-s2-kicker" class="s2-kicker">姐妹名字的由来</div>
+            <div class="s2-names">
+              <div id="s03-glyph" class="s2-glyph-stage">
+                <span id="s03-glyph-char" class="s2-glyph-char">今</span>
+                <span id="s03-glyph-dot" class="s2-glyph-dot"></span>
+              </div>
+              <div class="s2-lines">
+                <div id="s03-n1" class="s2-name-row">
+                  <div class="s2-nr-lbl">姐姐 · 随父姓（大四岁）</div>
+                  <div class="s2-nr-val">吴瑾 → 吴今</div>
+                </div>
+                <div id="s03-n2" class="s2-name-row">
+                  <div class="s2-nr-lbl">妹妹 · 随母姓</div>
+                  <div class="s2-nr-val">朱玲玲 → 朱令令</div>
+                </div>
+              </div>
+            </div>
+            <div id="s03-s2-meaning" class="s2-meaning">“比‘今’多一点” —— 大家都叫她朱令</div>
+          </div>
+        </div>
+
+        <!-- SHOT 3 (39.1s - 62.42s): Compact Archival Sister Photo & First Blow in 1989 Spring -->
+        <div id="s03-shot-3" class="film-shot">
+          <div id="s03-s3-plate" class="s3-plate">
+            <img id="s03-s3-photo" class="s3-photo" src="assets/images/sister_wu_jin_cctv.jpg" alt="姐姐吴今历史照片" />
+          </div>
+          <div id="s03-s3-cold" class="s3-cold-veil"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot crimson"></span>
+            <span>1987 — 1989 · 姐妹求学轨迹 · 历史照片</span>
+          </div>
+
+          <div id="s03-s3-ed" class="s3-editorial">
+            <div id="s03-s3-kicker" class="s3-kicker">北京光明小学 · 汇文中学</div>
+            <div id="s03-s3-title" class="s3-title">双双拔尖的姐妹</div>
+            <div id="s03-s3-rule" class="s3-rule"></div>
+
+            <div id="s03-s3-i1" class="s3-item">
+              <div class="s3-item-h">姐姐吴今 · 一路保送</div>
+              <div class="s3-item-p">1987 年崇文区理科状元、全市前十，考入北京大学生物系</div>
+            </div>
+            <div id="s03-s3-i2" class="s3-item">
+              <div class="s3-item-h" style="color:#f0a44d;">钢琴 · 芭蕾 · 英语样样出众</div>
+              <div class="s3-item-p">妹妹眼中最明亮的榜样与这个家庭的骄傲</div>
+            </div>
+          </div>
+
+          <div id="s03-s3-turn" class="s3-turn">
+            <div class="s3-turn-k">1989 年春天</div>
+            <div class="s3-turn-m">这个令人羡慕的家，遭遇了第一次重创</div>
+          </div>
+        </div>
+
+        <div class="global-scrim"></div>
+      </div>
     </div>
   </div>
+
   <script>
     (function () {
       const root = document.querySelector('[data-composition-id="s03"]');
       if (!root) return;
+      const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
       const D = 62.42;
-      const t0 = 3.5;
-      
-      
-      const chCard = root.querySelector(".ch-card");
-      if (chCard) {
-        tl.fromTo(chCard, { opacity: 1 }, { opacity: 1, duration: 2.9 }, 0);
-        tl.to(chCard, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 2.9);
-        tl.set(chCard, { pointerEvents: "none" }, 3.6);
+
+      function show(sel, at, dur = 0.6, dy = 16) {
+        const el = q(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
-    
-      // Subtle slow Ken Burns on any .kb-img inside scene
-      root.querySelectorAll(".kb-img").forEach(function (img, idx) {
-        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: idx % 2 === 0 ? -12 : 12, y: -8, duration: D, ease: "none" }, 0);
-      });
-      // Stagger reveal helper for .reveal-item elements
-      const items = root.querySelectorAll(".reveal-item");
-      items.forEach(function (el, idx) {
-        const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
-        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
-      });
-      
-      // Ensure timeline spans full duration
+
+      // Chapter 1 Card (0 - 3.6s)
+      const ch = q(".ch-card");
+      if (ch) {
+        tl.fromTo(ch, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
+        tl.to(ch, { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 2.95);
+      }
+      tl.fromTo(q("#s03-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
+
+      // SHOT 1 (3.15s - 19.2s)
+      tl.fromTo(q("#s03-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
+      tl.fromTo(q("#s03-s1-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 16.2, ease: "none" }, 3.15);
+      show("#s03-s1-date", 3.8, 0.55);
+      show("#s03-s1-title", 5.9, 0.6);
+      tl.to(q("#s03-s1-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 6.3);
+      show("#s03-p-dad", 8.9, 0.6);
+      show("#s03-p-mom", 13.8, 0.6);
+      tl.to(q("#s03-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 18.6);
+
+      // SHOT 2 (18.7s - 39.6s)
+      tl.fromTo(q("#s03-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 18.7);
+      tl.fromTo(q("#s03-s2-photo"), { scale: 1.04, x: -12, y: 8 }, { scale: 1.16, x: 16, y: -12, duration: 21.0, ease: "none" }, 18.7);
+      show("#s03-s2-kicker", 19.3, 0.55);
+      tl.fromTo(q("#s03-glyph"), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.75, ease: "power2.out" }, 22.8);
+      show("#s03-n1", 23.5, 0.6);
+      show("#s03-n2", 31.3, 0.6);
+      // 35.7s: Glowing vermilion dot lands to evoke "令" ("比今多一点")
+      tl.fromTo(q("#s03-glyph-dot"), { opacity: 0, scale: 0.2, y: -26 }, { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: "power3.out" }, 35.65);
+      show("#s03-s2-meaning", 35.8, 0.65);
+      tl.to(q("#s03-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 39.0);
+
+      // SHOT 3 (39.1s - 62.42s)
+      tl.fromTo(q("#s03-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 39.1);
+      tl.fromTo(q("#s03-s3-photo"), { scale: 1.54, x: 6, y: 2 }, { scale: 1.66, x: -8, y: -4, duration: 23.4, ease: "none" }, 39.1);
+      show("#s03-s3-kicker", 39.6, 0.55);
+      show("#s03-s3-title", 40.3, 0.6);
+      tl.to(q("#s03-s3-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 40.8);
+      show("#s03-s3-i1", 44.7, 0.6);
+      show("#s03-s3-i2", 52.6, 0.6);
+
+      // 56.8s: Focus-Pull Cold Shift ("可就在 1989 年春天，这个令人羡慕的家遭遇了第一次重创")
+      tl.to([q("#s03-s3-ed"), q("#s03-s3-plate")], { opacity: 0.12, duration: 0.75, ease: "power2.inOut" }, 56.5);
+      tl.to(q("#s03-s3-photo"), { filter: "blur(7px) saturate(0.25) brightness(0.35)", duration: 1.1, ease: "power2.inOut" }, 56.65);
+      tl.to(q("#s03-s3-cold"), { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 56.65);
+      tl.fromTo(q("#s03-s3-turn"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 57.1);
+      tl.fromTo(q("#s03-s3-turn"), { scale: 0.96 }, { scale: 1.03, duration: 5.2, ease: "none" }, 57.1);
+
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};
       window.__timelines["s03"] = tl;
