@@ -140,7 +140,7 @@
       z-index: 12;
     }
     [data-composition-id="s16"] .split-grid {
-      margin-top: 40px;
+      margin-top: 64px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 44px;
@@ -238,7 +238,7 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080" data-duration="74.07">
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080" data-duration="68.86">
     <div id="s16-doc-stage" class="doc-film-stage" data-layout-ignore>
 
       <!-- SHOT 1 (0 - 35.1s): 2002-2005 Online Reignition & Sun Wei's Statement -->
@@ -297,11 +297,6 @@
               <div class="sg-p">全班超过一半的同窗在舆论漩涡中选择了克制与沉默。</div>
             </div>
           </div>
-
-          <div id="s16-tq" class="tong-quote">
-            <div class="tq-txt">“清白不该用人品担保，而该用事实说明。”</div>
-            <div class="tq-src">—— 同班同学童宇峰</div>
-          </div>
         </div>
 
         <div id="s16-s2-finale" class="s2-finale">
@@ -320,7 +315,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 74.07;
+      const D = 68.86;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -338,23 +333,22 @@
       show("#s16-s1-b2", 19.8, 0.6);
       tl.to(q("#s16-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 34.45);
 
-      // SHOT 2 (34.55s - 74.07s)
+      // SHOT 2 (34.55s - 68.86s)
       tl.fromTo(q("#s16-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 34.55);
       show("#s16-s2-k", 35.15, 0.55);
       show("#s16-s2-t", 36.2, 0.6);
       show("#s16-c1", 39.5, 0.55);
       tl.to(q("#s16-ct1"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 39.6);
-      show("#s16-c2", 47.6, 0.55);
-      tl.to(q("#s16-ct2"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 47.7);
-      show("#s16-tq", 52.5, 0.65);
-      show("#s16-c3", 58.5, 0.55);
-      tl.to(q("#s16-ct3"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 58.6);
+      show("#s16-c2", 47.65, 0.55);
+      tl.to(q("#s16-ct2"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 47.75);
+      show("#s16-c3", 53.3, 0.55);
+      tl.to(q("#s16-ct3"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 53.4);
 
-      // 65.5s: Mailgate Tease Finale
-      tl.to(q("#s16-s2-wrap"), { opacity: 0.14, duration: 0.75, ease: "power2.inOut" }, 65.2);
-      tl.to(q("#s16-s2-veil"), { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 65.2);
-      tl.fromTo(q("#s16-s2-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 65.6);
-      tl.fromTo(q("#s16-s2-finale"), { scale: 0.96 }, { scale: 1.03, duration: 8.2, ease: "none" }, 65.6);
+      // 60.35s: Mailgate Tease Finale
+      tl.to(q("#s16-s2-wrap"), { opacity: 0.14, duration: 0.75, ease: "power2.inOut" }, 59.9);
+      tl.to(q("#s16-s2-veil"), { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 59.9);
+      tl.fromTo(q("#s16-s2-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 60.35);
+      tl.fromTo(q("#s16-s2-finale"), { scale: 0.96 }, { scale: 1.03, duration: 8.2, ease: "none" }, 60.35);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

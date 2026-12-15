@@ -131,7 +131,7 @@
       position: absolute;
       left: 108px;
       right: 108px;
-      top: 146px;
+      top: 178px;
       z-index: 12;
     }
     [data-composition-id="s24"] .pts-grid {
@@ -172,18 +172,9 @@
       line-height: 1.62;
       color: rgba(210, 222, 238, 0.86);
     }
-    [data-composition-id="s24"] .s2-bottom-rule {
-      margin-top: 54px;
-      font-family: var(--font-serif);
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #f4bc74;
-      opacity: 0;
-    }
   </style>
 
-  <div id="root" data-composition-id="s24" data-width="1920" data-height="1080" data-duration="72.35">
+  <div id="root" data-composition-id="s24" data-width="1920" data-height="1080" data-duration="75.61">
     <div id="s24-doc-stage" class="doc-film-stage" data-layout-ignore>
 
       <!-- SHOT 1 (0 - 29.5s): 2024 Supervision Application & Official Written Reply -->
@@ -213,7 +204,7 @@
         </div>
       </div>
 
-      <!-- SHOT 2 (28.9s - 72.35s): Key Oral Reply Points & Rule of Law Principle -->
+      <!-- SHOT 2 (28.9s - 75.61s): Key Oral Reply Points -->
       <div id="s24-shot-2" class="film-shot" style="z-index: 6;">
         <div class="dark-slate"></div>
         <div class="film-tag">
@@ -239,12 +230,8 @@
             <div id="s24-p3" class="pt-col">
               <div id="s24-pt3" class="pt-top"></div>
               <div class="pt-h">无法排除他源与时间差</div>
-              <div class="pt-p">校内管理不严，不能排除他人投毒可能；论文倒推与九月进组、十一月实验记录未能衔接。</div>
+              <div class="pt-p">校内管理不严，不能排除他人投毒；孙维 9 月进组、11 月起做含铊实验，虽与朱令 10 月首次发病相近，仍与论文更早倒推对不上。</div>
             </div>
-          </div>
-
-          <div id="s24-law" class="s2-bottom-rule">
-            法治底线：在证据不足时，不能以舆论定罪。
           </div>
         </div>
       </div>
@@ -259,7 +246,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 72.35;
+      const D = 75.61;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -277,7 +264,7 @@
       show("#s24-s1-b2", 16.6, 0.6);
       tl.to(q("#s24-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 28.85);
 
-      // SHOT 2 (28.95s - 72.35s)
+      // SHOT 2 (28.95s - 75.61s)
       tl.fromTo(q("#s24-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 28.95);
       show("#s24-s2-k", 29.65, 0.55);
       show("#s24-s2-t", 30.5, 0.6);
@@ -285,9 +272,8 @@
       tl.to(q("#s24-pt1"), { scaleX: 1, duration: 0.7 }, 32.9);
       show("#s24-p2", 41.2, 0.6);
       tl.to(q("#s24-pt2"), { scaleX: 1, duration: 0.7 }, 41.3);
-      show("#s24-p3", 52.3, 0.6);
-      tl.to(q("#s24-pt3"), { scaleX: 1, duration: 0.7 }, 52.4);
-      show("#s24-law", 65.8, 0.7);
+      show("#s24-p3", 52.35, 0.6);
+      tl.to(q("#s24-pt3"), { scaleX: 1, duration: 0.7 }, 52.45);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

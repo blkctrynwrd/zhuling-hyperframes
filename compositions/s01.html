@@ -83,7 +83,7 @@
 
     /* ---------------------------------------------------------------------
        BASE ARCHIVAL VIDEO BED (z-index: 2) — Real 1994.12.11 Guqin Footage
-       Revealed cleanly during Shot 2 (5.05s-16.75s) & Shot 5 (34.50s-40.69s)
+       Plays directly from 0.00s through 16.75s & returns for Shot 5 (34.50s-40.69s)
        --------------------------------------------------------------------- */
     [data-composition-id="s01"] .s01-video-bed {
       position: absolute;
@@ -99,7 +99,7 @@
       inset: 0;
       width: 1920px;
       height: 1080px;
-      transform-origin: 42% 40%;
+      transform-origin: 42% 14%;
     }
     [data-composition-id="s01"] .s01-guqin-video {
       position: absolute;
@@ -107,96 +107,33 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 40% 38%;
+      object-position: 40% 8%;
       display: block;
-      filter: contrast(1.06) saturate(0.84) brightness(0.84);
+      filter: blur(0px) contrast(1.06) saturate(0.86) brightness(0.88);
     }
 
     /* ---------------------------------------------------------------------
-       SHOT 1 (0.00s - 5.85s, z-index: 10): 1994.12.11 Beijing Concert Hall
-       --------------------------------------------------------------------- */
-    [data-composition-id="s01"] #s01-shot-1 {
-      z-index: 10;
-      background: #06090e;
-    }
-    [data-composition-id="s01"] .s1-photo {
-      transform-origin: 68% 52%;
-      filter: contrast(1.06) saturate(0.92) brightness(0.76);
-    }
-    [data-composition-id="s01"] .s1-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.78) 32%, rgba(6, 9, 14, 0.16) 62%, rgba(6, 9, 14, 0.22) 100%),
-        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.04) 36%, rgba(6, 9, 14, 0.9) 100%);
-      pointer-events: none;
-    }
-    [data-composition-id="s01"] #s01-dust-canvas {
-      position: absolute;
-      inset: 0;
-      width: 1920px;
-      height: 1080px;
-      pointer-events: none;
-      z-index: 8;
-    }
-    [data-composition-id="s01"] .s1-editorial {
-      position: absolute;
-      left: 104px;
-      top: 266px;
-      width: 680px;
-      z-index: 14;
-    }
-    [data-composition-id="s01"] .s1-kicker {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      color: #f0a44d;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96);
-      opacity: 0;
-    }
-    [data-composition-id="s01"] .s1-rule {
-      width: 168px;
-      height: 1.5px;
-      margin: 24px 0 28px;
-      background: linear-gradient(90deg, rgba(240, 164, 77, 0.9), transparent);
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
-    [data-composition-id="s01"] .s1-title {
-      font-family: var(--font-serif);
-      font-size: 66px;
-      font-weight: 700;
-      line-height: 1.24;
-      color: #f7f2e8;
-      letter-spacing: 0.12em;
-      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
-      opacity: 0;
-    }
-    [data-composition-id="s01"] .s1-sub {
-      margin-top: 22px;
-      font-family: var(--font-sans);
-      font-size: 25px;
-      font-weight: 400;
-      line-height: 1.65;
-      letter-spacing: 0.1em;
-      color: rgba(232, 226, 214, 0.84);
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.96);
-      opacity: 0;
-    }
-
-    /* ---------------------------------------------------------------------
-       SHOT 2 (5.05s - 16.75s, z-index: 6): Real 1994.12.11 Archival Stage Solo
+       OPENING SHOT (0.00s - 16.75s, z-index: 6): Real 1994.12.11 Guangling San Live
+       Phase 1 (0.00s - 5.55s): Date & Beijing Concert Hall on live footage
+       Phase 2 (5.55s - 16.75s): Performer & 《广陵散》 as archival camera zooms in
        --------------------------------------------------------------------- */
     [data-composition-id="s01"] #s01-shot-2 {
       z-index: 6;
+    }
+    [data-composition-id="s01"] .s01-intro-fade {
+      position: absolute;
+      inset: 0;
+      background: #06090e;
+      opacity: 1;
+      pointer-events: none;
+      z-index: 26;
     }
     [data-composition-id="s01"] .s2-scrim {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(270deg, rgba(6, 9, 14, 0.93) 0%, rgba(6, 9, 14, 0.78) 28%, rgba(6, 9, 14, 0.16) 56%, rgba(6, 9, 14, 0.24) 100%),
-        linear-gradient(180deg, rgba(6, 9, 14, 0.48) 0%, rgba(6, 9, 14, 0.04) 26%, rgba(6, 9, 14, 0.08) 72%, rgba(6, 9, 14, 0.9) 100%);
+        linear-gradient(270deg, rgba(6, 9, 14, 0.92) 0%, rgba(6, 9, 14, 0.74) 27%, rgba(6, 9, 14, 0.14) 54%, rgba(6, 9, 14, 0.2) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.04) 24%, rgba(6, 9, 14, 0.06) 72%, rgba(6, 9, 14, 0.88) 100%);
       pointer-events: none;
     }
     [data-composition-id="s01"] .s2-warm-tint {
@@ -212,6 +149,52 @@
       height: 1080px;
       pointer-events: none;
       z-index: 8;
+    }
+    [data-composition-id="s01"] .s1-editorial {
+      position: absolute;
+      right: 98px;
+      top: 256px;
+      width: 600px;
+      text-align: right;
+      z-index: 14;
+    }
+    [data-composition-id="s01"] .s1-kicker {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #f0a44d;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s01"] .s1-rule {
+      width: 168px;
+      height: 1.5px;
+      margin: 24px 0 28px auto;
+      background: linear-gradient(270deg, rgba(240, 164, 77, 0.9), transparent);
+      transform-origin: right center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s01"] .s1-title {
+      font-family: var(--font-serif);
+      font-size: 66px;
+      font-weight: 700;
+      line-height: 1.24;
+      color: #f7f2e8;
+      letter-spacing: 0.12em;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s01"] .s1-sub {
+      margin-top: 22px;
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: 0.1em;
+      color: rgba(232, 226, 214, 0.86);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.96);
+      opacity: 0;
     }
     [data-composition-id="s01"] .s2-editorial {
       position: absolute;
@@ -573,7 +556,7 @@
         </div>
       </div>
 
-      <!-- SHOT 2 (5.05s - 16.75s): Real 1994 Archival Stage Performance Overlay -->
+      <!-- OPENING SHOT (0.00s - 16.75s): Real 1994 Archival Guangling San Stage Performance -->
       <div id="s01-shot-2" class="film-shot">
         <div class="s2-warm-tint"></div>
         <div class="s2-scrim"></div>
@@ -584,6 +567,15 @@
           <span>1994.12.11 · 北京音乐厅 · 历史录像存档</span>
         </div>
 
+        <!-- Phase 1 (0.80s - 5.55s): Date & Concert Hall title directly over live Guangling San video -->
+        <div id="s01-s1-editorial" class="s1-editorial">
+          <div id="s01-s1-kicker" class="s1-kicker">1994 年 12 月 11 日 · 冬夜</div>
+          <div id="s01-s1-rule" class="s1-rule"></div>
+          <div id="s01-s1-title" class="s1-title">北京音乐厅</div>
+          <div id="s01-s1-sub" class="s1-sub">清华民乐队“一二·九”专场演出</div>
+        </div>
+
+        <!-- Phase 2 (5.55s - 16.75s): Performer & 《广陵散》 title -->
         <div class="s2-editorial">
           <div id="s01-s2-kicker" class="s2-kicker">清华大学化学系九二级 · 二十一岁</div>
           <div id="s01-s2-traits" class="s2-traits">白衣黑裙 · 戴眼镜 · 扎低马尾</div>
@@ -591,34 +583,8 @@
           <div id="s01-s2-action" class="s2-action">步至古琴前，微微鞠躬</div>
           <div id="s01-s2-piece" class="s2-piece-wrap">
             <div class="s2-piece-title">《广陵散》</div>
-            <div class="s2-piece-meta">十分钟独奏 · 从容落指</div>
+            <div class="s2-piece-meta">古琴独奏 · 从容落指</div>
           </div>
-        </div>
-      </div>
-
-      <!-- SHOT 1 (0.00s - 5.85s): 1994.12.11 Beijing Concert Hall Establishing -->
-      <div id="s01-shot-1" class="film-shot">
-        <div class="shot-photo-wrap">
-          <img
-            id="s01-s1-photo"
-            class="shot-photo s1-photo"
-            src="assets/images/s01_concert_hall_1994.jpg"
-            alt="1994年冬夜北京音乐厅舞台与古琴空镜情景示意"
-          />
-        </div>
-        <div class="s1-scrim"></div>
-        <canvas id="s01-dust-canvas" width="1920" height="1080"></canvas>
-
-        <div class="film-tag">
-          <span class="film-tag-dot amber"></span>
-          <span>1994.12.11 · 北京音乐厅 · 情景示意</span>
-        </div>
-
-        <div class="s1-editorial">
-          <div id="s01-s1-kicker" class="s1-kicker">1994 年 12 月 11 日 · 冬夜</div>
-          <div id="s01-s1-rule" class="s1-rule"></div>
-          <div id="s01-s1-title" class="s1-title">北京音乐厅</div>
-          <div id="s01-s1-sub" class="s1-sub">灯火通明 · 清华民乐队“一二·九”专场演出</div>
         </div>
       </div>
 
@@ -738,6 +704,7 @@
       </div>
 
       <div class="s01-global-scrim"></div>
+      <div id="s01-intro-fade" class="s01-intro-fade"></div>
       <div id="s01-outro-fade" class="s01-outro-fade"></div>
     </div>
   </div>
@@ -773,49 +740,7 @@
       }
 
       // =====================================================================
-      // DETERMINISTIC CANVAS 1: Shot 1 Warm Concert Hall Dust Motes (0 - 5.9s)
-      // =====================================================================
-      const dustCanvas = q("#s01-dust-canvas");
-      const dustCtx = dustCanvas ? dustCanvas.getContext("2d") : null;
-      const DUST = [];
-      for (let i = 0; i < 48; i++) {
-        const seed = (i + 1) * 9301 + 49297;
-        const r1 = (Math.sin(seed * 0.13) + 1) * 0.5;
-        const r2 = (Math.cos(seed * 0.27) + 1) * 0.5;
-        const r3 = (Math.sin(seed * 0.41) + 1) * 0.5;
-        DUST.push({
-          x0: 840 + r1 * 960,
-          y0: 70 + r2 * 700,
-          vx: (r3 - 0.5) * 10,
-          vy: -4 - r2 * 8,
-          r: 1.1 + r3 * 2.2,
-          ph: r1 * Math.PI * 2,
-        });
-      }
-
-      function drawConcertDust(t) {
-        if (!dustCtx) return;
-        const w = dustCanvas.width;
-        const h = dustCanvas.height;
-        dustCtx.clearRect(0, 0, w, h);
-        if (t > 6.0) return;
-        const env = Math.min(1, t / 0.85) * (t > 5.05 ? Math.max(0, 1 - (t - 5.05) / 0.8) : 1);
-        const swell = 0.65 + 0.35 * Math.min(1, Math.max(0, (t - 2.9) / 1.4));
-        for (let i = 0; i < DUST.length; i++) {
-          const m = DUST[i];
-          const x = m.x0 + m.vx * t + Math.sin(t * 0.8 + m.ph) * 8;
-          const y = m.y0 + m.vy * t + Math.cos(t * 0.6 + m.ph) * 6;
-          const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.6 + m.ph));
-          const a = tw * env * swell * 0.42;
-          dustCtx.fillStyle = `rgba(255, 224, 166, ${a.toFixed(3)})`;
-          dustCtx.beginPath();
-          dustCtx.arc(x, y, m.r, 0, Math.PI * 2);
-          dustCtx.fill();
-        }
-      }
-
-      // =====================================================================
-      // DETERMINISTIC CANVAS 2: Shot 2 Subtle 7-String Guqin Resonance (5 - 16.8s)
+      // DETERMINISTIC CANVAS 1: Opening Subtle 7-String Guqin Resonance (0 - 16.9s)
       // =====================================================================
       const stringsCanvas = q("#s01-strings-canvas");
       const stringsCtx = stringsCanvas ? stringsCanvas.getContext("2d") : null;
@@ -825,9 +750,9 @@
         const w = stringsCanvas.width;
         const h = stringsCanvas.height;
         stringsCtx.clearRect(0, 0, w, h);
-        if (t < 4.9 || t > 16.9) return;
-        const lt = t - 5.05;
-        const fadeIn = Math.min(1, Math.max(0, (t - 8.4) / 1.4));
+        if (t > 16.9) return;
+        const lt = t;
+        const fadeIn = Math.min(1, Math.max(0, (t - 0.5) / 1.4));
         const fadeOut = t > 15.8 ? Math.max(0, 1 - (t - 15.8) / 0.9) : 1;
         const alphaBase = fadeIn * fadeOut;
         if (alphaBase <= 0.005) return;
@@ -977,7 +902,6 @@
           duration: D,
           ease: "none",
           onUpdate: function () {
-            drawConcertDust(clockState.t);
             drawGuqinStrings(clockState.t);
             drawWinterNight(clockState.t);
             drawFinaleString(clockState.t);
@@ -987,41 +911,31 @@
       );
 
       // =====================================================================
-      // SHOT 1 (0.00s - 5.85s): 1994.12.11 Beijing Concert Hall Illuminating
+      // OPENING (0.00s - 16.75s): Direct Real 1994 Guangling San Archival Footage
       // =====================================================================
-      tl.fromTo(q("#s01-shot-1"), { opacity: 0.15 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
-      tl.fromTo(
-        q("#s01-s1-photo"),
-        { scale: 1.03, x: 18, y: 8 },
-        { scale: 1.15, x: -20, y: -8, duration: 6.0, ease: "none" },
-        0
-      );
-      // 0.80s: "1994 年 12 月 11 日晚"
-      show("#s01-s1-kicker", 0.78, 0.55, 14);
-      tl.to(q("#s01-s1-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 1.15);
-      // 3.15s: "北京音乐厅灯火通明" -> Warm auditorium glow swells
-      tl.to(
-        q("#s01-s1-photo"),
-        { filter: "contrast(1.06) saturate(0.98) brightness(0.94)", duration: 1.3, ease: "power2.out" },
-        3.05
-      );
-      show("#s01-s1-title", 3.12, 0.6, 18);
-      show("#s01-s1-sub", 3.45, 0.6, 14);
-
-      // Cross-dissolve out of Shot 1 -> revealing Shot 2 (Real Archival Video)
-      tl.to(q("#s01-shot-1"), { opacity: 0, duration: 0.8, ease: "power1.inOut" }, 5.05);
-
-      // =====================================================================
-      // SHOT 2 (5.05s - 16.75s): Real 1994 Archival Footage of Zhu Ling
-      // =====================================================================
-      tl.fromTo(q("#s01-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 5.05);
+      tl.set(q("#s01-shot-2"), { opacity: 1 }, 0);
+      tl.fromTo(q("#s01-intro-fade"), { opacity: 1 }, { opacity: 0, duration: 0.75, ease: "power2.out" }, 0);
       tl.fromTo(
         q("#s01-video-motion"),
-        { scale: 1.03, x: 10, y: 6 },
-        { scale: 1.13, x: -16, y: -10, duration: 11.8, ease: "none" },
+        { scale: 1.01, x: 8, y: 0 },
+        { scale: 1.07, x: -12, y: 8, duration: 16.85, ease: "none" },
+        0
+      );
+
+      // Phase 1 (0.80s - 5.55s): "1994 年 12 月 11 日晚，北京音乐厅灯火通明"
+      show("#s01-s1-kicker", 0.78, 0.55, 14);
+      tl.to(q("#s01-s1-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 1.15);
+      show("#s01-s1-title", 3.12, 0.6, 18);
+      show("#s01-s1-sub", 3.45, 0.6, 14);
+      // Smooth handoff from Phase 1 editorial to Phase 2 editorial
+      tl.fromTo(
+        q("#s01-s1-editorial"),
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -10, duration: 0.55, ease: "power1.inOut" },
         5.05
       );
-      // 5.47s: "舞台中央，一个白衣黑裙、戴着眼镜"
+
+      // Phase 2 (5.55s - 16.75s): "舞台中央，一个白衣黑裙、戴着眼镜、扎低马尾的二十一岁女孩……"
       show("#s01-s2-kicker", 5.55, 0.55, 14);
       show("#s01-s2-traits", 6.1, 0.6, 14);
       // 8.67s: "扎低马尾的二十一岁女孩走到古琴前，微微鞠躬"
@@ -1030,7 +944,7 @@
       // 13.11s: "从容弹完十分钟的《广陵散》"
       show("#s01-s2-piece", 13.05, 0.65, 18);
 
-      // Cleanly hide Shot 2 overlay once covered by Shot 3
+      // Cleanly hide opening overlay once covered by Shot 3
       tl.to(q("#s01-shot-2"), { opacity: 0, duration: 0.55, ease: "power1.inOut" }, 16.25);
 
       // =====================================================================
@@ -1084,8 +998,14 @@
       );
 
       // Silently reposition hidden archival video bed at t=23s for Shot 5's close-up entrance
-      tl.set(q("#s01-video-motion"), { scale: 1.04, x: 8, y: 4 }, 23.0);
-      tl.set(q("#s01-guqin-video"), { filter: "contrast(1.06) saturate(0.84) brightness(0.84)" }, 23.0);
+      tl.set(q("#s01-video-motion"), { scale: 1.02, x: 6, y: 4 }, 23.0);
+      tl.set(q("#s01-guqin-video"), { filter: "blur(0px) contrast(1.06) saturate(0.86) brightness(0.88)" }, 23.0);
+
+      // The archival video bed sits under every shot. Hide it while static shots fully cover it
+      // (16.85s -> 34.45s), otherwise the Shot 3 -> Shot 4 cross-dissolve at 29.0s lets a stray
+      // frame of the performance footage bleed through the two translucent layers.
+      tl.set(q("#s01-video-bed"), { autoAlpha: 0 }, 16.85);
+      tl.set(q("#s01-video-bed"), { autoAlpha: 1 }, 34.45);
 
       // Cross-dissolve out of Shot 3 -> Shot 4
       tl.to(q("#s01-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 29.0);
@@ -1118,8 +1038,8 @@
       tl.fromTo(q("#s01-shot-5"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 34.5);
       tl.fromTo(
         q("#s01-video-motion"),
-        { scale: 1.04, x: 8, y: 4 },
-        { scale: 1.16, x: -10, y: -8, duration: 6.2, ease: "none" },
+        { scale: 1.02, x: 6, y: 4 },
+        { scale: 1.1, x: -8, y: 4, duration: 6.2, ease: "none" },
         34.5
       );
 

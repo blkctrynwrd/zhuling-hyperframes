@@ -175,6 +175,35 @@
       filter: sepia(0.18) contrast(1.05) brightness(0.9);
       display: block;
     }
+    [data-composition-id="s03"] .photo-note {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: rgba(235, 229, 218, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+      z-index: 12;
+    }
+    [data-composition-id="s03"] .photo-note::before {
+      content: "";
+      width: 2.5px;
+      height: 14px;
+      background: #f0a44d;
+      flex-shrink: 0;
+    }
+    [data-composition-id="s03"] .s2-note {
+      right: 112px;
+      top: 722px;
+      width: 720px;
+    }
+    [data-composition-id="s03"] .s3-note {
+      right: 124px;
+      top: 616px;
+      width: 600px;
+    }
     [data-composition-id="s03"] .s2-scrim {
       position: absolute;
       inset: 0;
@@ -186,8 +215,8 @@
     [data-composition-id="s03"] .s2-editorial {
       position: absolute;
       left: 104px;
-      top: 158px;
-      width: 780px;
+      top: 184px;
+      width: 880px;
       z-index: 12;
     }
     [data-composition-id="s03"] .s2-kicker {
@@ -197,72 +226,90 @@
       color: #f0a44d;
       opacity: 0;
     }
-    [data-composition-id="s03"] .s2-names {
-      margin-top: 26px;
+    [data-composition-id="s03"] .s2-rule {
+      width: 144px;
+      height: 1.5px;
+      margin: 18px 0 34px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.85), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s03"] .s2-pair {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+    }
+    [data-composition-id="s03"] .s2-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+    [data-composition-id="s03"] .s2-col-jin {
+      width: 266px;
+    }
+    [data-composition-id="s03"] .s2-col-ling {
+      width: 380px;
+    }
+    [data-composition-id="s03"] .s2-glyph-box {
+      width: 192px;
+      height: 192px;
       display: flex;
       align-items: center;
-      gap: 42px;
+      justify-content: center;
+      opacity: 0;
+      transform-origin: center center;
     }
-    [data-composition-id="s03"] .s2-glyph-stage {
-      position: relative;
-      width: 240px;
-      height: 260px;
+    [data-composition-id="s03"] .s2-glyph-svg {
+      width: 192px;
+      height: 192px;
+      overflow: visible;
+      filter: drop-shadow(0 12px 36px rgba(0, 0, 0, 0.92));
+    }
+    [data-composition-id="s03"] .s2-pair-sep {
+      width: 52px;
+      height: 192px;
+      margin-right: 74px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       opacity: 0;
     }
-    [data-composition-id="s03"] .s2-glyph-char {
-      font-family: var(--font-serif);
-      font-size: 204px;
-      font-weight: 700;
-      line-height: 1;
-      color: rgba(247, 242, 232, 0.92);
-      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.95);
-    }
-    [data-composition-id="s03"] .s2-glyph-dot {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 24px;
-      height: 24px;
-      margin-left: -10px;
-      margin-top: 52px;
-      border-radius: 50%;
-      background: #ff6e52;
-      box-shadow: 0 0 28px rgba(255, 110, 82, 0.95);
+    [data-composition-id="s03"] .s2-name-row {
+      margin-top: 24px;
       opacity: 0;
     }
-    [data-composition-id="s03"] .s2-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    [data-composition-id="s03"] .s2-name-row { opacity: 0; }
     [data-composition-id="s03"] .s2-nr-lbl {
       font-family: var(--font-mono);
       font-size: 16px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       color: rgba(240, 196, 134, 0.88);
     }
     [data-composition-id="s03"] .s2-nr-val {
-      margin-top: 6px;
+      margin-top: 8px;
       font-family: var(--font-serif);
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 700;
       color: #f7f2e8;
       letter-spacing: 0.08em;
+      white-space: nowrap;
     }
     [data-composition-id="s03"] .s2-meaning {
-      margin-top: 34px;
+      margin-top: 56px;
       font-family: var(--font-serif);
-      font-size: 40px;
+      font-size: 36px;
       font-weight: 700;
-      color: #ff8e76;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-shadow: 0 6px 26px rgba(0, 0, 0, 0.98);
+      white-space: nowrap;
       opacity: 0;
+    }
+    [data-composition-id="s03"] .s2-meaning-em {
+      color: #ff8269;
+    }
+    [data-composition-id="s03"] .s2-meaning-rest {
+      color: #f7f2e8;
     }
 
     /* SHOT 3 (39.1s - 62.42s): Compact Archival Sister Photo -> 1989 Spring Shadow */
@@ -381,7 +428,7 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="62.42">
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="65.42">
     <div class="scene-stage">
       <!-- Chapter 1 Title Card (0.0s -> 3.6s) -->
       <div class="chapter-overlay ch-card">
@@ -433,6 +480,7 @@
           <div class="s2-plate">
             <img id="s03-s2-photo" class="s2-photo" src="assets/images/zhu_ling_family_happy_cctv.jpg" alt="朱令一家四口昔日历史合影" />
           </div>
+          <div class="photo-note s2-note">朱令一家四口昔日合影</div>
           <div class="film-tag">
             <span class="film-tag-dot"></span>
             <span>昔日合影 · 历史照片存档</span>
@@ -440,15 +488,39 @@
 
           <div class="s2-editorial">
             <div id="s03-s2-kicker" class="s2-kicker">姐妹名字的由来</div>
-            <div class="s2-names">
-              <div id="s03-glyph" class="s2-glyph-stage">
-                <span id="s03-glyph-char" class="s2-glyph-char">今</span>
-                <span id="s03-glyph-dot" class="s2-glyph-dot"></span>
-              </div>
-              <div class="s2-lines">
+            <div id="s03-s2-rule" class="s2-rule"></div>
+            <div class="s2-pair">
+              <div class="s2-col s2-col-jin">
+                <div id="s03-glyph-jin" class="s2-glyph-box">
+                  <svg class="s2-glyph-svg" viewBox="0 0 256 256" aria-label="今">
+                    <path fill="rgba(247, 242, 232, 0.94)" d="M 102 91 L 104 88 Q 130 102 137 109 Q 144 116 143 122 Q 142 128 139.5 131.5 Q 137 135 136 135 Q 132 135 129 126 Q 123 114 102 91 Z M 134 246 L 120 243 Q 139 215 179 157 L 79 157 Q 66 157 55 160 L 46 151 L 180 151 L 189 140 L 204 155 L 194 162 Q 153 218 134 246 Z M 119 10 L 138 22 L 130 28 Q 153 65 184.5 87 Q 216 109 245 114 L 245 119 Q 229 120 225 132 Q 195 116 172 94.5 Q 149 73 127 33 Q 107 66 91 84 Q 75 102 57 115.5 Q 39 129 12 143 L 10 139 Q 30 127 50.5 108 Q 71 89 88 65 Q 105 41 119 10 Z" />
+                  </svg>
+                </div>
                 <div id="s03-n1" class="s2-name-row">
                   <div class="s2-nr-lbl">姐姐 · 随父姓（大四岁）</div>
                   <div class="s2-nr-val">吴瑾 → 吴今</div>
+                </div>
+              </div>
+
+              <div id="s03-pair-sep" class="s2-pair-sep" aria-hidden="true">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none">
+                  <line x1="2" y1="12" x2="45" y2="12" stroke="rgba(240, 164, 77, 0.56)" stroke-width="1.6" />
+                  <polyline points="38,5 46,12 38,19" stroke="rgba(240, 164, 77, 0.68)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <div class="s2-col s2-col-ling">
+                <div id="s03-glyph-ling" class="s2-glyph-box">
+                  <svg class="s2-glyph-svg" viewBox="0 0 256 256" aria-label="令">
+                    <defs>
+                      <filter id="s03-dot-glow-filter" x="-40%" y="-40%" width="180%" height="180%">
+                        <feGaussianBlur stdDeviation="8" />
+                      </filter>
+                    </defs>
+                    <path fill="rgba(247, 242, 232, 0.94)" d="M 122 9 L 144 21 L 135 26 Q 155 64 183 88 Q 211 112 244 119 L 244 123 Q 227 124 223 135 Q 193 119 171.5 95.5 Q 150 72 132 31 Q 106 75 88 92.5 Q 70 110 52.5 121.5 Q 35 133 14 143 L 11 140 Q 31 129 52 111 Q 73 93 91.5 66 Q 110 39 122 9 Z M 108 83 Q 132 96 140 103.5 Q 148 111 148 117 Q 148 119 146.5 123.5 Q 145 128 140 132 Q 135 136 131 123 Q 127 111 106 86 Z M 133 206 Q 145 188 174 147 L 84 147 Q 71 147 60 150 L 51 141 L 174 141 L 187 128 L 206 148 Q 194 150 178.5 164 Q 163 178 138 208 L 135 209 Z" />
+                    <path id="s03-ling-dot-glow" fill="#ff6e52" opacity="0" filter="url(#s03-dot-glow-filter)" d="M 138 208 Q 159 219 161 226 Q 163 233 163 234 Q 163 238 161 242.5 Q 159 247 157 247 Q 154 247 149 241 Q 140 230 118.5 213.5 Q 97 197 75 186 L 76 182 Q 112 194 133 206 Z" />
+                    <path id="s03-ling-dot" fill="rgba(247, 242, 232, 0.94)" d="M 138 208 Q 159 219 161 226 Q 163 233 163 234 Q 163 238 161 242.5 Q 159 247 157 247 Q 154 247 149 241 Q 140 230 118.5 213.5 Q 97 197 75 186 L 76 182 Q 112 194 133 206 Z" />
+                  </svg>
                 </div>
                 <div id="s03-n2" class="s2-name-row">
                   <div class="s2-nr-lbl">妹妹 · 随母姓</div>
@@ -456,7 +528,9 @@
                 </div>
               </div>
             </div>
-            <div id="s03-s2-meaning" class="s2-meaning">“比‘今’多一点” —— 大家都叫她朱令</div>
+            <div id="s03-s2-meaning" class="s2-meaning">
+              <span class="s2-meaning-em">“比‘今’多一点”</span><span class="s2-meaning-rest"> —— 大家都叫她朱令</span>
+            </div>
           </div>
         </div>
 
@@ -465,6 +539,7 @@
           <div id="s03-s3-plate" class="s3-plate">
             <img id="s03-s3-photo" class="s3-photo" src="assets/images/sister_wu_jin_cctv.jpg" alt="姐姐吴今历史照片" />
           </div>
+          <div id="s03-s3-note" class="photo-note s3-note">姐姐吴今 · 北大生物系学生</div>
           <div id="s03-s3-cold" class="s3-cold-veil"></div>
           <div class="film-tag">
             <span class="film-tag-dot crimson"></span>
@@ -503,7 +578,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 62.42;
+      const D = 65.42;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -519,43 +594,49 @@
       }
       tl.fromTo(q("#s03-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
 
-      // SHOT 1 (3.15s - 19.2s)
+      // SHOT 1 (3.15s - 20.0s)
       tl.fromTo(q("#s03-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
-      tl.fromTo(q("#s03-s1-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 16.2, ease: "none" }, 3.15);
+      tl.fromTo(q("#s03-s1-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 17.0, ease: "none" }, 3.15);
       show("#s03-s1-date", 3.8, 0.55);
-      show("#s03-s1-title", 5.9, 0.6);
-      tl.to(q("#s03-s1-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 6.3);
-      show("#s03-p-dad", 8.9, 0.6);
-      show("#s03-p-mom", 13.8, 0.6);
-      tl.to(q("#s03-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 18.6);
+      show("#s03-s1-title", 5.85, 0.6);
+      tl.to(q("#s03-s1-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 6.25);
+      show("#s03-p-dad", 9.4, 0.6);
+      show("#s03-p-mom", 14.75, 0.6);
+      tl.to(q("#s03-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 19.4);
 
-      // SHOT 2 (18.7s - 39.6s)
-      tl.fromTo(q("#s03-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 18.7);
-      tl.fromTo(q("#s03-s2-photo"), { scale: 1.04, x: -12, y: 8 }, { scale: 1.16, x: 16, y: -12, duration: 21.0, ease: "none" }, 18.7);
-      show("#s03-s2-kicker", 19.3, 0.55);
-      tl.fromTo(q("#s03-glyph"), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.75, ease: "power2.out" }, 22.8);
-      show("#s03-n1", 23.5, 0.6);
-      show("#s03-n2", 31.3, 0.6);
-      // 35.7s: Glowing vermilion dot lands to evoke "令" ("比今多一点")
-      tl.fromTo(q("#s03-glyph-dot"), { opacity: 0, scale: 0.2, y: -26 }, { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: "power3.out" }, 35.65);
-      show("#s03-s2-meaning", 35.8, 0.65);
-      tl.to(q("#s03-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 39.0);
+      // SHOT 2 (19.5s - 41.55s)
+      tl.fromTo(q("#s03-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 19.5);
+      tl.fromTo(q("#s03-s2-photo"), { scale: 1.04, x: -12, y: 8 }, { scale: 1.16, x: 16, y: -12, duration: 22.2, ease: "none" }, 19.5);
+      show("#s03-s2-kicker", 20.1, 0.55);
+      tl.to(q("#s03-s2-rule"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 20.4);
+      tl.fromTo(q("#s03-glyph-jin"), { opacity: 0, scale: 0.93, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: "power2.out" }, 21.8);
+      show("#s03-n1", 24.7, 0.6);
+      tl.fromTo(q("#s03-pair-sep"), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 32.8);
+      tl.fromTo(q("#s03-glyph-ling"), { opacity: 0, scale: 0.93, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: "power2.out" }, 33.0);
+      show("#s03-n2", 33.2, 0.6);
+      // 37.35s: Highlight the real Chinese extra stroke "丶" inside "令" ("比今多一点")
+      tl.to(q("#s03-ling-dot"), { fill: "#ff6e52", duration: 0.65, ease: "power2.out" }, 37.35);
+      tl.to(q("#s03-ling-dot-glow"), { opacity: 0.85, duration: 0.75, ease: "power2.out" }, 37.35);
+      tl.to(q("#s03-glyph-ling"), { scale: 1.04, duration: 0.75, ease: "power2.out" }, 37.35);
+      tl.to(q("#s03-glyph-jin"), { opacity: 0.72, duration: 0.65, ease: "power2.out" }, 37.35);
+      show("#s03-s2-meaning", 37.5, 0.65);
+      tl.to(q("#s03-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 40.95);
 
-      // SHOT 3 (39.1s - 62.42s)
-      tl.fromTo(q("#s03-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 39.1);
-      tl.fromTo(q("#s03-s3-photo"), { scale: 1.54, x: 6, y: 2 }, { scale: 1.66, x: -8, y: -4, duration: 23.4, ease: "none" }, 39.1);
-      show("#s03-s3-kicker", 39.6, 0.55);
-      show("#s03-s3-title", 40.3, 0.6);
-      tl.to(q("#s03-s3-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 40.8);
-      show("#s03-s3-i1", 44.7, 0.6);
-      show("#s03-s3-i2", 52.6, 0.6);
+      // SHOT 3 (41.05s - 65.42s)
+      tl.fromTo(q("#s03-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 41.05);
+      tl.fromTo(q("#s03-s3-photo"), { scale: 1.54, x: 6, y: 2 }, { scale: 1.66, x: -8, y: -4, duration: 24.4, ease: "none" }, 41.05);
+      show("#s03-s3-kicker", 41.65, 0.55);
+      show("#s03-s3-title", 42.3, 0.6);
+      tl.to(q("#s03-s3-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 42.8);
+      show("#s03-s3-i1", 47.4, 0.6);
+      show("#s03-s3-i2", 55.55, 0.6);
 
-      // 56.8s: Focus-Pull Cold Shift ("可就在 1989 年春天，这个令人羡慕的家遭遇了第一次重创")
-      tl.to([q("#s03-s3-ed"), q("#s03-s3-plate")], { opacity: 0.12, duration: 0.75, ease: "power2.inOut" }, 56.5);
-      tl.to(q("#s03-s3-photo"), { filter: "blur(7px) saturate(0.25) brightness(0.35)", duration: 1.1, ease: "power2.inOut" }, 56.65);
-      tl.to(q("#s03-s3-cold"), { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 56.65);
-      tl.fromTo(q("#s03-s3-turn"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 57.1);
-      tl.fromTo(q("#s03-s3-turn"), { scale: 0.96 }, { scale: 1.03, duration: 5.2, ease: "none" }, 57.1);
+      // 59.07s: Focus-Pull Cold Shift ("可就在 1989 年春天，这个令人羡慕的家遭遇了第一次重创")
+      tl.to([q("#s03-s3-ed"), q("#s03-s3-plate"), q("#s03-s3-note")], { opacity: 0.12, duration: 0.75, ease: "power2.inOut" }, 58.85);
+      tl.to(q("#s03-s3-photo"), { filter: "blur(7px) saturate(0.25) brightness(0.35)", duration: 1.1, ease: "power2.inOut" }, 59.0);
+      tl.to(q("#s03-s3-cold"), { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 59.0);
+      tl.fromTo(q("#s03-s3-turn"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 59.35);
+      tl.fromTo(q("#s03-s3-turn"), { scale: 0.96 }, { scale: 1.03, duration: 5.8, ease: "none" }, 59.35);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

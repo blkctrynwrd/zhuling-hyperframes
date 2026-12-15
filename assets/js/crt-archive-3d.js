@@ -1985,69 +1985,977 @@
   }
 
   // =========================================================================
-  // SCENE 9: Four Illuminated 3D Mirrors in Dark Gallery (S26 Epilogue)
+  // SCENE 9: Cinematic 3D Dark Obsidian Mirror Gallery (S26 Epilogue)
+  // One-take architectural camera choreography across 4 suspended monolith mirrors:
+  //   0.0 - 11.2s : Atmospheric dark-gallery approach; 4 monoliths emerge from mist
+  //  11.2 - 15.6s : Sequential overhead volumetric spotlights ignite all 4 mirrors
+  //  15.6 - 23.6s : Arc push-in to Mirror 1 (Lab Dual-Lock, mirror-left / text-right)
+  //  23.6 - 30.3s : Smooth gallery sweep to Mirror 2 (Clinical Corridor, mirror-right / text-left)
+  //  30.3 - 39.6s : Sweep to Mirror 3 (Dorm 114 Doorway + 9-Day dissolving dust, mirror-left)
+  //  39.6 - 48.9s : Center confrontation with Mirror 4 (Screen Reflection) -> pass-through dawn glow
   // =========================================================================
-  function buildFourMirrors() {
+  function buildFourMirrors(opts = {}, requestRedraw = null) {
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x06080c, 0.035);
-    const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 100);
+    scene.fog = new THREE.FogExp2(0x05080e, 0.029);
+    const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 120);
 
-    scene.add(new THREE.AmbientLight(0x283244, 1.6));
-    const key = new THREE.DirectionalLight(0xffe6c4, 2.0);
-    key.position.set(0, 8, 8);
-    scene.add(key);
+    const ts = Object.assign(
+      {
+        unfold: 6.87,
+        revealAll: 11.27,
+        m1: 15.6,
+        m1Lock: 17.96,
+        m2: 23.84,
+        m2Gate: 25.84,
+        m3: 30.5,
+        m3Nine: 32.42,
+        m3Lost: 36.74,
+        m4: 39.87,
+        m4Calm: 45.42,
+        passEnd: 49.2,
+      },
+      opts.ts || {}
+    );
 
-    const floor = new THREE.GridHelper(48, 48, 0x2a3648, 0x111720);
-    floor.position.set(0, -2.1, 0);
-    scene.add(floor);
+    const lerp = (a, b, u) => a + (b - a) * u;
+    const smoothstep = (e0, e1, x) => {
+      const u = clamp((x - e0) / Math.max(0.0001, e1 - e0), 0, 1);
+      return u * u * (3 - 2 * u);
+    };
+    const smootherstep = (e0, e1, x) => {
+      const u = clamp((x - e0) / Math.max(0.0001, e1 - e0), 0, 1);
+      return u * u * u * (u * (u * 6 - 15) + 10);
+    };
 
-    const titles = [
-      ["镜一 · 监管", "高校危化品双人双锁", "#c84b31"],
-      ["镜二 · 临床", "罕见中毒跨院排查机制", "#3a84cc"],
-      ["镜三 · 刑侦", "案发现场黄金保护", "#e2872c"],
-      ["镜四 · 舆论", "守住理性与程序正义", "#42e888"],
+    // Restrained dark-gallery museum lighting
+    const ambLight = new THREE.AmbientLight(0x233044, 1.35);
+    scene.add(ambLight);
+
+    const rimKey = new THREE.DirectionalLight(0xd9e8ff, 1.15);
+    rimKey.position.set(0, 11, 10);
+    scene.add(rimKey);
+
+    const backRim = new THREE.DirectionalLight(0x7aa4d6, 0.65);
+    backRim.position.set(-6, 6, -12);
+    scene.add(backRim);
+
+    const FLOOR_Y = -1.92;
+    const MIRROR_Y = 0.68;
+    const GLASS_W = 3.1;
+    const GLASS_H = 4.35;
+    const GLASS_ASPECT = GLASS_W / GLASS_H;
+
+    // 1. Subtle Atmospheric Horizon Mist Backdrop
+    const bgC = document.createElement("canvas");
+    bgC.width = 512;
+    bgC.height = 256;
+    const bgCtx = bgC.getContext("2d");
+    const bgGrad = bgCtx.createRadialGradient(256, 170, 12, 256, 170, 260);
+    bgGrad.addColorStop(0, "rgba(38, 56, 82, 0.34)");
+    bgGrad.addColorStop(0.55, "rgba(14, 22, 34, 0.16)");
+    bgGrad.addColorStop(1, "rgba(5, 8, 14, 0)");
+    bgCtx.fillStyle = bgGrad;
+    bgCtx.fillRect(0, 0, 512, 256);
+    const bgTex = new THREE.CanvasTexture(bgC);
+    const horizonPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(58, 24),
+      new THREE.MeshBasicMaterial({ map: bgTex, transparent: true, opacity: 0.9, depthWrite: false })
+    );
+    horizonPlane.position.set(0, 3.2, -16.5);
+    scene.add(horizonPlane);
+
+    // 2. Dark Honed Slate Gallery Floor (deep matte-satin charcoal, zero harsh specular band)
+    const floorC = document.createElement("canvas");
+    floorC.width = 512;
+    floorC.height = 512;
+    const fCtx = floorC.getContext("2d");
+    fCtx.fillStyle = "#06090e";
+    fCtx.fillRect(0, 0, 512, 512);
+    const randFloor = mulberry32(2609);
+    for (let i = 0; i < 360; i++) {
+      const fx = randFloor() * 512;
+      const fy = randFloor() * 512;
+      const fr = 14 + randFloor() * 54;
+      const g = fCtx.createRadialGradient(fx, fy, 1, fx, fy, fr);
+      const v = 10 + Math.floor(randFloor() * 10);
+      g.addColorStop(0, `rgba(${v},${v + 4},${v + 9},0.10)`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      fCtx.fillStyle = g;
+      fCtx.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
+    }
+    fCtx.strokeStyle = "rgba(120, 148, 184, 0.04)";
+    fCtx.lineWidth = 1;
+    for (let k = 0; k <= 512; k += 128) {
+      fCtx.beginPath();
+      fCtx.moveTo(k, 0);
+      fCtx.lineTo(k, 512);
+      fCtx.stroke();
+      fCtx.beginPath();
+      fCtx.moveTo(0, k);
+      fCtx.lineTo(512, k);
+      fCtx.stroke();
+    }
+    const floorTex = new THREE.CanvasTexture(floorC);
+    floorTex.wrapS = THREE.RepeatWrapping;
+    floorTex.wrapT = THREE.RepeatWrapping;
+    floorTex.repeat.set(10, 10);
+
+    const floorMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(96, 80),
+      new THREE.MeshStandardMaterial({
+        map: floorTex,
+        color: 0x0b1018,
+        roughness: 0.72,
+        metalness: 0.14,
+      })
+    );
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.set(0, FLOOR_Y, 1.5);
+    scene.add(floorMesh);
+
+    // Subtle dark architectural ceiling beam far overhead (anchors the suspension cables)
+    const beamMat = new THREE.MeshStandardMaterial({ color: 0x090d14, roughness: 0.7, metalness: 0.45 });
+    const ceilingArch = new THREE.Mesh(new THREE.BoxGeometry(32, 0.28, 0.45), beamMat);
+    ceilingArch.position.set(0, 6.2, -0.35);
+    scene.add(ceilingArch);
+
+    // 3. Shared Procedural Textures: Volumetric Cone Shaft, Specular Glass Sheen, Floor Light Pool, Vignette Mask
+    function makeBeamTexture() {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 512;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 0, 512);
+      g.addColorStop(0.0, "rgba(255, 248, 236, 0.0)");
+      g.addColorStop(0.12, "rgba(255, 245, 228, 0.52)");
+      g.addColorStop(0.58, "rgba(220, 232, 248, 0.18)");
+      g.addColorStop(1.0, "rgba(200, 220, 245, 0.0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 512);
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = THREE.RepeatWrapping;
+      return t;
+    }
+
+    function makeGlassSheenTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, 512, 512);
+      // Primary crisp diagonal specular reflection band
+      const g1 = ctx.createLinearGradient(0, 0, 512, 512);
+      g1.addColorStop(0.0, "rgba(255,255,255,0)");
+      g1.addColorStop(0.28, "rgba(218,234,255,0.03)");
+      g1.addColorStop(0.42, "rgba(242,248,255,0.22)");
+      g1.addColorStop(0.47, "rgba(255,252,245,0.34)");
+      g1.addColorStop(0.52, "rgba(220,236,255,0.09)");
+      g1.addColorStop(0.68, "rgba(255,255,255,0)");
+      g1.addColorStop(0.8, "rgba(235,244,255,0.11)");
+      g1.addColorStop(0.86, "rgba(255,255,255,0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, 512, 512);
+      // Fine top-edge bevel reflection
+      const gTop = ctx.createLinearGradient(0, 0, 0, 90);
+      gTop.addColorStop(0, "rgba(245,248,255,0.26)");
+      gTop.addColorStop(1, "rgba(245,248,255,0)");
+      ctx.fillStyle = gTop;
+      ctx.fillRect(0, 0, 512, 90);
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = THREE.ClampToEdgeWrapping;
+      t.wrapT = THREE.ClampToEdgeWrapping;
+      return t;
+    }
+
+    function makeVignetteOverlayTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext("2d");
+      const rg = ctx.createRadialGradient(256, 232, 95, 256, 256, 330);
+      rg.addColorStop(0.0, "rgba(6, 9, 14, 0.0)");
+      rg.addColorStop(0.68, "rgba(6, 9, 14, 0.14)");
+      rg.addColorStop(0.92, "rgba(4, 7, 12, 0.62)");
+      rg.addColorStop(1.0, "rgba(3, 5, 10, 0.88)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, 512, 512);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function makeFloorPoolTexture(rgbStr) {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 124);
+      g.addColorStop(0, `rgba(${rgbStr}, 0.42)`);
+      g.addColorStop(0.45, `rgba(${rgbStr}, 0.14)`);
+      g.addColorStop(1, `rgba(${rgbStr}, 0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function makeReflAlphaTexture() {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, 256, 256);
+      // Softly feather edges horizontally and fade cleanly forward away from the mirror base
+      const gx = ctx.createLinearGradient(0, 0, 256, 0);
+      gx.addColorStop(0.0, "rgba(0,0,0,1)");
+      gx.addColorStop(0.16, "rgba(0,0,0,0)");
+      gx.addColorStop(0.84, "rgba(0,0,0,0)");
+      gx.addColorStop(1.0, "rgba(0,0,0,1)");
+
+      const gy = ctx.createLinearGradient(0, 0, 0, 256);
+      gy.addColorStop(0.0, "rgba(255,255,255,0.0)");
+      gy.addColorStop(0.32, "rgba(255,255,255,0.22)");
+      gy.addColorStop(0.76, "rgba(255,255,255,0.68)");
+      gy.addColorStop(0.94, "rgba(255,255,255,0.85)");
+      gy.addColorStop(1.0, "rgba(255,255,255,0.0)");
+      ctx.fillStyle = gy;
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillStyle = gx;
+      ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const beamTex = makeBeamTexture();
+    const sheenTexBase = makeGlassSheenTexture();
+    const vignetteTex = makeVignetteOverlayTexture();
+    const reflAlphaTex = makeReflAlphaTexture();
+
+    // 4. Mirror Specifications (Wider Architectural Arc for Clean Solo Isolation)
+    const R_ARC = 18.4;
+    const ARC_CENTER_Z = 16.9;
+    const ANGLES = [-0.465, -0.155, 0.155, 0.465];
+    const SPECS = [
+      {
+        idx: 0,
+        src: (opts.images && opts.images[0]) || "assets/images/s05b_fume_hood_lab.jpg",
+        imgEl: opts.imgEls && opts.imgEls[0],
+        focusU: 0.64,
+        focusV: 0.5,
+        accentHex: 0xd96144,
+        lightHex: 0xf4a872,
+        poolRgb: "217, 114, 76",
+        sideSign: 1, // mirror left, text right
+      },
+      {
+        idx: 1,
+        src: (opts.images && opts.images[1]) || "assets/images/s08_pumch_corridor_1995.jpg",
+        imgEl: opts.imgEls && opts.imgEls[1],
+        focusU: 0.44,
+        focusV: 0.5,
+        accentHex: 0x5ea8e8,
+        lightHex: 0xaad4ff,
+        poolRgb: "94, 168, 232",
+        sideSign: -1, // mirror right, text left
+      },
+      {
+        idx: 2,
+        src: (opts.images && opts.images[2]) || "assets/images/s12_dorm114_corridor.jpg",
+        imgEl: opts.imgEls && opts.imgEls[2],
+        focusU: 0.36,
+        focusV: 0.52,
+        accentHex: 0xe2873c,
+        lightHex: 0xf5b97a,
+        poolRgb: "226, 135, 60",
+        sideSign: 1, // mirror left, text right
+      },
+      {
+        idx: 3,
+        src: (opts.images && opts.images[3]) || "assets/images/s16_bbs_night_2005.jpg",
+        imgEl: opts.imgEls && opts.imgEls[3],
+        focusU: 0.66,
+        focusV: 0.48,
+        accentHex: 0xf0c278,
+        lightHex: 0xffe4b8,
+        poolRgb: "240, 194, 120",
+        sideSign: 0, // centered confrontation
+      },
     ];
 
-    const mirrors = [];
-    titles.forEach(([h, s, col], i) => {
-      const x = -5.4 + i * 3.6;
-      const g = new THREE.Group();
-      g.position.set(x, 0.25, -1.5 + Math.abs(i - 1.5) * 0.65);
-      g.rotation.y = (1.5 - i) * 0.18;
+    // Helper: create cover-cropped THREE.Texture from DOM <img> or URL
+    function createMirrorTexture(spec) {
+      const fallbackC = document.createElement("canvas");
+      fallbackC.width = 64;
+      fallbackC.height = 64;
+      const fc = fallbackC.getContext("2d");
+      fc.fillStyle = "#0e1520";
+      fc.fillRect(0, 0, 64, 64);
 
-      const slab = new THREE.Mesh(
-        new THREE.BoxGeometry(2.85, 4.1, 0.14),
-        new THREE.MeshStandardMaterial({
-          color: 0x16202e,
-          roughness: 0.22,
-          metalness: 0.72,
-          transparent: true,
-          opacity: 0.88,
-        })
-      );
+      const tex = new THREE.Texture(fallbackC);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      const cropState = { rx: 1, ry: 1, ox: 0, oy: 0, ready: false };
+
+      function applyImg(img) {
+        if (!img || !img.naturalWidth || !img.naturalHeight) return;
+        tex.image = img;
+        const imgAspect = img.naturalWidth / img.naturalHeight;
+        if (imgAspect > GLASS_ASPECT) {
+          cropState.rx = GLASS_ASPECT / imgAspect;
+          cropState.ry = 1;
+          cropState.ox = clamp((1 - cropState.rx) * spec.focusU, 0, 1 - cropState.rx);
+          cropState.oy = 0;
+        } else {
+          cropState.rx = 1;
+          cropState.ry = imgAspect / GLASS_ASPECT;
+          cropState.ox = 0;
+          cropState.oy = clamp((1 - cropState.ry) * spec.focusV, 0, 1 - cropState.ry);
+        }
+        tex.repeat.set(cropState.rx, cropState.ry);
+        tex.offset.set(cropState.ox, cropState.oy);
+        cropState.ready = true;
+        tex.needsUpdate = true;
+        if (typeof requestRedraw === "function") requestRedraw();
+      }
+
+      if (spec.imgEl) {
+        if (spec.imgEl.complete && spec.imgEl.naturalWidth > 0) {
+          applyImg(spec.imgEl);
+        } else {
+          spec.imgEl.addEventListener("load", () => applyImg(spec.imgEl), { once: true });
+        }
+      } else {
+        const img = new Image();
+        img.onload = () => applyImg(img);
+        img.src = spec.src;
+      }
+
+      return { tex, cropState };
+    }
+
+    const mirrors = [];
+
+    SPECS.forEach((spec, i) => {
+      const ang = ANGLES[i];
+      const mx = Math.sin(ang) * R_ARC;
+      const mz = ARC_CENTER_Z - Math.cos(ang) * R_ARC;
+      const rotY = -ang; // face inward toward gallery center
+      const normal = new THREE.Vector3(Math.sin(rotY), 0, Math.cos(rotY)).normalize();
+      const right = new THREE.Vector3(Math.cos(rotY), 0, -Math.sin(rotY)).normalize();
+
+      const g = new THREE.Group();
+      g.position.set(mx, MIRROR_Y, mz);
+      g.rotation.y = rotY;
+      scene.add(g);
+
+      // 4A. Obsidian Monolith Body & Brushed Gunmetal Recessed Frame
+      const slabMat = new THREE.MeshStandardMaterial({
+        color: 0x0b1018,
+        roughness: 0.32,
+        metalness: 0.78,
+      });
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(GLASS_W + 0.22, GLASS_H + 0.22, 0.22), slabMat);
       g.add(slab);
 
-      const frame = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(2.92, 4.18, 0.18)),
-        new THREE.LineBasicMaterial({ color: col })
-      );
-      g.add(frame);
+      // Slim dark-steel outer bezel rails (4 crisp architectural bars around glass)
+      const bezelMat = new THREE.MeshStandardMaterial({
+        color: 0x263142,
+        roughness: 0.28,
+        metalness: 0.88,
+      });
+      const bThick = 0.055;
+      const bDepth = 0.26;
+      const topBar = new THREE.Mesh(new THREE.BoxGeometry(GLASS_W + 0.24, bThick, bDepth), bezelMat);
+      topBar.position.set(0, GLASS_H / 2 + 0.095, 0.01);
+      g.add(topBar);
+      const botBar = topBar.clone();
+      botBar.position.y = -(GLASS_H / 2 + 0.095);
+      g.add(botBar);
+      const leftBar = new THREE.Mesh(new THREE.BoxGeometry(bThick, GLASS_H + 0.24, bDepth), bezelMat);
+      leftBar.position.set(-(GLASS_W / 2 + 0.095), 0, 0.01);
+      g.add(leftBar);
+      const rightBar = leftBar.clone();
+      rightBar.position.x = GLASS_W / 2 + 0.095;
+      g.add(rightBar);
 
-      const label = makeLabelPlane(h, s, col, 2.6, 0.98);
-      label.position.set(0, 0.2, 0.12);
-      g.add(label);
+      // Hairline luminous inner trim (illuminates softly only when this mirror is active)
+      const trimMat = new THREE.LineBasicMaterial({
+        color: spec.accentHex,
+        transparent: true,
+        opacity: 0.18,
+      });
+      const trimPts = [
+        new THREE.Vector3(-GLASS_W / 2 - 0.015, -GLASS_H / 2 - 0.015, 0.132),
+        new THREE.Vector3(GLASS_W / 2 + 0.015, -GLASS_H / 2 - 0.015, 0.132),
+        new THREE.Vector3(GLASS_W / 2 + 0.015, GLASS_H / 2 + 0.015, 0.132),
+        new THREE.Vector3(-GLASS_W / 2 - 0.015, GLASS_H / 2 + 0.015, 0.132),
+        new THREE.Vector3(-GLASS_W / 2 - 0.015, -GLASS_H / 2 - 0.015, 0.132),
+      ];
+      const trimLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(trimPts), trimMat);
+      g.add(trimLine);
 
-      scene.add(g);
-      mirrors.push(g);
+      // Twin fine steel suspension cables hanging from above ("悬在社会头顶的四面镜子")
+      const cableMat = new THREE.MeshStandardMaterial({ color: 0x3b485c, roughness: 0.4, metalness: 0.85 });
+      const cableGeo = new THREE.CylinderGeometry(0.011, 0.011, 5.2, 8);
+      for (const sx of [-GLASS_W * 0.36, GLASS_W * 0.36]) {
+        const cable = new THREE.Mesh(cableGeo, cableMat);
+        cable.position.set(sx, GLASS_H / 2 + 2.65, 0);
+        g.add(cable);
+      }
+
+      // 4B. Recessed Photographic Mirror Plane (real film still inside glass)
+      const { tex: photoTex, cropState } = createMirrorTexture(spec);
+      const photoMat = new THREE.MeshBasicMaterial({
+        map: photoTex,
+        color: new THREE.Color(0x8899aa),
+        transparent: true,
+        opacity: 0.96,
+      });
+      const photoPlane = new THREE.Mesh(new THREE.PlaneGeometry(GLASS_W, GLASS_H), photoMat);
+      photoPlane.position.set(0, 0, 0.114);
+      g.add(photoPlane);
+
+      // Subtle inner-edge vignette shading so image sits deeply inside the glass frame
+      const vigMat = new THREE.MeshBasicMaterial({
+        map: vignetteTex,
+        transparent: true,
+        opacity: 0.92,
+        depthWrite: false,
+      });
+      const vigPlane = new THREE.Mesh(new THREE.PlaneGeometry(GLASS_W, GLASS_H), vigMat);
+      vigPlane.position.set(0, 0, 0.118);
+      g.add(vigPlane);
+
+      // Animated diagonal optical glass sheen layer (independent texture clone for per-mirror glint)
+      const sheenTex = sheenTexBase.clone();
+      sheenTex.needsUpdate = true;
+      const sheenMat = new THREE.MeshBasicMaterial({
+        map: sheenTex,
+        color: 0xdceeff,
+        transparent: true,
+        opacity: 0.24,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const sheenPlane = new THREE.Mesh(new THREE.PlaneGeometry(GLASS_W, GLASS_H), sheenMat);
+      sheenPlane.position.set(0, 0, 0.123);
+      g.add(sheenPlane);
+
+      // 4C. Subtle Volumetric Overhead Spotlight Cone + Local Point Light + Floor Glow Pool
+      const coneMat = new THREE.MeshBasicMaterial({
+        map: beamTex,
+        color: spec.lightHex,
+        transparent: true,
+        opacity: 0.04,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(2.55, 8.2, 28, 1, true), coneMat);
+      cone.position.set(mx + normal.x * 0.45, 2.25, mz + normal.z * 0.45);
+      scene.add(cone);
+
+      const spotPt = new THREE.PointLight(spec.lightHex, 2.0, 11.5);
+      spotPt.position.set(mx + normal.x * 2.1, 3.35, mz + normal.z * 2.1);
+      scene.add(spotPt);
+
+      const poolMat = new THREE.MeshBasicMaterial({
+        map: makeFloorPoolTexture(spec.poolRgb),
+        transparent: true,
+        opacity: 0.16,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const poolMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 5.2), poolMat);
+      poolMesh.rotation.x = -Math.PI / 2;
+      poolMesh.position.set(mx + normal.x * 0.85, FLOOR_Y + 0.012, mz + normal.z * 0.85);
+      scene.add(poolMesh);
+
+      // 4D. Soft Feathered Floor Reflection (inverted photo reflection fading smoothly across honed stone floor)
+      const reflMat = new THREE.MeshBasicMaterial({
+        map: photoTex,
+        alphaMap: reflAlphaTex,
+        color: new THREE.Color(0x46586e),
+        transparent: true,
+        opacity: 0.14,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const reflPlane = new THREE.Mesh(new THREE.PlaneGeometry(GLASS_W * 1.0, GLASS_H * 0.64), reflMat);
+      reflPlane.rotation.order = "YXZ";
+      reflPlane.rotation.set(-Math.PI / 2, rotY, 0);
+      reflPlane.scale.set(1, -1, 1);
+      reflPlane.position.set(mx + normal.x * 1.48, FLOOR_Y + 0.01, mz + normal.z * 1.48);
+      scene.add(reflPlane);
+
+      // 4E. Unique Diegetic Subtle 3D Symbolic Accents per Mirror (zero noisy sci-fi HUD!)
+      const fx = {};
+
+      if (i === 0) {
+        // Mirror 1: Twin brushed-brass horizontal dual-lock bars + twin interlocking rings ("双人双锁")
+        const lockBarMat = new THREE.MeshStandardMaterial({
+          color: 0xe6a856,
+          emissive: 0x7c3618,
+          emissiveIntensity: 0.55,
+          roughness: 0.25,
+          metalness: 0.88,
+          transparent: true,
+          opacity: 0,
+        });
+        const lockLeft = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.055, 0.04), lockBarMat);
+        const lockRight = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.055, 0.04), lockBarMat);
+        lockLeft.position.set(-1.12, -GLASS_H / 2 + 0.56, 0.145);
+        lockRight.position.set(1.12, -GLASS_H / 2 + 0.56, 0.145);
+        g.add(lockLeft, lockRight);
+
+        const claspMat = new THREE.MeshBasicMaterial({
+          color: 0xffd088,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const claspRingL = new THREE.Mesh(new THREE.RingGeometry(0.115, 0.175, 32), claspMat);
+        const claspRingR = new THREE.Mesh(new THREE.RingGeometry(0.115, 0.175, 32), claspMat);
+        claspRingL.position.set(-0.085, -GLASS_H / 2 + 0.56, 0.148);
+        claspRingR.position.set(0.085, -GLASS_H / 2 + 0.56, 0.148);
+        g.add(claspRingL, claspRingR);
+        fx.lockLeft = lockLeft;
+        fx.lockRight = lockRight;
+        fx.lockBarMat = lockBarMat;
+        fx.claspRingL = claspRingL;
+        fx.claspRingR = claspRingR;
+        fx.claspMat = claspMat;
+      }
+
+      if (i === 1) {
+        // Mirror 2: Subtle clinical ECG wave across lower glass + brief crimson blockage line parting open
+        const ecgPts = [];
+        const N_ECG = 96;
+        for (let k = 0; k < N_ECG; k++) {
+          const u = k / (N_ECG - 1);
+          const x = (u - 0.5) * (GLASS_W * 0.84);
+          let y = 0;
+          const phase = (u * 3.0) % 1;
+          if (phase > 0.42 && phase < 0.46) y = 0.07;
+          else if (phase >= 0.46 && phase < 0.49) y = -0.09;
+          else if (phase >= 0.49 && phase < 0.53) y = 0.34;
+          else if (phase >= 0.53 && phase < 0.57) y = -0.16;
+          else if (phase >= 0.62 && phase < 0.72) y = 0.08 * Math.sin(((phase - 0.62) / 0.1) * Math.PI);
+          ecgPts.push(new THREE.Vector3(x, -GLASS_H / 2 + 0.62 + y, 0.142));
+        }
+        const ecgGeo = new THREE.BufferGeometry().setFromPoints(ecgPts);
+        const ecgMat = new THREE.LineBasicMaterial({
+          color: 0x7ac4ff,
+          transparent: true,
+          opacity: 0,
+        });
+        const ecgLine = new THREE.Line(ecgGeo, ecgMat);
+        g.add(ecgLine);
+
+        const gateMat = new THREE.MeshBasicMaterial({
+          color: 0xd9533a,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const gateL = new THREE.Mesh(new THREE.PlaneGeometry(GLASS_W * 0.45, 0.032), gateMat);
+        const gateR = new THREE.Mesh(new THREE.PlaneGeometry(GLASS_W * 0.45, 0.032), gateMat);
+        gateL.position.set(-GLASS_W * 0.225, -GLASS_H / 2 + 0.62, 0.148);
+        gateR.position.set(GLASS_W * 0.225, -GLASS_H / 2 + 0.62, 0.148);
+        g.add(gateL, gateR);
+        fx.ecgGeo = ecgGeo;
+        fx.ecgMat = ecgMat;
+        fx.N_ECG = N_ECG;
+        fx.gateL = gateL;
+        fx.gateR = gateR;
+        fx.gateMat = gateMat;
+      }
+
+      if (i === 2) {
+        // Mirror 3: 9 subtle day-tick hairlines along lower edge + drifting evidence dust particles dissolving away
+        const ticks = [];
+        for (let d = 0; d < 9; d++) {
+          const tx = -1.12 + d * 0.28;
+          const tMat = new THREE.MeshBasicMaterial({
+            color: 0xf0a44d,
+            transparent: true,
+            opacity: 0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          const tick = new THREE.Mesh(new THREE.PlaneGeometry(0.028, 0.22), tMat);
+          tick.position.set(tx, -GLASS_H / 2 + 0.42, 0.142);
+          g.add(tick);
+          ticks.push({ mesh: tick, mat: tMat, idx: d });
+        }
+
+        const randEv = mulberry32(1149);
+        const EV_COUNT = 85;
+        const evPos = new Float32Array(EV_COUNT * 3);
+        const evBase = [];
+        for (let p = 0; p < EV_COUNT; p++) {
+          const bx = (randEv() - 0.5) * (GLASS_W * 0.85);
+          const by = -GLASS_H * 0.42 + randEv() * (GLASS_H * 0.72);
+          const bz = 0.15 + randEv() * 0.12;
+          evBase.push([bx, by, bz, (randEv() - 0.5) * 1.4, 0.45 + randEv() * 1.1, 0.5 + randEv() * 1.6, randEv()]);
+          evPos[p * 3] = bx;
+          evPos[p * 3 + 1] = by;
+          evPos[p * 3 + 2] = bz;
+        }
+        const evGeo = new THREE.BufferGeometry();
+        evGeo.setAttribute("position", new THREE.BufferAttribute(evPos, 3));
+        const evMat = new THREE.PointsMaterial({
+          map: makeGlowSpriteTex("#f0a44d"),
+          color: 0xf5be7e,
+          size: 0.11,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const evPts = new THREE.Points(evGeo, evMat);
+        g.add(evPts);
+
+        fx.ticks = ticks;
+        fx.evGeo = evGeo;
+        fx.evBase = evBase;
+        fx.evMat = evMat;
+      }
+
+      if (i === 3) {
+        // Mirror 4: Restrained warm amber dawn glow (softly illuminates mirror heart without blowing out text)
+        const haloC = document.createElement("canvas");
+        haloC.width = 512;
+        haloC.height = 512;
+        const hCtx = haloC.getContext("2d");
+        const hg = hCtx.createRadialGradient(256, 256, 12, 256, 256, 248);
+        hg.addColorStop(0.0, "rgba(245, 198, 124, 0.58)");
+        hg.addColorStop(0.42, "rgba(196, 138, 72, 0.24)");
+        hg.addColorStop(0.75, "rgba(82, 56, 30, 0.08)");
+        hg.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+        hCtx.fillStyle = hg;
+        hCtx.fillRect(0, 0, 512, 512);
+        const haloMat = new THREE.MeshBasicMaterial({
+          map: new THREE.CanvasTexture(haloC),
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const haloPlane = new THREE.Mesh(new THREE.PlaneGeometry(GLASS_W * 1.05, GLASS_H * 0.9), haloMat);
+        haloPlane.position.set(0, 0.02, 0.138);
+        g.add(haloPlane);
+        fx.haloMat = haloMat;
+        fx.haloPlane = haloPlane;
+      }
+
+      mirrors.push({
+        spec,
+        group: g,
+        basePos: new THREE.Vector3(mx, MIRROR_Y, mz),
+        pos: new THREE.Vector3(mx, MIRROR_Y, mz),
+        normal,
+        right,
+        rotY,
+        photoTex,
+        cropState,
+        photoMat,
+        trimMat,
+        sheenTex,
+        sheenMat,
+        cone,
+        coneMat,
+        spotPt,
+        poolMesh,
+        poolMat,
+        reflPlane,
+        reflMat,
+        fx,
+      });
     });
 
-    return function render(t, dur) {
-      const p = clamp(t / Math.max(1, dur), 0, 1);
-      camera.position.set(-4.2 + p * 8.4, 0.75 + Math.sin(p * Math.PI) * 0.35, 9.2 - Math.sin(p * Math.PI) * 1.4);
-      camera.lookAt(-1.2 + p * 2.4, 0.25, -1.2);
+    // 5. Floating Gallery Dust Motes (260 deterministic particles catching overhead spotlights)
+    const randDust = mulberry32(2626);
+    const DUST_COUNT = 260;
+    const dustPos = new Float32Array(DUST_COUNT * 3);
+    const dustBase = [];
+    for (let i = 0; i < DUST_COUNT; i++) {
+      const bx = (randDust() - 0.5) * 24;
+      const by = FLOOR_Y + 0.25 + randDust() * 7.6;
+      const bz = -3.8 + randDust() * 17.5;
+      const ph = randDust() * Math.PI * 2;
+      const spd = 0.09 + randDust() * 0.14;
+      dustBase.push([bx, by, bz, ph, spd]);
+      dustPos[i * 3] = bx;
+      dustPos[i * 3 + 1] = by;
+      dustPos[i * 3 + 2] = bz;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+    const dustMat = new THREE.PointsMaterial({
+      map: makeGlowSpriteTex("#ffe4b8"),
+      color: 0xe8d9be,
+      size: 0.085,
+      transparent: true,
+      opacity: 0.42,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const dustPoints = new THREE.Points(dustGeo, dustMat);
+    scene.add(dustPoints);
+
+    // Helper: compute exact hero camera pose for Mirror i (anchored to mirror's active forward depth)
+    function heroPose(idx, dist, sideShift, camDy, lookDy, fwdAdvance = 1.25) {
+      const m = mirrors[idx];
+      const activeCenter = m.basePos.clone().addScaledVector(m.normal, fwdAdvance);
+      const look = activeCenter
+        .clone()
+        .addScaledVector(m.right, sideShift)
+        .add(new THREE.Vector3(0, lookDy, 0));
+      const pos = activeCenter
+        .clone()
+        .addScaledVector(m.normal, dist)
+        .addScaledVector(m.right, sideShift * 0.96)
+        .add(new THREE.Vector3(0, camDy, 0));
+      return { pos, look };
+    }
+
+    // Keyframed continuous one-take camera path (generous margins in wide shot, clean isolation on every solo mirror)
+    function evalCamera(t) {
+      // Pose A: Opening high wide establishing shot (0s -> 6.87s) — all 4 monoliths framed with generous side margins
+      const p0 = { pos: new THREE.Vector3(0, 2.55, 20.6), look: new THREE.Vector3(0, 0.62, -0.6) };
+      // Pose B: Mid approach as files unfold (6.87s -> 11.27s)
+      const p1 = { pos: new THREE.Vector3(0, 1.55, 18.0), look: new THREE.Vector3(0, 0.68, -0.7) };
+      // Pose C: Grand illuminated 4-mirror gallery wide (11.27s -> 15.1s) — zero edge clipping
+      const p2 = { pos: new THREE.Vector3(-0.35, 1.25, 17.1), look: new THREE.Vector3(-0.2, 0.7, -0.7) };
+
+      // Mirror 1 Hero (Mirror Left, Text Right) — active monolith glides forward +1.25 into spotlight
+      const m1Start = heroPose(0, 8.7, 2.02, 0.2, -0.26, 1.25);
+      const m1End = heroPose(0, 7.65, 1.86, 0.06, -0.22, 1.25);
+
+      // Mirror 2 Hero (Mirror Right, Text Left)
+      const m2Start = heroPose(1, 8.65, -2.02, 0.18, -0.26, 1.25);
+      const m2End = heroPose(1, 7.62, -1.86, 0.05, -0.22, 1.25);
+
+      // Mirror 3 Hero (Mirror Left, Text Right)
+      const m3Start = heroPose(2, 8.7, 2.02, 0.2, -0.26, 1.25);
+      const m3End = heroPose(2, 7.6, 1.84, 0.05, -0.22, 1.25);
+
+      // Mirror 4 Hero (Centered Symmetrical Confrontation: generous top margin for header above bezel, clean bottom safe zone)
+      const m4Start = heroPose(3, 9.65, 0.0, 0.24, 0.54, 1.25);
+      const m4Mid = heroPose(3, 7.65, 0.0, 0.08, 0.22, 1.25);
+      const m4Pass = heroPose(3, 2.2, 0.0, 0.02, 0.04, 1.25);
+
+      const pos = new THREE.Vector3();
+      const look = new THREE.Vector3();
+
+      if (t < ts.unfold) {
+        const u = smoothstep(0, ts.unfold, t);
+        pos.lerpVectors(p0.pos, p1.pos, u);
+        look.lerpVectors(p0.look, p1.look, u);
+      } else if (t < ts.revealAll) {
+        const u = smoothstep(ts.unfold, ts.revealAll, t);
+        pos.lerpVectors(p1.pos, p2.pos, u * 0.45);
+        look.lerpVectors(p1.look, p2.look, u * 0.45);
+      } else if (t < ts.m1 - 0.55) {
+        const u = smoothstep(ts.revealAll, ts.m1 - 0.55, t);
+        pos.lerpVectors(p1.pos.clone().lerp(p2.pos, 0.45), p2.pos, u);
+        look.lerpVectors(p1.look.clone().lerp(p2.look, 0.45), p2.look, u);
+      } else if (t < ts.m1 + 1.45) {
+        const u = smootherstep(ts.m1 - 0.55, ts.m1 + 1.45, t);
+        pos.lerpVectors(p2.pos, m1Start.pos, u);
+        // Gentle outward arc so camera sweeps cleanly around the gallery
+        pos.z += Math.sin(u * Math.PI) * 1.1;
+        look.lerpVectors(p2.look, m1Start.look, u);
+      } else if (t < ts.m2 - 0.65) {
+        const u = clamp((t - (ts.m1 + 1.45)) / Math.max(0.1, ts.m2 - 0.65 - (ts.m1 + 1.45)), 0, 1);
+        pos.lerpVectors(m1Start.pos, m1End.pos, u);
+        look.lerpVectors(m1Start.look, m1End.look, u);
+      } else if (t < ts.m2 + 1.35) {
+        const u = smootherstep(ts.m2 - 0.65, ts.m2 + 1.35, t);
+        pos.lerpVectors(m1End.pos, m2Start.pos, u);
+        pos.z += Math.sin(u * Math.PI) * 1.45;
+        look.lerpVectors(m1End.look, m2Start.look, u);
+      } else if (t < ts.m3 - 0.65) {
+        const u = clamp((t - (ts.m2 + 1.35)) / Math.max(0.1, ts.m3 - 0.65 - (ts.m2 + 1.35)), 0, 1);
+        pos.lerpVectors(m2Start.pos, m2End.pos, u);
+        look.lerpVectors(m2Start.look, m2End.look, u);
+      } else if (t < ts.m3 + 1.35) {
+        const u = smootherstep(ts.m3 - 0.65, ts.m3 + 1.35, t);
+        pos.lerpVectors(m2End.pos, m3Start.pos, u);
+        pos.z += Math.sin(u * Math.PI) * 1.45;
+        look.lerpVectors(m2End.look, m3Start.look, u);
+      } else if (t < ts.m4 - 0.7) {
+        const u = clamp((t - (ts.m3 + 1.35)) / Math.max(0.1, ts.m4 - 0.7 - (ts.m3 + 1.35)), 0, 1);
+        pos.lerpVectors(m3Start.pos, m3End.pos, u);
+        look.lerpVectors(m3Start.look, m3End.look, u);
+      } else if (t < ts.m4 + 1.5) {
+        const u = smootherstep(ts.m4 - 0.7, ts.m4 + 1.5, t);
+        pos.lerpVectors(m3End.pos, m4Start.pos, u);
+        pos.z += Math.sin(u * Math.PI) * 1.55;
+        look.lerpVectors(m3End.look, m4Start.look, u);
+      } else if (t < 46.85) {
+        const u = smoothstep(ts.m4 + 1.5, 46.85, t);
+        pos.lerpVectors(m4Start.pos, m4Mid.pos, u);
+        look.lerpVectors(m4Start.look, m4Mid.look, u);
+      } else {
+        const u = smootherstep(46.85, ts.passEnd, t);
+        pos.lerpVectors(m4Mid.pos, m4Pass.pos, u);
+        look.lerpVectors(m4Mid.look, m4Pass.look, u);
+      }
+
+      // Very restrained deterministic handheld-cinema breathing micro-sway
+      const breathe = 1 - smoothstep(47.2, 48.8, t);
+      pos.x += Math.sin(t * 0.42) * 0.045 * breathe;
+      pos.y += Math.cos(t * 0.36) * 0.03 * breathe;
+
+      return { pos, look };
+    }
+
+    const tmpToCam = new THREE.Vector3();
+
+    return function render(t) {
+      const { pos, look } = evalCamera(t);
+      camera.position.copy(pos);
+      camera.lookAt(look);
+
+      // Global warm-up & 4-mirror ignition progression
+      const galleryWake = smoothstep(0.4, 10.6, t);
+      const allLitWave = [
+        smoothstep(ts.revealAll + 0.0, ts.revealAll + 1.3, t),
+        smoothstep(ts.revealAll + 0.38, ts.revealAll + 1.68, t),
+        smoothstep(ts.revealAll + 0.76, ts.revealAll + 2.06, t),
+        smoothstep(ts.revealAll + 1.14, ts.revealAll + 2.44, t),
+      ];
+
+      // Individual active focus envelopes (smoothly highlight current mirror & soften neighbors)
+      const focusEnv = [
+        smoothstep(ts.m1 - 0.5, ts.m1 + 0.9, t) * (1 - smoothstep(ts.m2 - 0.6, ts.m2 + 0.7, t)),
+        smoothstep(ts.m2 - 0.5, ts.m2 + 0.9, t) * (1 - smoothstep(ts.m3 - 0.6, ts.m3 + 0.7, t)),
+        smoothstep(ts.m3 - 0.5, ts.m3 + 0.9, t) * (1 - smoothstep(ts.m4 - 0.6, ts.m4 + 0.7, t)),
+        smoothstep(ts.m4 - 0.5, ts.m4 + 0.95, t),
+      ];
+      const inSoloPhase = smoothstep(ts.m1 - 0.5, ts.m1 + 0.9, t);
+
       mirrors.forEach((m, i) => {
-        m.position.y = 0.25 + Math.sin(t * 0.8 + i * 1.1) * 0.1;
+        const lit = allLitWave[i];
+        const act = focusEnv[i];
+        const inactive = inSoloPhase * (1 - act);
+        const basePresence = lerp(0.18 + galleryWake * 0.24, 0.78, lit);
+        // Strongly recess & dim inactive mirrors during solo focus so text side stays velvety dark
+        const dimOthers = lerp(1.0, 0.09, inactive);
+        const vis = clamp(basePresence * dimOthers + act * 0.52, 0.07, 1.12);
+
+        // Active mirror glides forward into spotlight (+1.25 along normal); inactive mirrors recess (-0.85)
+        const depthShift = act * 1.25 - inactive * 0.85;
+        m.pos.copy(m.basePos).addScaledVector(m.normal, depthShift);
+        m.group.position.set(m.pos.x, MIRROR_Y + Math.sin(t * 0.55 + i * 1.45) * 0.032, m.pos.z);
+        m.cone.position.set(m.pos.x + m.normal.x * 0.45, 2.25, m.pos.z + m.normal.z * 0.45);
+        m.spotPt.position.set(m.pos.x + m.normal.x * 2.1, 3.35, m.pos.z + m.normal.z * 2.1);
+        m.poolMesh.position.set(m.pos.x + m.normal.x * 0.85, FLOOR_Y + 0.012, m.pos.z + m.normal.z * 0.85);
+        m.reflPlane.position.set(m.pos.x + m.normal.x * 1.48, FLOOR_Y + 0.01, m.pos.z + m.normal.z * 1.48);
+
+        // Mirror photo brightness (subdued dark-gallery reflection when idle; Mirror 4 calms down for maxim contrast)
+        let tint = lerp(0.16, 1.0, clamp(vis, 0, 1));
+        if (i === 3) {
+          // Tone down bright monitor hotspot & smoothly dim glass as "不造谣 · 不私刑" appears at 45.4s
+          const calmDim = smoothstep(ts.m4Calm - 0.8, ts.m4Calm + 0.9, t);
+          const passDim = smoothstep(47.2, 48.9, t);
+          tint *= lerp(0.76, 0.24, calmDim) * lerp(1.0, 0.35, passDim);
+        }
+        m.photoMat.color.setRGB(tint * 0.96, tint * 0.98, tint * 1.02);
+
+        // Real optical mirror parallax: shift UV subtly against camera viewing angle
+        if (m.cropState.ready) {
+          tmpToCam.subVectors(camera.position, m.pos).normalize();
+          const sideDot = tmpToCam.dot(m.right);
+          const maxShiftX = Math.max(0, (1 - m.cropState.rx) * 0.45);
+          const pShiftX = clamp(-sideDot * 0.08, -maxShiftX, maxShiftX);
+          m.photoTex.offset.x = clamp(m.cropState.ox + pShiftX, 0, 1 - m.cropState.rx);
+        }
+
+        // Specular optical glass glint gliding smoothly with viewing angle + time
+        tmpToCam.subVectors(camera.position, m.pos).normalize();
+        const glintAngle = tmpToCam.dot(m.right);
+        m.sheenTex.offset.x = clamp(glintAngle * 0.28 + Math.sin(t * 0.28 + i) * 0.06, -0.35, 0.35);
+        m.sheenMat.opacity = (0.1 + lit * 0.1 + act * 0.14) * lerp(1.0, 0.15, inactive);
+
+        // Luminous hairline bezel trim
+        m.trimMat.opacity = (0.12 + lit * 0.28) * lerp(1.0, 0.18, inactive) + act * 0.54;
+
+        // Overhead volumetric spotlight shaft + local light + floor reflection pool
+        m.coneMat.opacity = (0.02 + lit * 0.13) * lerp(1.0, 0.04, inactive) + act * 0.14;
+        m.spotPt.intensity = (0.6 + lit * 2.4) * lerp(1.0, 0.08, inactive) + act * 2.2;
+        m.poolMat.opacity = (0.04 + lit * 0.14) * lerp(1.0, 0.05, inactive) + act * 0.14;
+        m.reflMat.opacity = (0.03 + lit * 0.1) * lerp(1.0, 0.06, inactive) + act * 0.06;
+
+        // Per-mirror restrained diegetic symbolism
+        if (i === 0 && m.fx.lockBarMat) {
+          const lockAppear = smoothstep(ts.m1 + 0.6, ts.m1 + 1.5, t) * (1 - smoothstep(ts.m2 - 0.4, ts.m2 + 0.5, t));
+          const lockClose = smootherstep(ts.m1Lock - 0.1, ts.m1Lock + 1.25, t);
+          m.fx.lockBarMat.opacity = 0.88 * lockAppear;
+          m.fx.lockLeft.position.x = lerp(-1.12, -0.62, lockClose);
+          m.fx.lockRight.position.x = lerp(1.12, 0.62, lockClose);
+          const claspPulse = smoothstep(ts.m1Lock + 0.85, ts.m1Lock + 1.35, t);
+          m.fx.claspMat.opacity = 0.92 * lockAppear * claspPulse * (0.82 + 0.18 * Math.sin(t * 3.4));
+          m.fx.claspRingL.scale.setScalar(lerp(1.3, 1.0, claspPulse));
+          m.fx.claspRingR.scale.setScalar(lerp(1.3, 1.0, claspPulse));
+        }
+
+        if (i === 1 && m.fx.ecgMat) {
+          const clinVis = smoothstep(ts.m2 + 0.3, ts.m2 + 1.1, t) * (1 - smoothstep(ts.m3 - 0.4, ts.m3 + 0.5, t));
+          const drawFrac = smoothstep(ts.m2 + 0.4, ts.m2 + 3.2, t);
+          m.fx.ecgGeo.setDrawRange(0, Math.floor(drawFrac * m.fx.N_ECG));
+          m.fx.ecgMat.opacity = 0.62 * clinVis;
+          // Crimson blockage flashes on "一纸无接触史" (25.84s) then parts open cleanly
+          const gateIn = smoothstep(ts.m2Gate - 0.1, ts.m2Gate + 0.45, t);
+          const gateOpen = smootherstep(ts.m2Gate + 1.35, ts.m2Gate + 2.85, t);
+          m.fx.gateMat.opacity = 0.78 * clinVis * gateIn * (1 - gateOpen * 0.85);
+          m.fx.gateL.position.x = lerp(-GLASS_W * 0.225, -GLASS_W * 0.54, gateOpen);
+          m.fx.gateR.position.x = lerp(GLASS_W * 0.225, GLASS_W * 0.54, gateOpen);
+        }
+
+        if (i === 2 && m.fx.ticks) {
+          const dormVis = smoothstep(ts.m3 + 0.3, ts.m3 + 1.1, t) * (1 - smoothstep(ts.m4 - 0.4, ts.m4 + 0.5, t));
+          const lostP = smoothstep(ts.m3Lost - 0.2, ts.m4 - 0.5, t);
+          m.fx.ticks.forEach((tk) => {
+            const tOn = smoothstep(ts.m3Nine + tk.idx * 0.22, ts.m3Nine + tk.idx * 0.22 + 0.35, t);
+            const tFade = 1 - smoothstep(ts.m3Lost + tk.idx * 0.14, ts.m3Lost + tk.idx * 0.14 + 1.1, t);
+            tk.mat.opacity = 0.72 * dormVis * tOn * tFade;
+          });
+          // Evidence dust particles softly detaching and dissolving into void on "证据一旦流失"
+          const evIn = smoothstep(ts.m3Nine + 0.4, ts.m3Nine + 1.6, t);
+          m.fx.evMat.opacity = 0.58 * dormVis * evIn * (1 - smoothstep(ts.m4 - 1.1, ts.m4, t));
+          const arr = m.fx.evGeo.attributes.position.array;
+          for (let p = 0; p < m.fx.evBase.length; p++) {
+            const [bx, by, bz, vx, vy, vz, ph] = m.fx.evBase[p];
+            const drift = lostP * (0.4 + ph * 0.9);
+            arr[p * 3] = bx + vx * drift + Math.sin(t * 0.8 + ph * 6) * 0.04;
+            arr[p * 3 + 1] = by + vy * drift + Math.sin(t * 0.6 + ph * 9) * 0.03;
+            arr[p * 3 + 2] = bz + vz * drift * 0.65;
+          }
+          m.fx.evGeo.attributes.position.needsUpdate = true;
+        }
+
+        if (i === 3 && m.fx.haloMat) {
+          const calmIn = smoothstep(ts.m4Calm - 0.5, ts.m4Calm + 1.4, t);
+          const passBloom = smootherstep(47.2, 48.95, t);
+          m.fx.haloMat.opacity = calmIn * 0.26 + passBloom * 0.34;
+          m.fx.haloPlane.scale.setScalar(0.85 + calmIn * 0.2 + passBloom * 0.55);
+        }
       });
+
+      // Continuous drifting gallery dust
+      const dArr = dustGeo.attributes.position.array;
+      for (let i = 0; i < DUST_COUNT; i++) {
+        const [bx, by, bz, ph, spd] = dustBase[i];
+        dArr[i * 3] = bx + Math.sin(t * 0.24 + ph) * 0.22;
+        dArr[i * 3 + 1] = FLOOR_Y + 0.2 + ((by - FLOOR_Y + t * spd) % 7.6);
+        dArr[i * 3 + 2] = bz + Math.cos(t * 0.2 + ph) * 0.16;
+      }
+      dustGeo.attributes.position.needsUpdate = true;
+
       return { scene, camera };
     };
   }
@@ -8437,10 +9345,14 @@
       if (!canvas || !window.THREE || !BUILDERS[type]) return () => {};
       const ctx2d = canvas.getContext("2d");
       const dur = opts.duration || 60;
-      const renderFn = BUILDERS[type](opts);
       let lastRendered = -999;
+      let drawAt = null;
+      const requestRedraw = () => {
+        if (drawAt && lastRendered >= 0) drawAt(lastRendered, true);
+      };
+      const renderFn = BUILDERS[type](opts, requestRedraw);
 
-      function drawAt(localTime, force) {
+      drawAt = function (localTime, force) {
         const gl = getSharedRenderer();
         if (!gl) return;
         const t = clamp(localTime, 0, dur);
@@ -8450,7 +9362,7 @@
         gl.renderer.render(scene, camera);
         ctx2d.clearRect(0, 0, canvas.width, canvas.height);
         ctx2d.drawImage(gl.offCanvas, 0, 0, canvas.width, canvas.height);
-      }
+      };
 
       // Redraw once local archival fonts finish loading so CanvasTextures use exact glyphs
       if (document.fonts && document.fonts.ready) {

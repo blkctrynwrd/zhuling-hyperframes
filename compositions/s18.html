@@ -10,7 +10,7 @@
     }
     
   </style>
-  <div id="root" data-composition-id="s18" data-width="1920" data-height="1080" data-duration="56.88">
+  <div id="root" data-composition-id="s18" data-width="1920" data-height="1080" data-duration="56.69">
     <div class="scene-stage">
       <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
       
@@ -25,7 +25,7 @@
           <div class="scrim-vignette" data-layout-ignore></div>
           <div class="content-zone" style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div style="width: 680px; display:flex; flex-direction:column; gap:20px;">
-              <div class="dossier-card blue reveal-item" data-at="7.74">
+              <div class="dossier-card blue reveal-item" data-at="8.00">
                 <div class="kicker blue">国际同行评审论文 · Forensic Science International</div>
                 <div class="card-h2">激光剥蚀质谱：精确到“天/小时”的微观时间机器</div>
                 <div class="card-body" style="font-size:21px;">
@@ -35,7 +35,7 @@
                   （论文取亚洲人平均增速 <strong>0.411 ± 0.053 毫米 / 天</strong>）
                 </div>
               </div>
-              <div class="dossier-card paper reveal-item" data-at="25.80" style="padding:18px 24px;">
+              <div class="dossier-card paper reveal-item" data-at="23.95" style="padding:18px 24px;">
                 <div class="kicker" style="color:#1b4f8a;">学术文献出处 · Original title</div>
                 <div style="font-family:var(--font-sans); font-size:18px; line-height:1.5; color:#1c1f26; font-weight:700;">
                   Richard David Ash &amp; Min He (2018)<br/>
@@ -44,7 +44,7 @@
                 </div>
               </div>
             </div>
-            <div class="dossier-card amber reveal-item" data-at="37.98" style="width: 440px;">
+            <div class="dossier-card amber reveal-item" data-at="39.95" style="width: 440px;">
               <div class="kicker amber">1995 与 2018 检测方式对比</div>
               <div class="card-body" style="font-size:20px;">
                 <strong>1995 年原子吸收光谱（GF-AAS）</strong>：仅测衣物上一缕头发的总铊浓度，无法提供暴露频次与时长。<br/><br/>
@@ -66,16 +66,16 @@
       const root = document.querySelector('[data-composition-id="s18"]');
       if (!root) return;
       const tl = gsap.timeline({ paused: true });
-      const D = 56.88;
+      const D = 56.69;
       const t0 = 3.5;
       
       const canvasEl = root.querySelector(".webgl-layer");
-      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "hair-laser", {"showLead":false,"duration":56.88}) : null;
+      const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "hair-laser", {"showLead":false,"duration":56.69}) : null;
       const clockState = { t: 0 };
       if (draw3d) {
         tl.to(clockState, {
-          t: 56.88,
-          duration: 56.88,
+          t: 56.69,
+          duration: 56.69,
           ease: "none",
           onUpdate: function () { draw3d(clockState.t); }
         }, 0);

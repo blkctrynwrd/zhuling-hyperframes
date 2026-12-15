@@ -214,10 +214,10 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s14" data-width="1920" data-height="1080" data-duration="90.84">
+  <div id="root" data-composition-id="s14" data-width="1920" data-height="1080" data-duration="91.81">
     <div id="s14-doc-stage" class="doc-film-stage" data-layout-ignore>
 
-      <!-- SHOT 1 (0 - 37.8s): Tracing the Source — Shijiazhuang Invoice & Tsinghua Lab -->
+      <!-- SHOT 1 (0 - 42.75s): Tracing the Source — Shijiazhuang Invoice & Tsinghua Lab -->
       <div id="s14-shot-1" class="film-shot" style="z-index: 4;">
         <div class="shot-photo-wrap">
           <img id="s14-s1-photo" class="shot-photo" src="assets/images/s14_invoice_reagent_1995.jpg" alt="1995年化工发票档案与棕色试剂瓶暗调静物情景示意" />
@@ -237,8 +237,8 @@
             <div class="bp">证实该课题组确有购买与使用硝酸铊，打破此前“无接触史”的判断</div>
           </div>
           <div id="s14-s1-b2" class="block">
-            <div class="bh" style="color:#f0a44d;">区分两个关键时间节点</div>
-            <div class="bp">室友孙维于 1994 年 9 月进组实习；现有案卷记录其自 11 月起接触含铊实验</div>
+            <div class="bh" style="color:#f0a44d;">1994.09 进组 · 11 月开始含铊实验</div>
+            <div class="bp">室友孙维 9 月进组实习，案卷记录她 11 月起做含铊实验——与朱令 1994 年 10 月首次发病时间相近</div>
           </div>
         </div>
       </div>
@@ -275,13 +275,12 @@
         </div>
       </div>
 
-      <!-- SHOT 3 (59.0s - 90.84s): 1997 PKU Case & Ministry Document [1997] No. 13 -->
+      <!-- SHOT 3 (59.0s - 86.9s): 1997 PKU Case & Ministry Document [1997] No. 13 -->
       <div id="s14-shot-3" class="film-shot" style="z-index: 8;">
         <div class="shot-photo-wrap">
           <img id="s14-s3-photo" class="shot-photo" src="assets/images/s14_ministry_doc_1997.jpg" alt="1997年部委红头文件静置于暗调木桌情景示意" />
         </div>
         <div class="scrim-left"></div>
-        <div id="s14-s3-veil" class="s3-veil"></div>
         <div class="film-tag">
           <span class="film-tag-dot"></span>
           <span>1997.05 · 教备厅〔1997〕13 号文件 · 情景示意</span>
@@ -300,11 +299,6 @@
             <div class="bp">“铊盐未按剧毒品管理”，正是这两起案件发生的重要原因</div>
           </div>
         </div>
-
-        <div id="s14-s3-finale" class="s3-finale">
-          <div class="s3-f-k">国家教委办公厅 · 教备厅〔1997〕13 号</div>
-          <div class="s3-f-m">这纸文件<br />比任何事后争论都更有分量</div>
-        </div>
       </div>
 
       <div class="global-scrim"></div>
@@ -317,7 +311,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 90.84;
+      const D = 91.81;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -325,43 +319,36 @@
         tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
 
-      // SHOT 1 (0 - 37.8s)
+      // SHOT 1 (0 - 42.75s)
       tl.fromTo(q("#s14-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
-      tl.fromTo(q("#s14-s1-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 38.0, ease: "none" }, 0);
+      tl.fromTo(q("#s14-s1-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 43.0, ease: "none" }, 0);
       show("#s14-s1-k", 0.85, 0.55);
       show("#s14-s1-t", 14.0, 0.6);
       tl.to(q("#s14-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 14.5);
       show("#s14-s1-b1", 19.6, 0.6);
       show("#s14-s1-b2", 28.0, 0.6);
-      tl.to(q("#s14-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 37.15);
+      tl.to(q("#s14-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 42.15);
 
-      // SHOT 2 (37.25s - 59.6s)
-      tl.fromTo(q("#s14-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 37.25);
-      show("#s14-s2-k", 37.95, 0.55);
-      show("#s14-s2-t", 46.1, 0.6);
-      show("#s14-c1", 51.2, 0.55);
-      tl.to(q("#s14-ct1"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 51.3);
-      show("#s14-c2", 55.1, 0.55);
-      tl.to(q("#s14-ct2"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 55.2);
-      show("#s14-c3", 56.9, 0.55);
-      tl.to(q("#s14-ct3"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 57.0);
-      tl.to(q("#s14-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 58.95);
+      // SHOT 2 (42.25s - 64.65s)
+      tl.fromTo(q("#s14-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 42.25);
+      show("#s14-s2-k", 42.95, 0.55);
+      show("#s14-s2-t", 51.05, 0.6);
+      show("#s14-c1", 56.15, 0.55);
+      tl.to(q("#s14-ct1"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 56.25);
+      show("#s14-c2", 60.05, 0.55);
+      tl.to(q("#s14-ct2"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 60.15);
+      show("#s14-c3", 61.85, 0.55);
+      tl.to(q("#s14-ct3"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 61.95);
+      tl.to(q("#s14-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 64.05);
 
-      // SHOT 3 (59.05s - 90.84s)
-      tl.fromTo(q("#s14-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 59.05);
-      tl.fromTo(q("#s14-s3-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 31.8, ease: "none" }, 59.05);
-      show("#s14-s3-k", 59.8, 0.55);
-      show("#s14-s3-t", 74.4, 0.6);
-      tl.to(q("#s14-s3-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 74.9);
-      show("#s14-s3-b1", 62.6, 0.6);
-      show("#s14-s3-b2", 79.8, 0.6);
-
-      // 85.8s: Focus-Pull Finale
-      tl.to(q("#s14-s3-ed"), { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 85.6);
-      tl.to(q("#s14-s3-photo"), { filter: "blur(8px) saturate(0.45) brightness(0.36)", duration: 1.05, ease: "power2.inOut" }, 85.75);
-      tl.to(q("#s14-s3-veil"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 85.75);
-      tl.fromTo(q("#s14-s3-finale"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 86.15);
-      tl.fromTo(q("#s14-s3-finale"), { scale: 0.96 }, { scale: 1.03, duration: 4.5, ease: "none" }, 86.15);
+      // SHOT 3 (64.15s - 91.81s)
+      tl.fromTo(q("#s14-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 64.15);
+      tl.fromTo(q("#s14-s3-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 27.7, ease: "none" }, 64.15);
+      show("#s14-s3-k", 64.85, 0.55);
+      show("#s14-s3-t", 79.4, 0.6);
+      tl.to(q("#s14-s3-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 79.9);
+      show("#s14-s3-b1", 67.55, 0.6);
+      show("#s14-s3-b2", 84.75, 0.6);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

@@ -67,15 +67,44 @@
     [data-composition-id="s02"] .global-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(6, 9, 14, 0.34) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(6, 9, 14, 0) 48%, rgba(4, 6, 10, 0.56) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.34) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
       pointer-events: none;
       z-index: 26;
     }
+    [data-composition-id="s02"] .s02-outro-fade {
+      position: absolute;
+      inset: 0;
+      background: #06090e;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
 
-    /* SHOT 1 (0 - 15.3s): Compact Archival Monochrome Portrait + 28-Year Arc */
+    /* =====================================================================
+       SHOT 1 (0.00s - 14.35s): Archival Portrait + Warm-to-Cold Turning Point
+       Zero passing/death dates; pure identity & medical turning point
+       ===================================================================== */
     [data-composition-id="s02"] #s02-shot-1 {
       z-index: 6;
       background: radial-gradient(ellipse at 68% 46%, #141b26 0%, #06090e 72%);
+    }
+    [data-composition-id="s02"] .s1-chill-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 46%, rgba(16, 28, 44, 0.32) 0%, rgba(5, 8, 13, 0.56) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s02"] #s02-ambient-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 6;
     }
     [data-composition-id="s02"] .s1-portrait-wrap {
       position: absolute;
@@ -85,19 +114,43 @@
       height: 590px;
       overflow: hidden;
       box-shadow: 0 36px 96px rgba(0, 0, 0, 0.92), 0 10px 28px rgba(0, 0, 0, 0.65);
+      z-index: 10;
     }
     [data-composition-id="s02"] .s1-portrait {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 50% 18%;
-      filter: grayscale(1) contrast(1.08) brightness(0.9);
+      filter: saturate(0.96) contrast(1.04) brightness(0.96);
       display: block;
+    }
+    [data-composition-id="s02"] .s1-portrait-cap {
+      position: absolute;
+      right: 176px;
+      top: 762px;
+      width: 460px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: rgba(235, 229, 218, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+      z-index: 12;
+      opacity: 0;
+    }
+    [data-composition-id="s02"] .s1-portrait-cap::before {
+      content: "";
+      width: 2.5px;
+      height: 14px;
+      background: #f0a44d;
+      flex-shrink: 0;
     }
     [data-composition-id="s02"] .s1-editorial {
       position: absolute;
-      left: 108px;
-      top: 196px;
+      left: 112px;
+      top: 198px;
       width: 820px;
       z-index: 12;
     }
@@ -111,7 +164,7 @@
     [data-composition-id="s02"] .s1-name {
       margin-top: 16px;
       font-family: var(--font-serif);
-      font-size: 74px;
+      font-size: 76px;
       font-weight: 700;
       letter-spacing: 0.16em;
       color: #f7f2e8;
@@ -119,200 +172,69 @@
       opacity: 0;
     }
     [data-composition-id="s02"] .s1-dept {
-      margin-top: 10px;
+      margin-top: 12px;
       font-family: var(--font-sans);
       font-size: 26px;
       letter-spacing: 0.12em;
-      color: rgba(214, 224, 238, 0.86);
+      color: rgba(214, 224, 238, 0.88);
       opacity: 0;
     }
     [data-composition-id="s02"] .s1-rule {
-      width: 180px;
+      width: 188px;
       height: 1.5px;
-      margin: 34px 0 36px;
-      background: linear-gradient(90deg, rgba(217, 83, 58, 0.9), transparent);
+      margin: 38px 0 38px;
+      background: linear-gradient(90deg, rgba(217, 83, 58, 0.92), transparent);
       transform-origin: left center;
       transform: scaleX(0);
     }
     [data-composition-id="s02"] .s1-fact {
-      margin-bottom: 24px;
+      margin-bottom: 30px;
       opacity: 0;
     }
     [data-composition-id="s02"] .s1-fact-em {
       font-family: var(--font-serif);
-      font-size: 38px;
+      font-size: 40px;
       font-weight: 700;
       color: #ff8269;
       letter-spacing: 0.08em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.96);
     }
-    [data-composition-id="s02"] .s1-fact-txt {
-      margin-top: 6px;
+    [data-composition-id="s02"] .s1-fact-em.cool {
+      font-size: 36px;
+      color: #f2ede3;
+    }
+    [data-composition-id="s02"] .s1-fact-sub {
+      margin-top: 10px;
       font-family: var(--font-sans);
-      font-size: 24px;
-      color: rgba(235, 238, 245, 0.88);
-      letter-spacing: 0.06em;
+      font-size: 23px;
+      letter-spacing: 0.1em;
+      color: rgba(196, 208, 224, 0.82);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
     }
 
-    /* SHOT 2 (14.8s - 25.3s): Wanan Cemetery Dusk — 2023.12.22 & 2025.08.12 */
+    /* =====================================================================
+       SHOT 2 (13.70s - 25.00s): 30 Years of Clamor -> Single Clean Timeline
+       Archival desk + deterministic noise-to-line convergence canvas
+       ===================================================================== */
     [data-composition-id="s02"] #s02-shot-2 {
-      z-index: 8;
+      z-index: 10;
       background: #06090e;
+    }
+    [data-composition-id="s02"] .s2-photo {
+      filter: contrast(1.06) saturate(0.86) brightness(0.82);
+      transform-origin: 58% 48%;
     }
     [data-composition-id="s02"] .s2-scrim {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.72) 38%, rgba(6, 9, 14, 0.14) 70%, rgba(6, 9, 14, 0.24) 100%),
-        linear-gradient(180deg, rgba(6, 9, 14, 0.42) 0%, rgba(6, 9, 14, 0.06) 34%, rgba(6, 9, 14, 0.9) 100%);
+        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.72) 42%, rgba(6, 9, 14, 0.18) 76%, rgba(6, 9, 14, 0.34) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.48) 0%, rgba(6, 9, 14, 0.1) 36%, rgba(6, 9, 14, 0.92) 100%);
       pointer-events: none;
+      z-index: 4;
     }
-    [data-composition-id="s02"] .s2-editorial {
-      position: absolute;
-      left: 108px;
-      top: 238px;
-      width: 680px;
-      z-index: 12;
-    }
-    [data-composition-id="s02"] .s2-milestone {
-      position: relative;
-      padding-left: 26px;
-      margin-bottom: 52px;
-      opacity: 0;
-    }
-    [data-composition-id="s02"] .s2-bar {
-      position: absolute;
-      left: 0;
-      top: 8px;
-      bottom: 8px;
-      width: 2.5px;
-      background: rgba(242, 237, 227, 0.65);
-      transform-origin: top center;
-      transform: scaleY(0);
-    }
-    [data-composition-id="s02"] .s2-bar.amber {
-      background: #f0a44d;
-    }
-    [data-composition-id="s02"] .s2-date {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      color: #f0a44d;
-    }
-    [data-composition-id="s02"] .s2-line {
-      margin-top: 10px;
-      font-family: var(--font-serif);
-      font-size: 48px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #f7f2e8;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.98);
-    }
-    [data-composition-id="s02"] .s2-sub {
-      margin-top: 8px;
-      font-family: var(--font-sans);
-      font-size: 22px;
-      letter-spacing: 0.08em;
-      color: rgba(206, 216, 232, 0.82);
-    }
-
-    /* SHOT 3 (24.7s - 42.8s): Archive Table + Four Evidence Pillars */
-    [data-composition-id="s02"] #s02-shot-3 {
-      z-index: 10;
-      background: #06090e;
-    }
-    [data-composition-id="s02"] .s3-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(6, 9, 14, 0.92) 0%, rgba(6, 9, 14, 0.66) 44%, rgba(6, 9, 14, 0.18) 76%, rgba(6, 9, 14, 0.34) 100%),
-        linear-gradient(180deg, rgba(6, 9, 14, 0.52) 0%, rgba(6, 9, 14, 0.12) 36%, rgba(6, 9, 14, 0.92) 100%);
-      pointer-events: none;
-    }
-    [data-composition-id="s02"] .s3-editorial {
-      position: absolute;
-      left: 108px;
-      top: 184px;
-      width: 960px;
-      z-index: 12;
-    }
-    [data-composition-id="s02"] .s3-kicker {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      letter-spacing: 0.24em;
-      color: #f0a44d;
-      opacity: 0;
-    }
-    [data-composition-id="s02"] .s3-title {
-      margin-top: 14px;
-      font-family: var(--font-serif);
-      font-size: 56px;
-      font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: 0.08em;
-      color: #f7f2e8;
-      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
-      opacity: 0;
-    }
-    [data-composition-id="s02"] .s3-sub {
-      margin-top: 16px;
-      font-family: var(--font-sans);
-      font-size: 25px;
-      letter-spacing: 0.08em;
-      color: rgba(214, 224, 238, 0.86);
-      opacity: 0;
-    }
-    [data-composition-id="s02"] .s3-axis {
-      margin-top: 52px;
-      position: relative;
-      padding-top: 26px;
-      display: flex;
-      gap: 48px;
-    }
-    [data-composition-id="s02"] .s3-axis-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 1.5px;
-      background: linear-gradient(90deg, rgba(240, 164, 77, 0.9), rgba(164, 198, 232, 0.55), transparent);
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
-    [data-composition-id="s02"] .s3-pillar {
-      opacity: 0;
-    }
-    [data-composition-id="s02"] .s3-p-num {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      letter-spacing: 0.18em;
-      color: #f0a44d;
-    }
-    [data-composition-id="s02"] .s3-p-name {
-      margin-top: 8px;
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      color: #f7f2e8;
-      letter-spacing: 0.08em;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.98);
-    }
-
-    /* SHOT 4 (42.2s - 55.15s): Focus-Pull Core Questions + Finale */
-    [data-composition-id="s02"] #s02-shot-4 {
-      z-index: 12;
-      background: #06090e;
-    }
-    [data-composition-id="s02"] .s4-bg {
-      filter: blur(10px) saturate(0.45) brightness(0.32);
-    }
-    [data-composition-id="s02"] .s4-veil {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 50% 45%, rgba(8, 12, 20, 0.45) 0%, rgba(5, 7, 11, 0.92) 100%);
-      pointer-events: none;
-    }
-    [data-composition-id="s02"] #s02-timeline-canvas {
+    [data-composition-id="s02"] #s02-signal-canvas {
       position: absolute;
       inset: 0;
       width: 1920px;
@@ -320,58 +242,113 @@
       pointer-events: none;
       z-index: 8;
     }
-    [data-composition-id="s02"] .s4-questions {
+    [data-composition-id="s02"] .s2-editorial {
       position: absolute;
-      left: 160px;
-      right: 160px;
-      top: 230px;
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
+      left: 112px;
+      top: 194px;
+      width: 820px;
       z-index: 12;
     }
-    [data-composition-id="s02"] .s4-q {
-      display: flex;
-      align-items: baseline;
-      gap: 32px;
+    [data-composition-id="s02"] .s2-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.24em;
+      color: #f0a44d;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
       opacity: 0;
     }
-    [data-composition-id="s02"] .s4-q-num {
+    [data-composition-id="s02"] .s2-clamor-block {
+      margin-top: 18px;
+    }
+    [data-composition-id="s02"] .s2-title {
+      font-family: var(--font-serif);
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: 0.1em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s02"] .s2-sub {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-size: 24px;
+      letter-spacing: 0.1em;
+      color: rgba(206, 218, 234, 0.82);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s02"] .s2-rule {
+      width: 210px;
+      height: 1.5px;
+      margin: 42px 0 34px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.92), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s02"] .s2-focus-block {
+      opacity: 0;
+    }
+    [data-composition-id="s02"] .s2-focus-lead {
       font-family: var(--font-serif);
       font-size: 46px;
       font-weight: 700;
-      color: #ff8269;
-      min-width: 180px;
-      letter-spacing: 0.06em;
-    }
-    [data-composition-id="s02"] .s4-q-num.blue { color: rgba(154, 198, 240, 0.95); }
-    [data-composition-id="s02"] .s4-q-num.amber { color: #f0a44d; }
-    [data-composition-id="s02"] .s4-q-txt {
-      font-family: var(--font-serif);
-      font-size: 44px;
-      font-weight: 700;
+      letter-spacing: 0.1em;
       color: #f7f2e8;
-      letter-spacing: 0.08em;
       text-shadow: 0 6px 28px rgba(0, 0, 0, 0.98);
     }
-    [data-composition-id="s02"] .s4-finale {
+    [data-composition-id="s02"] .s2-focus-sub {
+      margin-top: 12px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: rgba(240, 198, 138, 0.9);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    }
+
+    /* =====================================================================
+       SHOT 3 (24.35s - 28.25s): True Continuous Rack-Focus -> Back to Origin
+       Sits transparently over the rack-focused Shot 2 archival desk (zero duplicate img)
+       ===================================================================== */
+    [data-composition-id="s02"] #s02-shot-3 {
+      z-index: 14;
+      background: transparent;
+    }
+    [data-composition-id="s02"] .s3-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 44%, rgba(10, 15, 24, 0.54) 0%, rgba(5, 7, 11, 0.92) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s02"] #s02-origin-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 8;
+    }
+    [data-composition-id="s02"] .s3-finale {
       position: absolute;
       left: 50%;
-      top: 440px;
+      top: 438px;
       transform: translate(-50%, -50%);
-      width: 1200px;
+      width: 1240px;
       text-align: center;
       opacity: 0;
       z-index: 16;
     }
-    [data-composition-id="s02"] .s4-f-kicker {
+    [data-composition-id="s02"] .s3-f-kicker {
       font-family: var(--font-mono);
       font-size: 19px;
       letter-spacing: 0.28em;
       color: #f0a44d;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96);
     }
-    [data-composition-id="s02"] .s4-f-title {
+    [data-composition-id="s02"] .s3-f-title {
       font-family: var(--font-serif);
       font-size: 64px;
       font-weight: 700;
@@ -379,143 +356,93 @@
       color: #f7f2e8;
       text-shadow: 0 10px 42px rgba(0, 0, 0, 0.99);
     }
-    [data-composition-id="s02"] .s4-f-rule {
-      width: 220px;
-      height: 1.5px;
-      margin: 30px auto 0;
-      background: linear-gradient(90deg, transparent, rgba(240, 164, 77, 0.88), transparent);
-      transform-origin: center center;
-      transform: scaleX(0);
-    }
   </style>
 
-  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="55.15">
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="28.25">
     <div id="s02-doc-stage" class="doc-film-stage" data-layout-ignore>
 
-      <!-- SHOT 1 (0 - 15.3s): Frameless Archival Monochrome Portrait -->
+      <!-- SHOT 1 (0.00s - 14.35s): Identity & Medical Turning Point -->
       <div id="s02-shot-1" class="film-shot">
+        <div id="s02-s1-chill" class="s1-chill-veil"></div>
+        <canvas id="s02-ambient-canvas" width="1920" height="1080"></canvas>
+
         <div class="film-tag">
           <span class="film-tag-dot"></span>
-          <span>1994 — 2025 · 三十年完整档案</span>
-        </div>
-        <div class="s1-portrait-wrap">
-          <img id="s02-s1-portrait" class="s1-portrait" src="assets/images/zhu_ling_portrait_bw.jpg" alt="朱令黑白历史肖像" />
+          <span>人物档案 · 1994</span>
         </div>
 
+        <div class="s1-portrait-wrap">
+          <img
+            id="s02-s1-portrait"
+            class="s1-portrait"
+            src="assets/images/zhu_ling_young_lotus_cctv.jpg"
+            alt="朱令患病前的彩色历史照片"
+          />
+        </div>
+        <div id="s02-s1-cap" class="s1-portrait-cap">朱令 · 患病前夏日留影</div>
+
         <div class="s1-editorial">
-          <div id="s02-s1-kicker" class="s1-kicker">人物档案 · 1973 — 2023</div>
+          <div id="s02-s1-kicker" class="s1-kicker">人物档案</div>
           <div id="s02-s1-name" class="s1-name">朱令</div>
-          <div id="s02-s1-dept" class="s1-dept">清华大学化学系九二级学生</div>
+          <div id="s02-s1-dept" class="s1-dept">清华大学化学系九二级</div>
           <div id="s02-s1-rule" class="s1-rule"></div>
 
           <div id="s02-s1-f1" class="s1-fact">
             <div class="s1-fact-em">四个月后 · 确诊严重铊中毒</div>
-            <div class="s1-fact-txt">生命得以保住，中枢神经却遭永久摧毁</div>
           </div>
+
           <div id="s02-s1-f2" class="s1-fact">
-            <div class="s1-fact-em" style="color:#f0a44d;">轮椅上的二十八年</div>
-            <div class="s1-fact-txt">漫长岁月定格在无法逆转的病痛之中</div>
+            <div class="s1-fact-em cool">中枢神经永久摧毁</div>
+            <div id="s02-s1-f2sub" class="s1-fact-sub">原本明亮的青春自此骤停</div>
           </div>
         </div>
       </div>
 
-      <!-- SHOT 2 (14.8s - 25.3s): Wanan Cemetery Dusk -->
+      <!-- SHOT 2 (13.70s - 25.00s): 30 Years of Clamor -> Single Clean Archival Timeline -->
       <div id="s02-shot-2" class="film-shot">
         <div class="shot-photo-wrap">
-          <img id="s02-s2-photo" class="shot-photo" src="assets/images/s02_wanan_cemetery_dusk.jpg" alt="北京西山静谧松柏陵园暮色情景示意" />
+          <img
+            id="s02-s2-photo"
+            class="shot-photo s2-photo"
+            src="assets/images/s02_archive_table_1994_2025.jpg"
+            alt="调查档案桌与卷宗文献情景示意"
+          />
         </div>
         <div class="s2-scrim"></div>
-        <div class="film-tag">
+        <canvas id="s02-signal-canvas" width="1920" height="1080"></canvas>
+
+        <div id="s02-s2-tag" class="film-tag">
           <span class="film-tag-dot amber"></span>
-          <span>2023 — 2025 · 北京 · 情景示意</span>
+          <span>跨越三十年 · 情景示意</span>
         </div>
 
-        <div class="s2-editorial">
-          <div id="s02-s2-m1" class="s2-milestone">
-            <div id="s02-s2-b1" class="s2-bar"></div>
-            <div class="s2-date">2023 年 12 月 22 日</div>
-            <div class="s2-line">在北京离世，终年五十岁</div>
-            <div class="s2-sub">走完轮椅上漫长而坚韧的二十八年</div>
+        <div id="s02-s2-editorial" class="s2-editorial">
+          <div id="s02-s2-kicker" class="s2-kicker">跨越三十年</div>
+          <div id="s02-s2-clamor" class="s2-clamor-block">
+            <div id="s02-s2-title" class="s2-title">喧嚣从未停歇</div>
+            <div id="s02-s2-sub" class="s2-sub">争论、猜想与传言交织</div>
           </div>
-          <div id="s02-s2-m2" class="s2-milestone">
-            <div id="s02-s2-b2" class="s2-bar amber"></div>
-            <div class="s2-date">2025 年 8 月 12 日</div>
-            <div class="s2-line">骨灰安葬于万安公墓</div>
-            <div class="s2-sub">跨越三十余载，归于西山松柏之间</div>
+          <div id="s02-s2-rule" class="s2-rule"></div>
+          <div id="s02-s2-focus" class="s2-focus-block">
+            <div class="s2-focus-lead">公开档案与时间线</div>
+            <div class="s2-focus-sub">撇开喧嚣 · 重新核对</div>
           </div>
         </div>
       </div>
 
-      <!-- SHOT 3 (24.7s - 42.8s): Archive Table & Four Evidence Pillars -->
+      <!-- SHOT 3 (24.35s - 28.25s): True Rack-Focus Finale -> Back to Origin -->
       <div id="s02-shot-3" class="film-shot">
-        <div class="shot-photo-wrap">
-          <img id="s02-s3-photo" class="shot-photo" src="assets/images/s02_archive_table_1994_2025.jpg" alt="调查档案桌与卷宗文献情景示意" />
-        </div>
-        <div class="s3-scrim"></div>
-        <div class="film-tag">
-          <span class="film-tag-dot amber"></span>
-          <span>1994 — 2025 · 循证调查 · 情景示意</span>
-        </div>
+        <div class="s3-veil"></div>
+        <canvas id="s02-origin-canvas" width="1920" height="1080"></canvas>
 
-        <div class="s3-editorial">
-          <div id="s02-s3-kicker" class="s3-kicker">三十年争论与传言之外</div>
-          <div id="s02-s3-title" class="s3-title">不作臆测，只从客观记录出发</div>
-          <div id="s02-s3-sub" class="s3-sub">将三十年留存下来的四类公开文献逐一摊在桌上</div>
-
-          <div class="s3-axis">
-            <div id="s02-s3-line" class="s3-axis-line"></div>
-            <div id="s02-p1" class="s3-pillar">
-              <div class="s3-p-num">零一</div>
-              <div class="s3-p-name">官方通报</div>
-            </div>
-            <div id="s02-p2" class="s3-pillar">
-              <div class="s3-p-num">零二</div>
-              <div class="s3-p-name">医学病历</div>
-            </div>
-            <div id="s02-p3" class="s3-pillar">
-              <div class="s3-p-num">零三</div>
-              <div class="s3-p-name">法医质谱论文</div>
-            </div>
-            <div id="s02-p4" class="s3-pillar">
-              <div class="s3-p-num">零四</div>
-              <div class="s3-p-name">权威报道</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SHOT 4 (42.2s - 55.15s): Three Core Documentary Questions + Back to Origin -->
-      <div id="s02-shot-4" class="film-shot">
-        <div class="s4-veil" style="background:radial-gradient(ellipse at 50% 42%, #111824 0%, #06090e 78%);"></div>
-        <canvas id="s02-timeline-canvas" width="1920" height="1080"></canvas>
-        <div class="film-tag">
-          <span class="film-tag-dot"></span>
-          <span>全片核心追问 · 1994 — 2025</span>
-        </div>
-
-        <div id="s02-s4-qs" class="s4-questions">
-          <div id="s02-q1" class="s4-q">
-            <span class="s4-q-num blue">五十余天</span>
-            <span class="s4-q-txt">确诊为何一再延误？</span>
-          </div>
-          <div id="s02-q2" class="s4-q">
-            <span class="s4-q-num">九天真空</span>
-            <span class="s4-q-txt">关键物证如何灭失？</span>
-          </div>
-          <div id="s02-q3" class="s4-q">
-            <span class="s4-q-num amber">二十三年后</span>
-            <span class="s4-q-txt">一根头发又给出了怎样的证词？</span>
-          </div>
-        </div>
-
-        <div id="s02-s4-finale" class="s4-finale">
-          <div class="s4-f-kicker">三十年的悬案 · 完整档案</div>
-          <div class="s4-f-title">让我们回到一切的起点</div>
-          <div id="s02-s4-frule" class="s4-f-rule"></div>
+        <div id="s02-s3-finale" class="s3-finale">
+          <div class="s3-f-kicker">三十年的悬案</div>
+          <div class="s3-f-title">让我们回到一切的起点</div>
         </div>
       </div>
 
       <div class="global-scrim"></div>
+      <div id="s02-outro-fade" class="s02-outro-fade"></div>
     </div>
   </div>
 
@@ -525,7 +452,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 55.15;
+      const D = 28.25;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -533,54 +460,211 @@
         tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
 
-      // Deterministic 30-year fine timeline sweep in Shot 4 (42.2s - 55.15s)
-      const tlCanvas = q("#s02-timeline-canvas");
-      const tlCtx = tlCanvas ? tlCanvas.getContext("2d") : null;
-      function drawYearAxis(t) {
-        if (!tlCtx) return;
-        const w = tlCanvas.width;
-        const h = tlCanvas.height;
-        tlCtx.clearRect(0, 0, w, h);
-        if (t < 42.1) return;
-        const lt = t - 42.2;
-        const prog = Math.min(1, Math.max(0, lt / 6.5));
-        const fadeOut = t > 51.4 ? Math.max(0.25, 1 - (t - 51.4) / 2.0) : 1;
-        const y = 768;
-        const x1 = 160;
-        const x2 = 1760;
-        const curX = x1 + (x2 - x1) * prog;
+      // Deterministic pseudo-random helper
+      function fract(x) {
+        return x - Math.floor(x);
+      }
+      function smoothstep(edge0, edge1, x) {
+        const u = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return u * u * (3 - 2 * u);
+      }
 
-        tlCtx.strokeStyle = `rgba(242, 237, 227, ${(0.14 * fadeOut).toFixed(3)})`;
-        tlCtx.lineWidth = 1;
-        tlCtx.beginPath();
-        tlCtx.moveTo(x1, y);
-        tlCtx.lineTo(x2, y);
-        tlCtx.stroke();
+      // =====================================================================
+      // CANVAS 1 (0 - 14.4s): Subtle Atmospheric Dust Motes & Warm/Cold Drift
+      // =====================================================================
+      const ambCanvas = q("#s02-ambient-canvas");
+      const ambCtx = ambCanvas ? ambCanvas.getContext("2d") : null;
+      const motes = [];
+      for (let i = 0; i < 34; i++) {
+        motes.push({
+          x0: fract(Math.sin(i * 12.9898 + 1.3) * 43758.5453) * 1920,
+          y0: fract(Math.sin(i * 78.233 + 2.7) * 24634.6345) * 900,
+          r: 1.0 + fract(Math.sin(i * 45.164) * 19384.23) * 2.1,
+          vx: -8 - fract(Math.sin(i * 19.19) * 9182.4) * 12,
+          vy: -4 - fract(Math.sin(i * 31.77) * 7712.9) * 8,
+          phase: fract(Math.sin(i * 93.41) * 12456.7) * Math.PI * 2,
+        });
+      }
 
-        const grad = tlCtx.createLinearGradient(x1, y, curX, y);
-        grad.addColorStop(0, `rgba(154, 198, 240, ${(0.75 * fadeOut).toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(217, 83, 58, ${(0.85 * fadeOut).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(240, 164, 77, ${(0.95 * fadeOut).toFixed(3)})`);
-        tlCtx.strokeStyle = grad;
-        tlCtx.lineWidth = 2;
-        tlCtx.beginPath();
-        tlCtx.moveTo(x1, y);
-        tlCtx.lineTo(curX, y);
-        tlCtx.stroke();
+      function drawAmbient(t) {
+        if (!ambCtx) return;
+        ambCtx.clearRect(0, 0, 1920, 1080);
+        if (t > 14.5) return;
+        const fadeIn = smoothstep(0.0, 1.0, t);
+        const fadeOut = 1 - smoothstep(13.6, 14.45, t);
+        const chill = smoothstep(4.9, 10.5, t);
+        const aBase = fadeIn * fadeOut;
+        if (aBase <= 0.005) return;
 
-        const years = [1994, 1995, 1998, 2006, 2013, 2018, 2023, 2025];
-        tlCtx.font = "15px ArchiveMono, monospace";
-        tlCtx.textAlign = "center";
-        for (const yr of years) {
-          const u = (yr - 1994) / 31;
-          const x = x1 + (x2 - x1) * u;
-          const lit = curX >= x;
-          tlCtx.fillStyle = lit
-            ? `rgba(240, 198, 138, ${(0.85 * fadeOut).toFixed(3)})`
-            : `rgba(166, 176, 192, ${(0.32 * fadeOut).toFixed(3)})`;
-          tlCtx.fillRect(x - 0.5, y - 6, 1, 12);
-          tlCtx.fillText(String(yr), x, y + 26);
+        for (const m of motes) {
+          const x = ((m.x0 + m.vx * t) % 1920 + 1920) % 1920;
+          const y = ((m.y0 + m.vy * t) % 900 + 900) % 900;
+          const pulse = 0.5 + 0.5 * Math.sin(t * 1.1 + m.phase);
+          const alpha = aBase * (0.06 + pulse * 0.14);
+          const rCol = Math.round(240 * (1 - chill) + 164 * chill);
+          const gCol = Math.round(196 * (1 - chill) + 198 * chill);
+          const bCol = Math.round(136 * (1 - chill) + 232 * chill);
+          ambCtx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha.toFixed(3)})`;
+          ambCtx.beginPath();
+          ambCtx.arc(x, y, m.r, 0, Math.PI * 2);
+          ambCtx.fill();
         }
+      }
+
+      // =====================================================================
+      // CANVAS 2 (13.7s - 25.0s): Clamor Waves -> Single Clean Golden Timeline
+      // Syncs directly to "争论、猜想与传言" (14.4-19.5s) -> "撇开情绪与喧嚣" (20.06s)
+      // -> "沿着留存至今的公开档案与时间线" (21.86-24.78s)
+      // =====================================================================
+      const sigCanvas = q("#s02-signal-canvas");
+      const sigCtx = sigCanvas ? sigCanvas.getContext("2d") : null;
+
+      function drawSignal(t) {
+        if (!sigCtx) return;
+        sigCtx.clearRect(0, 0, 1920, 1080);
+        if (t < 13.6 || t > 25.2) return;
+
+        const fadeIn = smoothstep(13.75, 14.7, t);
+        const fadeOut = 1 - smoothstep(24.3, 25.05, t);
+        const baseA = fadeIn * fadeOut;
+        if (baseA <= 0.005) return;
+
+        // 0 = swirling rumor clamor; 1 = settled single golden archival timeline
+        const settle = smoothstep(19.95, 22.05, t);
+        const sweep = smoothstep(21.75, 24.6, t);
+        const x1 = 112;
+        const x2 = 1808;
+        const yCenter = 742;
+
+        // 9 noisy clamor filaments that smoothly collapse into yCenter & fade out
+        const waveCount = 9;
+        for (let i = 0; i < waveCount; i++) {
+          const normI = (i - (waveCount - 1) / 2) / ((waveCount - 1) / 2); // -1..1
+          const ySpread = normI * 56 * (1 - settle);
+          const amp = (9 + (i % 3) * 6.5) * (1 - settle * 0.96);
+          const freq = 0.0042 + i * 0.0011;
+          const speed = (i % 2 === 0 ? 1 : -1) * (1.1 + i * 0.24);
+          const phase = t * speed + i * 1.37;
+          const waveAlpha = baseA * (0.24 - Math.abs(normI) * 0.09) * (1 - settle * 0.9);
+          if (waveAlpha <= 0.004) continue;
+
+          const grad = sigCtx.createLinearGradient(x1, yCenter + ySpread, x2, yCenter + ySpread);
+          const isWarn = i === 2 || i === 6;
+          const rgb = isWarn ? "217, 102, 82" : "164, 194, 226";
+          grad.addColorStop(0, `rgba(${rgb}, 0)`);
+          grad.addColorStop(0.16, `rgba(${rgb}, ${waveAlpha.toFixed(3)})`);
+          grad.addColorStop(0.72, `rgba(${rgb}, ${(waveAlpha * 0.85).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+          sigCtx.strokeStyle = grad;
+          sigCtx.lineWidth = 1.15;
+          sigCtx.beginPath();
+          for (let x = x1; x <= x2; x += 24) {
+            const u = (x - x1) / (x2 - x1);
+            const env = Math.sin(u * Math.PI);
+            const y =
+              yCenter +
+              ySpread +
+              (Math.sin(x * freq + phase) * amp + Math.cos(x * freq * 1.9 - phase * 0.7) * amp * 0.45) * env;
+            if (x === x1) sigCtx.moveTo(x, y);
+            else sigCtx.lineTo(x, y);
+          }
+          sigCtx.stroke();
+        }
+
+        // Clean steady archival timeline that emerges as clamor settles
+        if (settle > 0.05) {
+          const lineA = baseA * settle;
+          // Faint full-span base track
+          sigCtx.strokeStyle = `rgba(242, 237, 227, ${(0.16 * lineA).toFixed(3)})`;
+          sigCtx.lineWidth = 1;
+          sigCtx.beginPath();
+          sigCtx.moveTo(x1, yCenter);
+          sigCtx.lineTo(x2, yCenter);
+          sigCtx.stroke();
+
+          // Luminous swept amber beam
+          const beamEnd = x1 + (x2 - x1) * Math.max(0.08, sweep);
+          const gLine = sigCtx.createLinearGradient(x1, yCenter, beamEnd, yCenter);
+          gLine.addColorStop(0, `rgba(240, 164, 77, ${(0.25 * lineA).toFixed(3)})`);
+          gLine.addColorStop(0.65, `rgba(240, 186, 112, ${(0.88 * lineA).toFixed(3)})`);
+          gLine.addColorStop(1, `rgba(255, 232, 188, ${(0.98 * lineA).toFixed(3)})`);
+          sigCtx.strokeStyle = gLine;
+          sigCtx.lineWidth = 2.0;
+          sigCtx.beginPath();
+          sigCtx.moveTo(x1, yCenter);
+          sigCtx.lineTo(beamEnd, yCenter);
+          sigCtx.stroke();
+
+          // Subtle unlabelled chronological ticks (zero spoiler dates)
+          const tickCount = 15;
+          for (let k = 0; k <= tickCount; k++) {
+            const tx = x1 + ((x2 - x1) * k) / tickCount;
+            const lit = beamEnd >= tx;
+            const tall = k % 5 === 0 ? 7 : 3.5;
+            sigCtx.strokeStyle = lit
+              ? `rgba(240, 198, 138, ${(0.78 * lineA).toFixed(3)})`
+              : `rgba(180, 192, 210, ${(0.22 * lineA).toFixed(3)})`;
+            sigCtx.lineWidth = k % 5 === 0 ? 1.4 : 1.0;
+            sigCtx.beginPath();
+            sigCtx.moveTo(tx, yCenter - tall);
+            sigCtx.lineTo(tx, yCenter + tall);
+            sigCtx.stroke();
+          }
+
+          // Leading warm beacon dot
+          const glow = sigCtx.createRadialGradient(beamEnd, yCenter, 0, beamEnd, yCenter, 18);
+          glow.addColorStop(0, `rgba(255, 234, 192, ${(0.92 * lineA).toFixed(3)})`);
+          glow.addColorStop(0.45, `rgba(240, 164, 77, ${(0.42 * lineA).toFixed(3)})`);
+          glow.addColorStop(1, "rgba(240, 164, 77, 0)");
+          sigCtx.fillStyle = glow;
+          sigCtx.beginPath();
+          sigCtx.arc(beamEnd, yCenter, 18, 0, Math.PI * 2);
+          sigCtx.fill();
+        }
+      }
+
+      // =====================================================================
+      // CANVAS 3 (24.35s - 28.25s): Horizon Line Rewinds to Single Origin Point
+      // =====================================================================
+      const origCanvas = q("#s02-origin-canvas");
+      const origCtx = origCanvas ? origCanvas.getContext("2d") : null;
+
+      function drawOrigin(t) {
+        if (!origCtx) return;
+        origCtx.clearRect(0, 0, 1920, 1080);
+        if (t < 24.3) return;
+        const fadeIn = smoothstep(24.35, 25.1, t);
+        const fadeOut = 1 - smoothstep(27.5, 28.25, t);
+        const a = fadeIn * fadeOut;
+        if (a <= 0.005) return;
+
+        const pull = smoothstep(24.6, 27.6, t);
+        const cx = 960;
+        const cy = 548;
+        const halfSpan = 520 * (1 - pull * 0.72);
+
+        const grad = origCtx.createLinearGradient(cx - halfSpan, cy, cx + halfSpan, cy);
+        grad.addColorStop(0, "rgba(240, 164, 77, 0)");
+        grad.addColorStop(0.5, `rgba(240, 192, 122, ${(0.72 * a).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(240, 164, 77, 0)");
+        origCtx.strokeStyle = grad;
+        origCtx.lineWidth = 1.5;
+        origCtx.beginPath();
+        origCtx.moveTo(cx - halfSpan, cy);
+        origCtx.lineTo(cx + halfSpan, cy);
+        origCtx.stroke();
+
+        // Warm origin ember
+        const rad = 14 + pull * 10;
+        const glow = origCtx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        glow.addColorStop(0, `rgba(255, 236, 198, ${(0.95 * a).toFixed(3)})`);
+        glow.addColorStop(0.4, `rgba(240, 164, 77, ${(0.42 * a).toFixed(3)})`);
+        glow.addColorStop(1, "rgba(240, 164, 77, 0)");
+        origCtx.fillStyle = glow;
+        origCtx.beginPath();
+        origCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+        origCtx.fill();
       }
 
       const clockState = { t: 0 };
@@ -591,57 +675,98 @@
           duration: D,
           ease: "none",
           onUpdate: function () {
-            drawYearAxis(clockState.t);
+            drawAmbient(clockState.t);
+            drawSignal(clockState.t);
+            drawOrigin(clockState.t);
           },
         },
         0
       );
 
-      // SHOT 1 (0 - 15.3s)
+      // =====================================================================
+      // SHOT 1 (0.00s - 14.35s): Identity & Turning Point
+      // =====================================================================
       tl.fromTo(q("#s02-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
-      tl.fromTo(q("#s02-s1-portrait"), { scale: 1.03, x: 10, y: 8 }, { scale: 1.13, x: -12, y: -12, duration: 15.5, ease: "none" }, 0);
-      show("#s02-s1-kicker", 0.65, 0.5);
-      show("#s02-s1-name", 0.85, 0.65);
-      show("#s02-s1-dept", 1.35, 0.55);
-      tl.to(q("#s02-s1-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 4.85);
-      show("#s02-s1-f1", 4.95, 0.6);
-      show("#s02-s1-f2", 11.85, 0.6);
-      tl.to(q("#s02-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 14.7);
+      tl.fromTo(
+        q("#s02-s1-portrait"),
+        { scale: 1.04, x: 6, y: 6 },
+        { scale: 1.14, x: -10, y: -10, duration: 14.4, ease: "none" },
+        0
+      );
 
-      // SHOT 2 (14.8s - 25.3s)
-      tl.fromTo(q("#s02-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 14.8);
-      tl.fromTo(q("#s02-s2-photo"), { scale: 1.03, x: 12, y: 6 }, { scale: 1.14, x: -16, y: -8, duration: 10.6, ease: "none" }, 14.8);
-      show("#s02-s2-m1", 15.35, 0.6);
-      tl.to(q("#s02-s2-b1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 15.45);
-      show("#s02-s2-m2", 20.45, 0.6);
-      tl.to(q("#s02-s2-b2"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 20.55);
-      tl.to(q("#s02-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 24.65);
+      // 0.83s: "她叫朱令，清华大学化学系 92 级学生"
+      show("#s02-s1-kicker", 0.65, 0.5, 14);
+      show("#s02-s1-name", 0.85, 0.65, 16);
+      show("#s02-s1-dept", 1.7, 0.55, 14);
+      show("#s02-s1-cap", 1.2, 0.6, 10);
 
-      // SHOT 3 (24.75s - 42.8s)
-      tl.fromTo(q("#s02-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 24.75);
-      tl.fromTo(q("#s02-s3-photo"), { scale: 1.04, x: -14, y: 8 }, { scale: 1.16, x: 16, y: -12, duration: 18.2, ease: "none" }, 24.75);
-      show("#s02-s3-kicker", 25.2, 0.55);
-      show("#s02-s3-title", 30.2, 0.65);
-      show("#s02-s3-sub", 32.3, 0.55);
-      tl.to(q("#s02-s3-line"), { scaleX: 1, duration: 1.1, ease: "power2.out" }, 34.9);
-      show("#s02-p1", 35.1, 0.5);
-      show("#s02-p2", 36.6, 0.5);
-      show("#s02-p3", 38.1, 0.5);
-      show("#s02-p4", 39.7, 0.5);
-      tl.to(q("#s02-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 42.15);
+      // 4.95s: "四个月后，她被确诊为严重铊中毒" -> Warmth subtly chills
+      tl.to(q("#s02-s1-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 4.88);
+      show("#s02-s1-f1", 4.96, 0.6, 14);
+      tl.to(
+        q("#s02-s1-portrait"),
+        { filter: "saturate(0.28) contrast(1.1) brightness(0.84)", duration: 5.4, ease: "power1.inOut" },
+        4.95
+      );
+      tl.to(q("#s02-s1-chill"), { opacity: 1, duration: 4.5, ease: "power1.inOut" }, 4.95);
 
-      // SHOT 4 (42.25s - 55.15s)
-      tl.fromTo(q("#s02-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 42.25);
-      tl.fromTo(q("#s02-s4-photo"), { scale: 1.06 }, { scale: 1.16, duration: 12.9, ease: "none" }, 42.25);
-      show("#s02-q1", 42.95, 0.55);
-      show("#s02-q2", 45.5, 0.55);
-      show("#s02-q3", 47.7, 0.55);
+      // 8.56s: "命保住了，中枢神经却被永久摧毁"
+      show("#s02-s1-f2", 8.55, 0.6, 14);
+      // 11.80s: "从此再也没能站起来"
+      show("#s02-s1-f2sub", 11.78, 0.6, 12);
 
-      // 51.6s: Return to origin finale
-      tl.to(q("#s02-s4-qs"), { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 51.35);
-      tl.fromTo(q("#s02-s4-finale"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.75, ease: "power2.out" }, 51.8);
-      tl.to(q("#s02-s4-frule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 52.2);
-      tl.to(q("#s02-s4-finale"), { scale: 1.03, duration: 2.6, ease: "none" }, 52.5);
+      // Cross-dissolve Shot 1 -> Shot 2
+      tl.to(q("#s02-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 13.65);
+
+      // =====================================================================
+      // SHOT 2 (13.70s - 25.00s): 30 Years of Clamor -> Clean Archival Timeline
+      // =====================================================================
+      tl.fromTo(q("#s02-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 13.7);
+      tl.fromTo(
+        q("#s02-s2-photo"),
+        { scale: 1.04, x: -14, y: 8 },
+        { scale: 1.18, x: 18, y: -12, duration: 14.55, ease: "none" },
+        13.7
+      );
+
+      // 14.40s: "三十年来，围绕这起悬案的争论、猜想与传言从未停歇"
+      show("#s02-s2-kicker", 14.35, 0.5, 12);
+      show("#s02-s2-title", 14.7, 0.65, 16);
+      show("#s02-s2-sub", 15.85, 0.6, 14);
+
+      // 20.06s: "撇开情绪与喧嚣" -> Clamor dims & waves converge into one line
+      tl.to(q("#s02-s2-clamor"), { opacity: 0.26, y: -6, duration: 0.85, ease: "power2.inOut" }, 20.05);
+      tl.to(q("#s02-s2-photo"), { filter: "contrast(1.08) saturate(0.92) brightness(0.88)", duration: 1.2, ease: "power1.out" }, 20.1);
+
+      // 21.86s: "沿着留存至今的公开档案与时间线"
+      tl.to(q("#s02-s2-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 21.75);
+      show("#s02-s2-focus", 21.86, 0.65, 16);
+
+      // True rack-focus transition Shot 2 -> Shot 3 (keep archival desk gently blurred underneath)
+      tl.to(q("#s02-s2-editorial"), { opacity: 0, y: -12, duration: 0.65, ease: "power2.inOut" }, 24.25);
+      tl.to(q("#s02-s2-tag"), { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 24.25);
+      tl.to(
+        q("#s02-s2-photo"),
+        { filter: "blur(12px) contrast(1.08) saturate(0.4) brightness(0.24)", duration: 1.0, ease: "power2.inOut" },
+        24.3
+      );
+
+      // =====================================================================
+      // SHOT 3 (24.35s - 28.25s): Return to Origin Finale
+      // =====================================================================
+      tl.fromTo(q("#s02-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 24.35);
+
+      // 25.00s: "让我们回到一切的起点"
+      tl.fromTo(
+        q("#s02-s3-finale"),
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1.0, duration: 0.72, ease: "power2.out" },
+        24.92
+      );
+      tl.to(q("#s02-s3-finale"), { scale: 1.03, duration: 2.6, ease: "none" }, 25.64);
+
+      // Smooth fade to black before S03 Chapter 1 card
+      tl.to(q("#s02-outro-fade"), { opacity: 1, duration: 0.65, ease: "power1.inOut" }, 27.6);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

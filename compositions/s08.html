@@ -88,8 +88,7 @@
       width: 340px;
       height: 410px;
       overflow: hidden;
-      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 44%, #000 36%, transparent 94%);
-      mask-image: radial-gradient(ellipse 68% 72% at 50% 44%, #000 36%, transparent 94%);
+      border-radius: 10px;
       opacity: 0;
       z-index: 10;
     }
@@ -98,7 +97,31 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 20%;
-      filter: saturate(0.62) contrast(1.06) brightness(0.86);
+      filter: saturate(0.9) contrast(1.03) brightness(0.98);
+    }
+    [data-composition-id="s08"] .s1-doc-cap {
+      position: absolute;
+      right: 112px;
+      top: 560px;
+      width: 340px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+      color: rgba(235, 229, 218, 0.88);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+      z-index: 12;
+    }
+    [data-composition-id="s08"] .s1-doc-cap::before {
+      content: "";
+      width: 2.5px;
+      height: 14px;
+      background: #f0a44d;
+      flex-shrink: 0;
     }
     [data-composition-id="s08"] .s1-ed {
       position: absolute;
@@ -354,8 +377,9 @@
         </div>
         <div class="scrim-left"></div>
         <div id="s08-doc-portrait" class="s1-doc-portrait">
-          <img src="assets/images/li_shunwei.jpg" alt="李舜伟教授资料照片" />
+          <img src="assets/images/li_shunwei.jpg" alt="李舜伟教授留影" />
         </div>
+        <div id="s08-doc-cap" class="s1-doc-cap">李舜伟 · 协和医院神经内科教授</div>
         <div class="film-tag">
           <span class="film-tag-dot amber"></span>
           <span>1995.03.09 · 北京协和医院神经内科</span>
@@ -568,7 +592,8 @@
       show("#s08-s1-k", 0.85, 0.55);
       show("#s08-s1-t", 2.6, 0.6);
       tl.to(q("#s08-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 3.1);
-      tl.fromTo(q("#s08-doc-portrait"), { opacity: 0, y: 12 }, { opacity: 0.9, y: 0, duration: 0.85, ease: "power2.out" }, 2.7);
+      tl.fromTo(q("#s08-doc-portrait"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.85, ease: "power2.out" }, 2.7);
+      tl.fromTo(q("#s08-doc-cap"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.75, ease: "power2.out" }, 2.85);
       show("#s08-s1-q", 10.8, 0.65);
       show("#s08-s1-mees", 21.5, 0.6);
       tl.to(q("#s08-mees-band"), { opacity: 0.95, duration: 0.9, ease: "power2.out" }, 22.8);

@@ -153,6 +153,20 @@
       object-position: 50% 22%;
       filter: saturate(0.55) contrast(1.06) brightness(0.84);
     }
+    [data-composition-id="s15"] .sun-cap {
+      position: absolute;
+      right: 112px;
+      top: 472px;
+      width: 280px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: rgba(242, 237, 227, 0.92);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 0, 0, 0.92);
+      opacity: 0;
+      z-index: 12;
+    }
     [data-composition-id="s15"] .s3-svg {
       position: absolute;
       inset: 0;
@@ -207,9 +221,73 @@
       line-height: 1.58;
       color: rgba(210, 222, 238, 0.84);
     }
+    /* SHOT 5: Retired Officer Wang Bu's Six Perpetrator Conditions (136.55s - 169.36s) */
+    [data-composition-id="s15"] .s5-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 24% 28%, rgba(240, 164, 77, 0.08) 0%, transparent 56%),
+        radial-gradient(ellipse at 78% 68%, rgba(217, 83, 58, 0.08) 0%, transparent 58%),
+        radial-gradient(ellipse at 50% 42%, #101722 0%, #06090e 78%);
+    }
+    [data-composition-id="s15"] .s5-wrap {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 126px;
+      z-index: 12;
+      transform-origin: center center;
+    }
+    [data-composition-id="s15"] .s5-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px 52px;
+    }
+    [data-composition-id="s15"] .s5-item {
+      position: relative;
+      padding-top: 20px;
+      opacity: 0;
+    }
+    [data-composition-id="s15"] .s5-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f0a44d, rgba(240, 164, 77, 0.14));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s15"] .s5-line.red {
+      background: linear-gradient(90deg, #d9533a, rgba(217, 83, 58, 0.16));
+    }
+    [data-composition-id="s15"] .s5-idx {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+    }
+    [data-composition-id="s15"] .s5-idx.red { color: #ff8269; }
+    [data-composition-id="s15"] .s5-h {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: #f7f2e8;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+    }
+    [data-composition-id="s15"] .s5-p {
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      line-height: 1.56;
+      color: rgba(210, 222, 238, 0.86);
+    }
   </style>
 
-  <div id="root" data-composition-id="s15" data-width="1920" data-height="1080" data-duration="137.72">
+  <div id="root" data-composition-id="s15" data-width="1920" data-height="1080" data-duration="169.12">
     <div class="scene-stage">
       <div class="chapter-overlay ch-card">
         <div class="chapter-num">第五章</div>
@@ -248,8 +326,9 @@
           </div>
           <div class="scrim-left"></div>
           <div id="s15-sun-ghost" class="sun-ghost">
-            <img src="assets/images/sun_wei_college.jpg" alt="孙维大学时期资料照片" />
+            <img src="assets/images/sun_wei_college.jpg" alt="孙维大学时期留影" />
           </div>
+          <div id="s15-sun-cap" class="sun-cap">孙维 · 大学时期留影</div>
           <div class="film-tag">
             <span class="film-tag-dot"></span>
             <span>1995 夏秋 · 国家地震局 · 情景示意</span>
@@ -362,6 +441,64 @@
           </div>
         </div>
 
+        <!-- SHOT 5 (136.55s - 169.12s): 1997.04 Early Retired Officer's Six Criteria -->
+        <div id="s15-shot-5" class="film-shot" style="z-index: 12;">
+          <div class="s5-bg"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot amber"></span>
+            <span>1997.04 初 · 北京市公安局退休老公安的刑侦提醒</span>
+          </div>
+
+          <div id="s15-s5-wrap" class="s5-wrap">
+            <div id="s15-s5-k" class="kicker">1997 年 4 月初 · 专门找到朱明新夫妇</div>
+            <div id="s15-s5-t" class="title-lg">退休老公安提醒的六项作案人条件</div>
+
+            <div class="s5-grid">
+              <div id="s15-w1" class="s5-item">
+                <div id="s15-wl1" class="s5-line red"></div>
+                <div class="s5-idx red">条件 1</div>
+                <div class="s5-h">返校窗口近身投毒</div>
+                <div class="s5-p">1995 年 2 月 20 日至 3 月 3 日间，能接触朱令饮食、起居，并不使其察觉投毒。</div>
+              </div>
+
+              <div id="s15-w2" class="s5-item">
+                <div id="s15-wl2" class="s5-line"></div>
+                <div class="s5-idx">条件 2</div>
+                <div class="s5-h">熟知规律与投毒时机</div>
+                <div class="s5-p">熟知朱令的活动规律与生活习惯，掌握投毒的时机和场合。</div>
+              </div>
+
+              <div id="s15-w3" class="s5-item">
+                <div id="s15-wl3" class="s5-line red"></div>
+                <div class="s5-idx red">条件 3</div>
+                <div class="s5-h">懂得铊盐毒性毒理</div>
+                <div class="s5-p">了解铊盐的毒性特征与毒理作用机制。</div>
+              </div>
+
+              <div id="s15-w4" class="s5-item">
+                <div id="s15-wl4" class="s5-line red"></div>
+                <div class="s5-idx red">条件 4</div>
+                <div class="s5-h">可以接触到铊盐</div>
+                <div class="s5-p">具备接触并取得铊盐试剂的条件。</div>
+              </div>
+
+              <div id="s15-w5" class="s5-item">
+                <div id="s15-wl5" class="s5-line"></div>
+                <div class="s5-idx">条件 5</div>
+                <div class="s5-h">具备作案动机</div>
+                <div class="s5-p">存在针对被害人的作案动机。</div>
+              </div>
+
+              <div id="s15-w6" class="s5-item">
+                <div id="s15-wl6" class="s5-line"></div>
+                <div class="s5-idx">条件 6</div>
+                <div class="s5-h">存在异常表现</div>
+                <div class="s5-p">在案发相关时段留有异常表现。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="global-scrim"></div>
       </div>
     </div>
@@ -373,7 +510,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 137.72;
+      const D = 169.12;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -405,6 +542,7 @@
       tl.to(q("#s15-s2-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 29.0);
       show("#s15-s2-b1", 23.2, 0.6);
       tl.fromTo(q("#s15-sun-ghost"), { opacity: 0, y: 12 }, { opacity: 0.86, y: 0, duration: 0.85 }, 30.0);
+      tl.fromTo(q("#s15-sun-cap"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.75 }, 30.15);
       show("#s15-s2-b2", 34.7, 0.6);
       tl.to(q("#s15-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 39.65);
 
@@ -423,7 +561,7 @@
       show("#s15-s3-b2", 70.5, 0.6);
       tl.to(q("#s15-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 76.25);
 
-      // SHOT 4 (76.35s - 137.72s)
+      // SHOT 4 (76.35s - 137.1s)
       tl.fromTo(q("#s15-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 76.35);
       show("#s15-s4-k", 77.1, 0.55);
       show("#s15-s4-t", 82.4, 0.6);
@@ -432,6 +570,25 @@
       show("#s15-t2", 91.8, 0.6);
       show("#s15-t3", 114.0, 0.6);
       show("#s15-t4", 122.1, 0.65);
+      tl.to(q("#s15-shot-4"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 136.45);
+
+      // SHOT 5 (136.55s - 169.12s): 1997.04 Early Retired Officer's Six Criteria
+      tl.fromTo(q("#s15-shot-5"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 136.55);
+      tl.fromTo(q("#s15-s5-wrap"), { scale: 0.985 }, { scale: 1.022, duration: 32.5, ease: "none" }, 136.55);
+      show("#s15-s5-k", 137.1, 0.55);
+      show("#s15-s5-t", 139.85, 0.6);
+      show("#s15-w1", 147.75, 0.6);
+      tl.to(q("#s15-wl1"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 147.85);
+      show("#s15-w2", 156.3, 0.6);
+      tl.to(q("#s15-wl2"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 156.4);
+      show("#s15-w3", 161.5, 0.55);
+      tl.to(q("#s15-wl3"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, 161.6);
+      show("#s15-w4", 163.3, 0.55);
+      tl.to(q("#s15-wl4"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, 163.4);
+      show("#s15-w5", 165.15, 0.55);
+      tl.to(q("#s15-wl5"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, 165.25);
+      show("#s15-w6", 166.3, 0.55);
+      tl.to(q("#s15-wl6"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, 166.4);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

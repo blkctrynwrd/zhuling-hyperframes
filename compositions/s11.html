@@ -268,7 +268,7 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080" data-duration="88.73">
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080" data-duration="54.92">
     <div id="s11-doc-stage" class="doc-film-stage" data-layout-ignore>
       <!-- Original 3D 81-Tl Atomic Orbital Model (Three.js via CRT3D) -->
       <canvas id="s11-3d-canvas" class="webgl-layer s11-3d-layer" width="1920" height="1080" data-layout-ignore></canvas>
@@ -282,15 +282,15 @@
         </div>
 
         <div class="ed-left">
-          <div id="s11-s1-k" class="kicker">元素周期表第 81 号 · 符号 Tl · 银白色软重金属</div>
+          <div id="s11-s1-k" class="kicker">元素周期表第 81 号 · 符号 Tl · 银白色软重金属 · 剧毒化学品</div>
           <div id="s11-s1-t" class="title-lg">为何被称为“最隐蔽的毒药”</div>
           <div id="s11-s1-r" class="rule"></div>
           <div id="s11-s1-b1" class="block">
-            <div class="bh">国家严管无机剧毒物品</div>
-            <div class="bp">1993 年起与氰化物同列公安部《剧毒物品品名表》（B 级剧毒）</div>
+            <div class="bh">剧毒化学品 · 国家严管名录</div>
+            <div class="bp">在中华人民共和国《剧毒物品品名表（GA58-93）》（1993 年 10 月 1 日执行）中，铊与氰化物同为 A 类（氰化物属于第一类 A 级，铊盐属于第二类 B 级）</div>
           </div>
           <div id="s11-s1-b2" class="block">
-            <div class="bh" style="color:#ff8269;">溶于热水无色无味 · 不足一克致命</div>
+            <div class="bh" style="color:#ff8269;">无色无味 · 易溶于水 · 不足一克致命</div>
             <div class="bp">喝下去毫无察觉，极难在第一时间被受害者感知</div>
           </div>
         </div>
@@ -333,55 +333,9 @@
         </div>
       </div>
 
-      <!-- SHOT 3 (38.5s - 66.1s): Chemical Clarification #1 (1.5L Beer Rumor vs <20mL) -->
-      <div id="s11-shot-3" class="film-shot" style="z-index: 8;">
-        <div class="dark-lab"></div>
-        <div class="film-tag">
-          <span class="film-tag-dot blue"></span>
-          <span>化学数据核查 · 澄清误传一</span>
-        </div>
-        <div class="s2-wrap">
-          <div id="s11-s3-k" class="kicker">核对清华该课题组 1998 年《化学通报》论文</div>
-          <div id="s11-s3-t" class="title-lg">含一克纯铊，究竟需要多少溶液？</div>
-
-          <div class="vol-compare">
-            <div id="s11-v1" class="vol-col">
-              <div class="vol-num" style="color:rgba(166,176,192,0.58); text-decoration:line-through;">约 1500 毫升</div>
-              <div class="vol-lbl">网传误说：“需灌下两大瓶啤酒”</div>
-            </div>
-            <div id="s11-v2" class="vol-col">
-              <div class="vol-num" style="color:#ff8269;">不到 20 毫升</div>
-              <div class="vol-lbl">按论文每升 0.25 摩尔硝酸铊浓度实算 · 不过一小瓶指甲油的量</div>
-            </div>
-          </div>
-
-          <div id="s11-v3" class="block" style="margin-top: 46px;">
-            <div class="bh" style="color:#f0a44d;">极易悄无声息混入日常饮品</div>
-            <div class="bp">无需海量灌服，几口水杯或瓶装饮品即可达到致死剂量</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SHOT 4 (65.5s - 88.73s): Rat Poison Clarification + Criminal Case Gate -->
+      <!-- SHOT 4 (39.25s - 46.73s): Criminal Case Gate Finale (ripple-edited) -->
       <div id="s11-shot-4" class="film-shot" style="z-index: 10;">
         <div class="dark-lab"></div>
-        <div class="film-tag">
-          <span class="film-tag-dot"></span>
-          <span>毒理与常识核查 · 澄清误传二</span>
-        </div>
-
-        <div id="s11-s4-ed" class="s2-wrap">
-          <div id="s11-s4-k" class="kicker">澄清误传二 · 是否可能误食含铊鼠药？</div>
-          <div id="s11-s4-t" class="title-lg">三大客观事实排除偶然误食</div>
-          <div id="s11-s4-b1" class="block" style="margin-top: 34px;">
-            <div class="bh">九十年代欧美早已禁用硫酸铊鼠药</div>
-            <div class="bp">当时国内非法泛滥的剧毒鼠药为毒鼠强，而非铊盐</div>
-          </div>
-          <div id="s11-s4-b2" class="block">
-            <div class="bh" style="color:#ff8269;">高校宿舍内唯独一人反复摄入致死量</div>
-            <div class="bp">结合两次明显中毒高峰，偶然误食鼠药几乎不合常理</div>
-          </div>
-        </div>
 
         <div id="s11-s4-finale" class="s4-finale">
           <div class="s4-f-k">1995 年 4 月 28 日</div>
@@ -400,7 +354,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 88.73;
+      const D = 54.92;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -421,50 +375,34 @@
         }, 0);
       }
 
-      // SHOT 1 (0 - 27.1s): Full-presence 3D 81-Tl Atom Model
+      // SHOT 1 (0 - 33.4s): Full-presence 3D 81-Tl Atom Model
       tl.fromTo(canvasEl, { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
       tl.fromTo(q("#s11-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
       show("#s11-atom-note", 0.7, 0.6);
-      show("#s11-s1-k", 4.6, 0.55);
+      show("#s11-s1-k", 5.3, 0.55);
       show("#s11-s1-t", 0.85, 0.6);
       tl.to(q("#s11-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 1.4);
-      show("#s11-s1-b1", 10.0, 0.6);
-      show("#s11-s1-b2", 19.0, 0.6);
-      tl.to(q("#s11-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 26.45);
-      tl.to(canvasEl, { opacity: 0.28, duration: 0.85, ease: "power1.inOut" }, 26.45);
+      show("#s11-s1-b1", 12.1, 0.6);
+      show("#s11-s1-b2", 25.4, 0.6);
+      tl.to(q("#s11-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 32.85);
+      tl.to(canvasEl, { opacity: 0.28, duration: 0.85, ease: "power1.inOut" }, 32.85);
 
-      // SHOT 2 (26.55s - 39.1s)
-      tl.fromTo(q("#s11-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 26.55);
-      show("#s11-s2-k", 27.1, 0.55);
-      show("#s11-s2-t", 27.5, 0.6);
-      tl.to(q("#s11-triad-axis"), { scaleX: 1, duration: 1.2, ease: "power2.out" }, 28.9);
-      show("#s11-t1", 29.1, 0.55);
-      show("#s11-t2", 30.6, 0.55);
-      show("#s11-t3", 32.8, 0.55);
-      tl.to(q("#s11-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 38.45);
+      // SHOT 2 (32.95s - 47.45s): Clinical Triad Timeline
+      tl.fromTo(q("#s11-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 32.95);
+      show("#s11-s2-k", 33.55, 0.55);
+      show("#s11-s2-t", 34.0, 0.6);
+      tl.to(q("#s11-triad-axis"), { scaleX: 1, duration: 1.2, ease: "power2.out" }, 35.3);
+      show("#s11-t1", 35.65, 0.55);
+      show("#s11-t2", 37.2, 0.55);
+      show("#s11-t3", 39.65, 0.55);
+      tl.to(q("#s11-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 46.85);
 
-      // SHOT 3 (38.55s - 66.1s)
-      tl.fromTo(q("#s11-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 38.55);
-      show("#s11-s3-k", 39.2, 0.55);
-      show("#s11-s3-t", 42.6, 0.6);
-      show("#s11-v1", 46.2, 0.6);
-      show("#s11-v2", 58.4, 0.65);
-      show("#s11-v3", 62.1, 0.6);
-      tl.to(q("#s11-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 65.45);
-
-      // SHOT 4 (65.55s - 88.73s)
-      tl.fromTo(q("#s11-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 65.55);
-      show("#s11-s4-k", 66.2, 0.55);
-      show("#s11-s4-t", 66.8, 0.6);
-      show("#s11-s4-b1", 69.5, 0.6);
-      show("#s11-s4-b2", 75.2, 0.6);
-
-      // 81.2s: Criminal Case Gate Finale
-      tl.to(q("#s11-s4-ed"), { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 80.8);
-      tl.to(canvasEl, { opacity: 0.08, duration: 0.8, ease: "power2.inOut" }, 80.8);
-      tl.fromTo(q("#s11-s4-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 81.25);
-      tl.fromTo(q("#s11-s4-finale"), { scale: 0.96 }, { scale: 1.03, duration: 7.4, ease: "none" }, 81.25);
-      tl.to(q("#s11-s4-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 82.0);
+      // SHOT 4 (47.55s - 54.92s): Criminal Case Gate Finale
+      tl.fromTo(q("#s11-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, 47.55);
+      tl.to(canvasEl, { opacity: 0.08, duration: 0.8, ease: "power2.inOut" }, 47.1);
+      tl.fromTo(q("#s11-s4-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 47.55);
+      tl.fromTo(q("#s11-s4-finale"), { scale: 0.96 }, { scale: 1.03, duration: 7.3, ease: "none" }, 47.55);
+      tl.to(q("#s11-s4-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 48.3);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

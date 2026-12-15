@@ -149,6 +149,20 @@
       object-position: 50% 24%;
       filter: saturate(0.55) contrast(1.06) brightness(0.84);
     }
+    [data-composition-id="s17"] .sun-cap {
+      position: absolute;
+      right: 120px;
+      top: 544px;
+      width: 340px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: rgba(235, 229, 218, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+      z-index: 12;
+    }
     [data-composition-id="s17"] .s2-wrap {
       position: absolute;
       left: 112px;
@@ -244,7 +258,7 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080" data-duration="159.4">
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080" data-duration="123.14">
     <div id="s17-doc-stage" class="doc-film-stage" data-layout-ignore>
 
       <!-- SHOT 1 (0 - 45.7s): April 2013 Second Tsunami & Mailgate Corroboration -->
@@ -253,13 +267,14 @@
         <div id="s17-sun-ghost" class="sun-ghost">
           <img src="assets/images/sun_wei_outdoor.jpg" alt="孙维历史照片" />
         </div>
+        <div id="s17-sun-cap" class="sun-cap">孙维 · 公开留影</div>
         <div class="film-tag">
           <span class="film-tag-dot amber"></span>
           <span>2013.04 · 二次舆论海啸与证据印证</span>
         </div>
 
         <div class="ed-left">
-          <div id="s17-s1-k" class="kicker">2013 年 4 月 · 复旦投毒案引燃全网记忆</div>
+          <div id="s17-s1-k" class="kicker">2013 年 4 月 · 复旦投毒案引发公众再度关注</div>
           <div id="s17-s1-t" class="title-lg">时隔七年的二十二字回应</div>
           <div id="s17-s1-r" class="rule"></div>
           <div id="s17-s1-b1" class="block">
@@ -273,36 +288,7 @@
         </div>
       </div>
 
-      <!-- SHOT 2 (45.1s - 83.8s): Two Rational Boundaries -->
-      <div id="s17-shot-2" class="film-shot" style="z-index: 6;">
-        <div class="dark-slate"></div>
-        <div class="film-tag">
-          <span class="film-tag-dot"></span>
-          <span>2013 · 冷静审视风暴的两道理性边界</span>
-        </div>
-
-        <div class="s2-wrap">
-          <div id="s17-s2-k" class="kicker" style="color:rgba(164,198,232,0.92);">越是汹涌的舆论，越要守住证据底线</div>
-          <div id="s17-s2-t" class="title-lg">两道不可跨越的理性边界</div>
-
-          <div class="bound-split">
-            <div id="s17-bd1" class="bd-col">
-              <div id="s17-bdb1" class="bd-bar"></div>
-              <div class="kicker" style="opacity:1; color:rgba(164,198,232,0.9);">边界 零一</div>
-              <div class="bd-h">“邮件门”摧毁公信力<br />却依然无法定罪</div>
-              <div class="bd-p">黑客本人亦承认几十封邮件并无商量掩盖罪行的直接实锤：有罪者会组织洗白，蒙冤者同样可能请朋友澄清。</div>
-            </div>
-            <div id="s17-bd2" class="bd-col">
-              <div id="s17-bdb2" class="bd-bar red"></div>
-              <div class="kicker red" style="opacity:1;">边界 零二</div>
-              <div class="bd-h">不实谣言的反噬</div>
-              <div class="bd-p">“箱子搜出咖啡杯”“图书馆书留指纹”等谣言一旦被戳破，整场讨论立刻失焦为“指控方是不是在造谣”。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SHOT 3 (83.2s - 128.5s): 2013.05.08 Official Police Statement (Rostrum Macro) -->
+      <!-- SHOT 3 (45.2s - 92.3s): 2013.05.08 Official Police Statement (Rostrum Macro) -->
       <div id="s17-shot-3" class="film-shot" style="z-index: 8;">
         <div class="dark-slate"></div>
         <div class="film-tag">
@@ -325,7 +311,7 @@
             </div>
             <div id="s17-f3" class="five-row">
               <span class="five-num">其三四</span>
-              <span class="five-txt" style="color:#ffb19f;">近半年接报、场所无监控，痕迹物证灭失，未获直接证据</span>
+              <span class="five-txt" style="color:#ffb19f;">近半年接报、场所无监控，痕迹物证早已流失，未获直接证据</span>
             </div>
             <div id="s17-f4" class="five-row">
               <span class="five-num">其五</span>
@@ -378,7 +364,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 159.4;
+      const D = 123.14;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -391,46 +377,37 @@
       show("#s17-s1-k", 0.85, 0.55);
       show("#s17-s1-t", 12.7, 0.6);
       tl.to(q("#s17-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 13.2);
-      tl.fromTo(q("#s17-sun-ghost"), { opacity: 0, scale: 1.02 }, { opacity: 0.84, scale: 1.1, duration: 32, ease: "none" }, 12.7);
-      tl.to(q("#s17-sun-ghost"), { opacity: 0.84, duration: 0.8 }, 12.7);
+      tl.fromTo(q("#s17-sun-ghost"), { opacity: 0, y: 10 }, { opacity: 0.84, y: 0, duration: 0.85, ease: "power2.out" }, 12.7);
+      tl.fromTo(q("#s17-sun-ghost img"), { scale: 1.02 }, { scale: 1.1, duration: 32, ease: "none" }, 12.7);
+      tl.fromTo(q("#s17-sun-cap"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.75 }, 12.85);
       show("#s17-s1-b1", 17.2, 0.65);
       show("#s17-s1-b2", 28.5, 0.65);
       tl.to(q("#s17-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 45.05);
 
-      // SHOT 2 (45.15s - 83.8s)
-      tl.fromTo(q("#s17-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 45.15);
-      show("#s17-s2-k", 45.8, 0.55);
-      show("#s17-s2-t", 46.5, 0.6);
-      show("#s17-bd1", 50.3, 0.6);
-      tl.to(q("#s17-bdb1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 50.4);
-      show("#s17-bd2", 70.0, 0.6);
-      tl.to(q("#s17-bdb2"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 70.1);
-      tl.to(q("#s17-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 83.15);
+      // SHOT 3 (45.2s - 92.3s)
+      tl.fromTo(q("#s17-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 45.2);
+      tl.fromTo(q("#s17-police-doc"), { scale: 0.96, y: 18 }, { scale: 1.06, y: -14, duration: 47.0, ease: "none" }, 45.2);
+      show("#s17-s3-k", 49.5, 0.55);
+      show("#s17-s3-t", 55.8, 0.6);
+      show("#s17-f1", 58.5, 0.55);
+      show("#s17-f2", 66.6, 0.55);
+      show("#s17-f3", 73.15, 0.55);
+      show("#s17-f4", 85.4, 0.55);
+      tl.to(q("#s17-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 91.7);
 
-      // SHOT 3 (83.25s - 128.5s)
-      tl.fromTo(q("#s17-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 83.25);
-      tl.fromTo(q("#s17-police-doc"), { scale: 0.96, y: 18 }, { scale: 1.06, y: -14, duration: 45.2, ease: "none" }, 83.25);
-      show("#s17-s3-k", 87.5, 0.55);
-      show("#s17-s3-t", 94.0, 0.6);
-      show("#s17-f1", 96.5, 0.55);
-      show("#s17-f2", 104.6, 0.55);
-      show("#s17-f3", 111.1, 0.55);
-      show("#s17-f4", 121.6, 0.55);
-      tl.to(q("#s17-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 127.85);
+      // SHOT 4 (91.8s - 123.14s)
+      tl.fromTo(q("#s17-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 91.8);
+      tl.fromTo(q("#s17-sanlian"), { scale: 0.97, y: 10 }, { scale: 1.05, y: -10, duration: 22, ease: "none" }, 91.8);
+      show("#s17-s4-k", 92.35, 0.55);
+      show("#s17-s4-t", 93.05, 0.6);
+      tl.to(q("#s17-s4-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 93.55);
+      show("#s17-s4-b1", 96.15, 0.6);
+      tl.fromTo(q("#s17-dong"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.75 }, 96.15);
 
-      // SHOT 4 (127.95s - 159.4s)
-      tl.fromTo(q("#s17-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 127.95);
-      tl.fromTo(q("#s17-sanlian"), { scale: 0.97, y: 10 }, { scale: 1.05, y: -10, duration: 22, ease: "none" }, 127.95);
-      show("#s17-s4-k", 128.6, 0.55);
-      show("#s17-s4-t", 129.3, 0.6);
-      tl.to(q("#s17-s4-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 129.8);
-      show("#s17-s4-b1", 132.4, 0.6);
-      tl.fromTo(q("#s17-dong"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.75 }, 132.4);
-
-      // 149.8s: 5 Years Later Hair Foreshadow Finale
-      tl.to([q("#s17-s4-ed"), q("#s17-s4-docs")], { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 149.6);
-      tl.fromTo(q("#s17-s4-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 150.2);
-      tl.fromTo(q("#s17-s4-finale"), { scale: 0.96 }, { scale: 1.035, duration: 9.0, ease: "none" }, 150.2);
+      // 110.65s: 5 Years Later Hair Foreshadow Finale
+      tl.to([q("#s17-s4-ed"), q("#s17-s4-docs")], { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 110.25);
+      tl.fromTo(q("#s17-s4-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 110.7);
+      tl.fromTo(q("#s17-s4-finale"), { scale: 0.96 }, { scale: 1.035, duration: 12.0, ease: "none" }, 110.7);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

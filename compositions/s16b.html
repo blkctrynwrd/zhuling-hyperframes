@@ -17,52 +17,6 @@
       z-index: 30;
       pointer-events: none;
     }
-    [data-composition-id="s16b"] .phase-pill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      padding: 8px 18px;
-      background: rgba(9, 13, 20, 0.86);
-      border: 1px solid rgba(200, 75, 49, 0.65);
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #ff9a85;
-      opacity: 0;
-    }
-    [data-composition-id="s16b"] .corner-chip {
-      position: absolute;
-      padding: 10px 20px;
-      background: rgba(9, 14, 22, 0.88);
-      border: 1px solid rgba(242, 237, 227, 0.24);
-      font-family: var(--font-sans);
-      font-size: 21px;
-      font-weight: 700;
-      color: #f4efe6;
-      letter-spacing: 0.05em;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-    }
-    [data-composition-id="s16b"] .corner-chip.crimson {
-      border-color: rgba(217, 75, 50, 0.8);
-      background: rgba(28, 12, 12, 0.9);
-      color: #ffd5cc;
-    }
-    [data-composition-id="s16b"] .corner-chip.amber {
-      border-color: rgba(240, 164, 77, 0.75);
-      background: rgba(28, 20, 10, 0.9);
-      color: #ffe2bd;
-    }
-    [data-composition-id="s16b"] .chip-sub {
-      display: block;
-      margin-top: 3px;
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 400;
-      color: #b4bfd0;
-      letter-spacing: 0.08em;
-    }
     [data-composition-id="s16b"] .big-metric {
       position: absolute;
       left: 50%;
@@ -91,119 +45,9 @@
       letter-spacing: 0.12em;
     }
 
-    /* Act 2A: Full-Bleed Cinematic CRT Night Illustration + Borderless Cards */
-    [data-composition-id="s16b"] .cine-bg-layer {
-      position: absolute;
-      inset: 0;
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
-      z-index: 18;
-      opacity: 0;
-      pointer-events: none;
-    }
-    [data-composition-id="s16b"] .cine-bg-layer img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform-origin: center center;
-      filter: contrast(1.05) saturate(0.95);
-    }
-    [data-composition-id="s16b"] .cine-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(6, 9, 14, 0.58) 0%,
-        rgba(6, 9, 14, 0.08) 32%,
-        rgba(6, 9, 14, 0.16) 66%,
-        rgba(6, 9, 14, 0.9) 100%
-      );
-      pointer-events: none;
-    }
-    [data-composition-id="s16b"] .cine-slate-right {
-      position: absolute;
-      top: 0;
-      right: 0;
-      max-width: 540px;
-      padding: 20px 28px;
-      background: rgba(8, 12, 19, 0.76);
-      border: none;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.58);
-      opacity: 0;
-    }
-    [data-composition-id="s16b"] .cine-slate-kicker {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.16em;
-      color: #ff9a85;
-      margin-bottom: 6px;
-    }
-    [data-composition-id="s16b"] .cine-slate-title {
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 700;
-      color: #f6f1e7;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
-    }
-    [data-composition-id="s16b"] .cine-slate-body {
-      font-family: var(--font-sans);
-      font-size: 17px;
-      line-height: 1.56;
-      color: #cfd8e6;
-    }
-    [data-composition-id="s16b"] .cine-stat-stack {
-      position: absolute;
-      right: 0;
-      bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    [data-composition-id="s16b"] .cine-stat-strip {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 16px;
-      padding: 13px 24px;
-      background: rgba(9, 13, 21, 0.76);
-      border: none;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.52);
-      opacity: 0;
-    }
-    [data-composition-id="s16b"] .cine-stat-num {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      color: #f0a44d;
-    }
-    [data-composition-id="s16b"] .cine-stat-txt {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      color: #f4efe6;
-      letter-spacing: 0.04em;
-    }
-    [data-composition-id="s16b"] .cine-niangzi-strip {
-      padding: 11px 22px;
-      background: rgba(24, 12, 13, 0.78);
-      border: none;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 700;
-      color: #ffb2a2;
-      letter-spacing: 0.06em;
-      opacity: 0;
-    }
-
     /* =====================================================================
-       A+B HYBRID DOCUMENTARY CINEMA STAGE (loc 104.6s - 212.6s | 1746-1854s)
-       Zero PPT boxes, zero frames, pure filmic camera motion & live edits
+       A+B HYBRID DOCUMENTARY CINEMA STAGE (loc 0.00s - 212.6s | 1642-1854s)
+       Zero PPT boxes, zero frames, pure Chinese, continuous camera motion
        ===================================================================== */
     [data-composition-id="s16b"] .doc-film-stage {
       position: absolute;
@@ -212,9 +56,718 @@
       height: 1080px;
       background: #06090e;
       z-index: 22;
-      opacity: 0;
+      opacity: 1;
       overflow: hidden;
       pointer-events: none;
+    }
+    [data-composition-id="s16b"] .global-bottom-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 9, 14, 0.34) 0%,
+        rgba(6, 9, 14, 0) 18%,
+        rgba(6, 9, 14, 0) 74%,
+        rgba(6, 9, 14, 0.92) 100%
+      );
+      pointer-events: none;
+      z-index: 26;
+    }
+    [data-composition-id="s16b"] .shot-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s16b"] .shot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    [data-composition-id="s16b"] .shot-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+      pointer-events: none;
+      z-index: 6;
+    }
+    [data-composition-id="s16b"] .film-tag-dot.amber {
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
+    }
+
+    /* --- SHOT A (0.00s - 18.65s): 2006 Lunar New Year Night Anonymous Post --- */
+    [data-composition-id="s16b"] .sa-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.92) 0%, rgba(6, 9, 14, 0.72) 40%, rgba(6, 9, 14, 0.14) 72%, rgba(6, 9, 14, 0.24) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.04) 30%, rgba(6, 9, 14, 0.9) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s16b"] .sa-editorial {
+      position: absolute;
+      left: 98px;
+      top: 176px;
+      width: 820px;
+      z-index: 12;
+    }
+    [data-composition-id="s16b"] .sa-kicker {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sa-rule {
+      width: 180px;
+      height: 1.5px;
+      margin: 22px 0 30px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s16b"] .sa-platform {
+      font-family: var(--font-sans);
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: rgba(212, 222, 236, 0.86);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sa-title {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.06em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sa-notes {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    [data-composition-id="s16b"] .sa-note-item {
+      position: relative;
+      padding-left: 24px;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sa-note-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2.5px;
+      background: #f0a44d;
+    }
+    [data-composition-id="s16b"] .sa-note-item.crimson::before {
+      background: #d9533a;
+    }
+    [data-composition-id="s16b"] .sa-note-main {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.48;
+      letter-spacing: 0.05em;
+      color: #f4ece0;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .sa-note-sub {
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      color: rgba(206, 218, 232, 0.82);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+    }
+
+    /* --- SHOT B (17.95s - 47.15s): Hacker Interception & Email Migration --- */
+    [data-composition-id="s16b"] .sb-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.88) 0%, rgba(6, 9, 14, 0.64) 44%, rgba(6, 9, 14, 0.14) 76%, rgba(6, 9, 14, 0.34) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.42) 0%, rgba(6, 9, 14, 0.06) 30%, rgba(6, 9, 14, 0.9) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s16b"] .sb-editorial {
+      position: absolute;
+      left: 98px;
+      top: 152px;
+      width: 780px;
+      z-index: 12;
+    }
+    [data-composition-id="s16b"] .sb-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: rgba(164, 198, 232, 0.9);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sb-title {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.06em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sb-title em {
+      font-style: normal;
+      color: #ff8269;
+    }
+    [data-composition-id="s16b"] .sb-sub {
+      margin-top: 16px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      line-height: 1.6;
+      color: rgba(214, 224, 238, 0.88);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sb-switch-note {
+      margin-top: 30px;
+      padding-left: 20px;
+      position: relative;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sb-switch-note::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2.5px;
+      background: #f0a44d;
+    }
+    [data-composition-id="s16b"] .sb-switch-h {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: #f5cc96;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s16b"] .sb-switch-p {
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      color: rgba(206, 218, 234, 0.84);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s16b"] .sb-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 68% 60% at 50% 45%, rgba(6, 9, 14, 0.48) 0%, rgba(4, 6, 10, 0.88) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    [data-composition-id="s16b"] .sb-finale {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: 1220px;
+      text-align: center;
+      z-index: 14;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sb-f-kicker {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      letter-spacing: 0.14em;
+      color: rgba(220, 228, 240, 0.9);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .sb-f-title {
+      margin-top: 22px;
+      font-family: var(--font-serif);
+      font-size: 92px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #f7f2e8;
+      text-shadow: 0 10px 44px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sb-f-rule {
+      width: 220px;
+      height: 1.5px;
+      margin: 24px auto 18px;
+      background: linear-gradient(90deg, transparent, rgba(217, 83, 58, 0.92), transparent);
+      transform-origin: center center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s16b"] .sb-f-sub {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      letter-spacing: 0.22em;
+      color: #ff9c87;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+
+    /* --- SHOT C (46.45s - 62.90s): 2006 Winter Study & Inner Circle Constellation --- */
+    [data-composition-id="s16b"] .sc-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(270deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.78) 40%, rgba(6, 9, 14, 0.16) 72%, rgba(6, 9, 14, 0.26) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.04) 30%, rgba(6, 9, 14, 0.9) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s16b"] .sc-editorial {
+      position: absolute;
+      left: 1050px;
+      right: 96px;
+      top: 144px;
+      z-index: 12;
+    }
+    [data-composition-id="s16b"] .sc-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sc-title {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: 0.06em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sc-rule {
+      width: 170px;
+      height: 1.5px;
+      margin: 22px 0 26px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.88), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s16b"] .sc-cluster-row {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-top: 12px;
+    }
+    [data-composition-id="s16b"] .sc-orbit-svg {
+      width: 260px;
+      height: 240px;
+      overflow: visible;
+      flex-shrink: 0;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sc-cluster-copy {
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sc-cluster-num {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      color: #f0a44d;
+      letter-spacing: 0.06em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .sc-cluster-desc {
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(220, 228, 240, 0.88);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s16b"] .sc-niangzi {
+      margin-top: 34px;
+      padding-left: 22px;
+      position: relative;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sc-niangzi::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2.5px;
+      background: #d9533a;
+    }
+    [data-composition-id="s16b"] .sc-niangzi-lbl {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      color: rgba(210, 220, 234, 0.8);
+    }
+    [data-composition-id="s16b"] .sc-niangzi-val {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ff9c87;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.98);
+    }
+
+    /* --- SHOT D (62.20s - 80.10s): 2006 Internet Cafe · 9 Roles & Operational Rules --- */
+    [data-composition-id="s16b"] .sd-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.78) 46%, rgba(6, 9, 14, 0.24) 76%, rgba(6, 9, 14, 0.42) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.46) 0%, rgba(6, 9, 14, 0.06) 30%, rgba(6, 9, 14, 0.92) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s16b"] .sd-stage {
+      position: absolute;
+      left: 98px;
+      right: 110px;
+      top: 136px;
+      z-index: 12;
+    }
+    [data-composition-id="s16b"] .sd-head {
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sd-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s16b"] .sd-title-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+    [data-composition-id="s16b"] .sd-count {
+      font-family: var(--font-mono);
+      font-size: 74px;
+      font-weight: 700;
+      color: #f0a44d;
+      line-height: 1;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .sd-title {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .sd-roles-wrap {
+      margin-top: 34px;
+      width: 900px;
+    }
+    [data-composition-id="s16b"] .sd-roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 44px;
+    }
+    [data-composition-id="s16b"] .sd-role {
+      position: relative;
+      padding-top: 14px;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sd-role-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 54px;
+      height: 2px;
+      background: rgba(164, 198, 232, 0.85);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s16b"] .sd-role-idx {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: rgba(164, 198, 232, 0.78);
+    }
+    [data-composition-id="s16b"] .sd-role-name {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #f4ece0;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .sd-roles-more {
+      margin-top: 22px;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      letter-spacing: 0.1em;
+      color: rgba(196, 208, 224, 0.78);
+      opacity: 0;
+    }
+    /* Phase D2: Crimson Operational Directives */
+    [data-composition-id="s16b"] .sd-ops-stage {
+      position: absolute;
+      left: 0;
+      top: 186px;
+      width: 1520px;
+      z-index: 14;
+    }
+    [data-composition-id="s16b"] .sd-ops-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.24em;
+      color: #ff8269;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sd-ops-row {
+      margin-top: 26px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      gap: 54px;
+    }
+    [data-composition-id="s16b"] .sd-op-item {
+      position: relative;
+      padding-bottom: 12px;
+      flex-shrink: 0;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sd-op-txt {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      color: #f7f2e8;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .sd-op-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, #d9533a, rgba(217, 83, 58, 0.22));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s16b"] .sd-warn {
+      margin-top: 46px;
+      padding-left: 26px;
+      position: relative;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .sd-warn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: #f0a44d;
+      box-shadow: 0 0 12px rgba(240, 164, 77, 0.7);
+    }
+    [data-composition-id="s16b"] .sd-warn-lbl {
+      font-family: var(--font-sans);
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      color: rgba(240, 186, 120, 0.88);
+    }
+    [data-composition-id="s16b"] .sd-warn-txt {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffd8c4;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.98);
+    }
+
+    /* --- SHOT E (79.40s - 105.10s): Cautious Discipline Rules & Unified Talking Points --- */
+    [data-composition-id="s16b"] .se-ambience {
+      position: absolute;
+      inset: -40px;
+      background: url("assets/images/s16b_emailgate_night.jpg") center/cover no-repeat;
+      filter: blur(26px) brightness(0.16) saturate(0.45);
+      transform: scale(1.1);
+    }
+    [data-composition-id="s16b"] .se-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 74% 66% at 50% 44%, rgba(14, 22, 34, 0.18) 0%, rgba(5, 8, 13, 0.92) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s16b"] .se-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 45%;
+      z-index: 12;
+    }
+    [data-composition-id="s16b"] .se-part1 {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 158px;
+    }
+    [data-composition-id="s16b"] .se-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.24em;
+      color: #ff8269;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .se-rules-wrap {
+      position: relative;
+      margin-top: 34px;
+      padding-left: 40px;
+    }
+    [data-composition-id="s16b"] .se-spine {
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: linear-gradient(180deg, #d9533a 0%, rgba(240, 164, 77, 0.72) 100%);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+    [data-composition-id="s16b"] .se-quote-block {
+      margin-bottom: 48px;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .se-q-idx {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: #f0a44d;
+      margin-bottom: 10px;
+    }
+    [data-composition-id="s16b"] .se-q-body {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.62;
+      letter-spacing: 0.04em;
+      color: #f5efe4;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s16b"] .se-mark {
+      position: relative;
+      display: inline-block;
+      padding: 0 4px;
+    }
+    [data-composition-id="s16b"] .se-mark-bg {
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 14%;
+      bottom: 10%;
+      background: rgba(217, 83, 58, 0.34);
+      border-bottom: 2px solid rgba(255, 130, 105, 0.85);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 0;
+    }
+    [data-composition-id="s16b"] .se-mark-bg.amber {
+      background: rgba(240, 164, 77, 0.28);
+      border-bottom-color: rgba(240, 164, 77, 0.85);
+    }
+    [data-composition-id="s16b"] .se-mark-txt {
+      position: relative;
+      z-index: 1;
+    }
+    /* Part E2: Unified Narrative Template */
+    [data-composition-id="s16b"] .se-part2 {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 238px;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .se-p2-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.26em;
+      color: rgba(164, 198, 232, 0.88);
+    }
+    [data-composition-id="s16b"] .se-p2-title {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .se-axis {
+      width: 100%;
+      height: 1.5px;
+      margin: 44px 0 42px;
+      background: linear-gradient(90deg, #d9533a 0%, rgba(240, 164, 77, 0.82) 52%, rgba(164, 198, 232, 0.32) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s16b"] .se-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 54px;
+    }
+    [data-composition-id="s16b"] .se-pillar {
+      position: relative;
+      padding-left: 22px;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .se-pillar::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2.5px;
+      background: #f0a44d;
+    }
+    [data-composition-id="s16b"] .se-pillar.crimson::before {
+      background: #d9533a;
+    }
+    [data-composition-id="s16b"] .se-pillar-idx {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.22em;
+      color: rgba(240, 176, 102, 0.86);
+    }
+    [data-composition-id="s16b"] .se-pillar-h {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: 0.06em;
+      color: #f7f2e8;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.98);
     }
     [data-composition-id="s16b"] .film-shot {
       position: absolute;
@@ -871,21 +1424,326 @@
       background: #eca349;
       box-shadow: 0 0 12px rgba(236, 163, 73, 0.65);
     }
+
+    /* =====================================================================
+       SHOT 5 (210.3s - 224.01s | 31:07 - 31:19): Five-Year Seal -> 2013 Spring Re-emergence
+       Unified Documentary Cinema Style (Zero PPT Boxes, Pure Chinese)
+       ===================================================================== */
+    [data-composition-id="s16b"] #s16b-shot-5 {
+      z-index: 18;
+      background: #06090e;
+    }
+    [data-composition-id="s16b"] .s5-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) saturate(0.52) brightness(0.36);
+      will-change: transform, filter;
+    }
+    [data-composition-id="s16b"] .s5-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(8, 12, 20, 0.36) 0%, rgba(4, 6, 10, 0.88) 78%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.56) 0%, rgba(6, 9, 14, 0.14) 30%, rgba(6, 9, 14, 0.94) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s16b"] .s5-warm-veil {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(217, 83, 58, 0.16) 0%, rgba(240, 164, 77, 0.06) 44%, rgba(6, 9, 14, 0) 76%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+    [data-composition-id="s16b"] .s5-phase1 {
+      position: absolute;
+      left: 50%;
+      top: 344px;
+      transform: translate(-50%, -50%);
+      width: 1240px;
+      text-align: center;
+      z-index: 12;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s5-p1-kicker {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.28em;
+      color: rgba(164, 198, 232, 0.88);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s16b"] .s5-p1-title {
+      margin-top: 18px;
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #f4efe6;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s16b"] .s5-p1-sub {
+      margin-top: 16px;
+      font-family: var(--font-sans);
+      font-size: 24px;
+      letter-spacing: 0.16em;
+      color: rgba(206, 218, 234, 0.82);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s16b"] .s5-phase2 {
+      position: absolute;
+      left: 50%;
+      top: 374px;
+      transform: translate(-50%, -50%);
+      width: 1320px;
+      text-align: center;
+      z-index: 14;
+      opacity: 0;
+    }
+    [data-composition-id="s16b"] .s5-p2-kicker {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      letter-spacing: 0.24em;
+      color: #f0a44d;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s16b"] .s5-p2-main {
+      margin-top: 20px;
+      font-family: var(--font-serif);
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: 0.1em;
+      color: #f7f2e8;
+      text-shadow: 0 10px 42px rgba(0, 0, 0, 0.99);
+    }
+    [data-composition-id="s16b"] .s5-p2-rule {
+      width: 240px;
+      height: 1.5px;
+      margin: 28px auto 0;
+      background: linear-gradient(90deg, transparent, rgba(217, 83, 58, 0.92), rgba(240, 164, 77, 0.9), transparent);
+      transform-origin: center center;
+      transform: scaleX(0);
+    }
   </style>
   <div id="root" data-composition-id="s16b" data-width="1920" data-height="1080" data-duration="224.01">
     <div class="scene-stage">
       <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
 
-      <!-- Act 2A (46.2s - 62.3s): 2006 Winter Night CRT Study Illustration -->
-      <div id="s16b-bg-2a" class="cine-bg-layer" data-layout-ignore>
-        <img id="s16b-kb-2a" src="assets/images/s16b_emailgate_night.jpg" alt="2006年冬夜书房电脑与往来通信情景示意" />
-        <div class="cine-scrim"></div>
-      </div>
-
       <!-- ================================================================
-           A+B HYBRID DOCUMENTARY CINEMA STAGE (104.6s - 212.6s | 1746-1854s)
+           A+B HYBRID DOCUMENTARY CINEMA STAGE (0.00s - 212.6s | 1642-1854s)
            ================================================================ -->
       <div id="s16b-doc-stage" class="doc-film-stage" data-layout-ignore>
+
+        <!-- SHOT A (0.00s - 18.65s): 2006 Lunar New Year Night & Anonymous Post -->
+        <div id="s16b-shot-a" class="film-shot" style="z-index: 4;">
+          <div class="shot-photo-wrap">
+            <img id="s16b-sa-photo" class="shot-photo" src="assets/images/s16b_cny_winter_night_2006.jpg" alt="2006年农历大年初一北京雪夜居民楼与窗内微蓝屏幕光情景示意" />
+          </div>
+          <div class="sa-scrim"></div>
+          <canvas id="s16b-sa-canvas" class="shot-canvas" width="1920" height="1080"></canvas>
+          <div class="film-tag">
+            <span class="film-tag-dot amber"></span>
+            <span>2006.01.29 · 农历大年初一 · 情景示意</span>
+          </div>
+          <div class="sa-editorial">
+            <div id="s16b-sa-kicker" class="sa-kicker">2006 年 1 月 29 日 · 农历大年初一</div>
+            <div id="s16b-sa-rule" class="sa-rule"></div>
+            <div id="s16b-sa-plat" class="sa-platform">新浪网突发匿名帖</div>
+            <div id="s16b-sa-title" class="sa-title">《我们替孙维辩护的真相》</div>
+            <div class="sa-notes">
+              <div id="s16b-sa-n1" class="sa-note-item">
+                <div class="sa-note-main">发帖人自称孙维同班同学</div>
+                <div class="sa-note-sub">声称因“良心不安”决定公开内幕</div>
+              </div>
+              <div id="s16b-sa-n2" class="sa-note-item crimson">
+                <div class="sa-note-main">随帖附上声明发布前的《回帖纲要》</div>
+                <div class="sa-note-sub">直指 2005 年底网络声援背后的内部联络</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOT B (17.95s - 47.15s): Hacker Interception & Email Migration -->
+        <div id="s16b-shot-b" class="film-shot" style="z-index: 6;">
+          <div class="shot-photo-wrap">
+            <img id="s16b-sb-photo" class="shot-photo" src="assets/images/s16b_network_intercept_2006.jpg" alt="2006年夜间宽带调制解调器与网络通信指示灯情景示意" />
+          </div>
+          <div class="sb-scrim"></div>
+          <canvas id="s16b-sb-canvas" class="shot-canvas" width="1920" height="1080"></canvas>
+          <div id="s16b-sb-veil" class="sb-veil"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>2006.01 · 邮箱攻破与信号截获 · 情景示意</span>
+          </div>
+          <div id="s16b-sb-ed" class="sb-editorial">
+            <div id="s16b-sb-kicker" class="sb-kicker">并非同盟成员反水</div>
+            <div id="s16b-sb-title" class="sb-title">黑客<em>“追铊”</em>攻破同盟成员邮箱</div>
+            <div id="s16b-sb-sub" class="sb-sub">他故意假借同学口吻放出《回帖纲要》，意在瓦解对方阵营</div>
+            <div id="s16b-sb-switch" class="sb-switch-note">
+              <div class="sb-switch-h">察觉被盗 · 集体改换谷歌邮箱</div>
+              <div class="sb-switch-p">原电子邮箱通道关闭，双方往来通信随之中断</div>
+            </div>
+          </div>
+          <div id="s16b-sb-finale" class="sb-finale">
+            <div id="s16b-sb-fk" class="sb-f-kicker">黑客旋即将此前截获的数十封往来邮件公之于众</div>
+            <div id="s16b-sb-ft" class="sb-f-title">“邮件门”</div>
+            <div id="s16b-sb-fr" class="sb-f-rule"></div>
+            <div id="s16b-sb-fs" class="sb-f-sub">2006 年大年初一 · 往来通信全面曝光</div>
+          </div>
+        </div>
+
+        <!-- SHOT C (46.45s - 62.90s): 2006 Winter Study & Core Coordination Constellation -->
+        <div id="s16b-shot-c" class="film-shot" style="z-index: 8;">
+          <div class="shot-photo-wrap">
+            <img id="s16b-sc-photo" class="shot-photo" src="assets/images/s16b_emailgate_night.jpg" alt="2006年冬夜书房电脑与往来通信情景示意" />
+          </div>
+          <div class="sc-scrim"></div>
+          <div class="film-tag">
+            <span class="film-tag-dot amber"></span>
+            <span>2005.12 — 2006.01 · 往来通信与核心协同 · 情景示意</span>
+          </div>
+          <div class="sc-editorial">
+            <div id="s16b-sc-kicker" class="sc-kicker">曝光的《回帖纲要》与往来通信</div>
+            <div id="s16b-sc-title" class="sc-title">并非零散自发<br />而是紧密协同的组织行动</div>
+            <div id="s16b-sc-rule" class="sc-rule"></div>
+            <div class="sc-cluster-row">
+              <svg id="s16b-sc-orbit" class="sc-orbit-svg" viewBox="0 0 260 240">
+                <circle cx="130" cy="120" r="82" fill="none" stroke="rgba(242, 237, 227, 0.14)" stroke-width="1" stroke-dasharray="3 5" />
+                <line id="sc-l1" x1="130" y1="120" x2="130" y2="38" stroke="rgba(240, 164, 77, 0.72)" stroke-width="1.4" />
+                <line id="sc-l2" x1="130" y1="120" x2="208" y2="92" stroke="rgba(240, 164, 77, 0.72)" stroke-width="1.4" />
+                <line id="sc-l3" x1="130" y1="120" x2="184" y2="188" stroke="rgba(240, 164, 77, 0.72)" stroke-width="1.4" />
+                <line id="sc-l4" x1="130" y1="120" x2="76" y2="188" stroke="rgba(240, 164, 77, 0.72)" stroke-width="1.4" />
+                <line id="sc-l5" x1="130" y1="120" x2="52" y2="92" stroke="rgba(240, 164, 77, 0.72)" stroke-width="1.4" />
+                <circle id="sc-n1" cx="130" cy="38" r="7" fill="#f0a44d" />
+                <circle id="sc-n2" cx="208" cy="92" r="7" fill="#f0a44d" />
+                <circle id="sc-n3" cx="184" cy="188" r="7" fill="#f0a44d" />
+                <circle id="sc-n4" cx="76" cy="188" r="7" fill="#f0a44d" />
+                <circle id="sc-n5" cx="52" cy="92" r="7" fill="#f0a44d" />
+                <circle cx="130" cy="120" r="24" fill="rgba(217, 83, 58, 0.22)" stroke="#ff8269" stroke-width="1.8" />
+                <circle cx="130" cy="120" r="8" fill="#ff8269" />
+                <text x="130" y="162" text-anchor="middle" fill="#f7f2e8" stroke="#06090e" stroke-width="6" paint-order="stroke" stroke-linejoin="round" font-size="15" font-weight="700" font-family="ArchiveSans, sans-serif" letter-spacing="2">孙维核心</text>
+              </svg>
+              <div id="s16b-sc-copy" class="sc-cluster-copy">
+                <div class="sc-cluster-num">五至六位亲密同学</div>
+                <div class="sc-cluster-desc">以孙维为核心联络枢纽<br />分工撰稿、统一跟帖节奏</div>
+              </div>
+            </div>
+            <div id="s16b-sc-niangzi" class="sc-niangzi">
+              <div class="sc-niangzi-lbl">往来邮件中，女生们彼此互称</div>
+              <div class="sc-niangzi-val">“娘子们”</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOT D (62.20s - 80.10s): 2006 Internet Cafe · 9 Roles & Anti-Tracking Directives -->
+        <div id="s16b-shot-d" class="film-shot" style="z-index: 10;">
+          <div class="shot-photo-wrap">
+            <img id="s16b-sd-photo" class="shot-photo" src="assets/images/s16b_netcafe_2006.jpg" alt="2006年深夜网吧多台老式显示器排布情景示意" />
+          </div>
+          <div class="sd-scrim"></div>
+          <canvas id="s16b-sd-canvas" class="shot-canvas" width="1920" height="1080"></canvas>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>《回帖纲要》 · 角色分工与匿名规则 · 情景示意</span>
+          </div>
+          <div class="sd-stage">
+            <div id="s16b-sd-head" class="sd-head">
+              <div class="sd-kicker">纲要细化的发帖分工</div>
+              <div class="sd-title-row">
+                <span id="s16b-sd-count" class="sd-count">01</span>
+                <span class="sd-title">类预设发帖角色</span>
+              </div>
+            </div>
+            <div id="s16b-sd-roles" class="sd-roles-wrap">
+              <div class="sd-roles-grid">
+                <div id="sd-r1" class="sd-role"><div id="sd-rb1" class="sd-role-bar"></div><div class="sd-role-idx">角色 一</div><div class="sd-role-name">大学同班同学</div></div>
+                <div id="sd-r2" class="sd-role"><div id="sd-rb2" class="sd-role-bar"></div><div class="sd-role-idx">角色 二</div><div class="sd-role-name">高中同学</div></div>
+                <div id="sd-r3" class="sd-role"><div id="sd-rb3" class="sd-role-bar"></div><div class="sd-role-idx">角色 三</div><div class="sd-role-name">旁观者</div></div>
+                <div id="sd-r4" class="sd-role"><div id="sd-rb4" class="sd-role-bar"></div><div class="sd-role-idx">角色 四</div><div class="sd-role-name">社团人</div></div>
+                <div id="sd-r5" class="sd-role"><div id="sd-rb5" class="sd-role-bar"></div><div class="sd-role-idx">角色 五</div><div class="sd-role-name">校友</div></div>
+                <div id="sd-r6" class="sd-role"><div id="sd-rb6" class="sd-role-bar"></div><div class="sd-role-idx">角色 六</div><div class="sd-role-name">长辈熟人</div></div>
+              </div>
+              <div id="s16b-sd-more" class="sd-roles-more">……纲要逐类编排，共计覆盖九类不同身份视角</div>
+            </div>
+
+            <div class="sd-ops-stage">
+              <div id="s16b-sd-opk" class="sd-ops-kicker">逐条标明的操作细则</div>
+              <div class="sd-ops-row">
+                <div id="sd-op1" class="sd-op-item">
+                  <div class="sd-op-txt">“须立刻跟帖”</div>
+                  <div id="sd-opl1" class="sd-op-line"></div>
+                </div>
+                <div id="sd-op2" class="sd-op-item">
+                  <div class="sd-op-txt">“须旧账号”</div>
+                  <div id="sd-opl2" class="sd-op-line"></div>
+                </div>
+                <div id="sd-op3" class="sd-op-item">
+                  <div class="sd-op-txt">“多马甲 · 不同网络地址”</div>
+                  <div id="sd-opl3" class="sd-op-line"></div>
+                </div>
+              </div>
+              <div id="s16b-sd-warn" class="sd-warn">
+                <div class="sd-warn-lbl">特别叮嘱</div>
+                <div class="sd-warn-txt">“有顾虑的最好不用自家电脑”</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOT E (79.40s - 105.10s): Cautious Discipline Rules & Unified Talking Points -->
+        <div id="s16b-shot-e" class="film-shot" style="z-index: 12;">
+          <div class="se-ambience"></div>
+          <div class="se-vignette"></div>
+          <canvas id="s16b-se-canvas" class="shot-canvas" width="1920" height="1080"></canvas>
+          <div class="film-tag">
+            <span class="film-tag-dot"></span>
+            <span>《回帖纲要》 · 纪律提醒与统一口径</span>
+          </div>
+          <div id="s16b-se-cam" class="se-cam">
+            <div id="s16b-se-p1" class="se-part1">
+              <div id="s16b-se-kicker" class="se-kicker">极其谨慎的纪律提醒</div>
+              <div class="se-rules-wrap">
+                <div id="s16b-se-spine" class="se-spine"></div>
+                <div id="s16b-se-q1" class="se-quote-block">
+                  <div class="se-q-idx">第一条 · 事实核对</div>
+                  <div class="se-q-body">
+                    “关键事实如果年久记不清，<span class="se-mark"><span id="se-m1" class="se-mark-bg"></span><span class="se-mark-txt">千万先和我确认</span></span>，宁可不写，<span class="se-mark"><span id="se-m2" class="se-mark-bg"></span><span class="se-mark-txt">绝不能自相矛盾</span></span>”
+                  </div>
+                </div>
+                <div id="s16b-se-q2" class="se-quote-block">
+                  <div class="se-q-idx">第二条 · 信息防线</div>
+                  <div class="se-q-body">
+                    “所有网上信息<span class="se-mark"><span id="se-m3" class="se-mark-bg amber"></span><span class="se-mark-txt">朱令家人都会看到</span></span>，<span class="se-mark"><span id="se-m4" class="se-mark-bg"></span><span class="se-mark-txt">不要透露</span></span>现在的生活、工作和联系方式”
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="s16b-se-p2" class="se-part2">
+              <div class="se-p2-kicker">统一口径模板</div>
+              <div class="se-p2-title">三项被反复强调的叙事基调</div>
+              <div id="s16b-se-axis" class="se-axis"></div>
+              <div class="se-pillars">
+                <div id="se-pil1" class="se-pillar">
+                  <div class="se-pillar-idx">口径 一</div>
+                  <div class="se-pillar-h">宿舍一直和睦</div>
+                </div>
+                <div id="se-pil2" class="se-pillar">
+                  <div class="se-pillar-idx">口径 二</div>
+                  <div class="se-pillar-h">孙维家庭朴实</div>
+                </div>
+                <div id="se-pil3" class="se-pillar crimson">
+                  <div class="se-pillar-idx">口径 三</div>
+                  <div class="se-pillar-h">朱令课外活动多<br />且很少在宿舍</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- SHOT 1 (104.6s - 133.9s): Live Macro Document Edit (Draft -> Final) -->
         <div id="s16b-shot-1" class="film-shot">
@@ -1026,49 +1884,36 @@
           </div>
         </div>
 
+        <!-- SHOT 5 (210.3s - 224.01s): Five-Year Sealed Silence -> 2013 Spring Re-emergence -->
+        <div id="s16b-shot-5" class="film-shot">
+          <div class="shot-photo-wrap">
+            <img id="s16b-s5-photo" class="s5-photo" src="assets/images/s15b_sealed_case_1998.jpg" alt="封存案卷与五年沉寂情景示意" />
+          </div>
+          <div class="s5-scrim"></div>
+          <div id="s16b-s5-warm" class="s5-warm-veil"></div>
+          <canvas id="s16b-s5-canvas" class="shot-canvas" width="1920" height="1080"></canvas>
+          <div class="film-tag">
+            <span class="film-tag-dot amber"></span>
+            <span>2008 — 2013 · 五年沉寂与再度回响</span>
+          </div>
+
+          <div id="s16b-s5-p1" class="s5-phase1">
+            <div class="s5-p1-kicker">2008 — 2013</div>
+            <div class="s5-p1-title">案卷深锁 · 信息不公开</div>
+            <div class="s5-p1-sub">一晃又是五年</div>
+          </div>
+
+          <div id="s16b-s5-p2" class="s5-phase2">
+            <div id="s16b-s5-p2k" class="s5-p2-kicker">2013 年春 · 上海高校饮水机投毒案</div>
+            <div id="s16b-s5-p2m" class="s5-p2-main">十八年前的旧案<br />再次被公众提起</div>
+            <div id="s16b-s5-rule" class="s5-p2-rule"></div>
+          </div>
+        </div>
+
+        <div class="global-bottom-scrim" data-layout-ignore></div>
       </div>
 
       <div class="scrim-vignette" data-layout-ignore></div>
-
-      <div class="overlay-stage">
-        <div id="b16b-1" class="phase-pill">2006.01.29 · “邮件门”爆发</div>
-        <div id="b16b-2" class="phase-pill">《回帖纲要》· 九类角色与纪律</div>
-
-        <div id="c16b-hack" class="corner-chip crimson" style="top:0; right:0;">
-          黑客“追铊” · 截获数十封邮件
-          <span class="chip-sub">同盟察觉后集体改换谷歌邮箱</span>
-        </div>
-
-        <div id="c16b-org" class="corner-chip amber" style="top:0; right:0;">
-          核心 5–6 人 · “娘子们”
-          <span class="chip-sub">9 类发帖角色 · 统一口径</span>
-        </div>
-
-        <!-- Act 2A Borderless Film Slate & Highlight Strips -->
-        <div id="s16b-slate-2a" class="cine-slate-right">
-          <div class="cine-slate-kicker">2006.01.29 · 往来通信曝光 · 情景示意</div>
-          <div class="cine-slate-title">并非零散自发，而是紧密协同</div>
-          <div class="cine-slate-body">从曝光的《回帖纲要》与往来通信看，2005 年底的声援并非零散自发，而是由核心小组统一协调的组织行动。</div>
-        </div>
-        <div class="cine-stat-stack">
-          <div id="s16b-note-2a" class="cine-stat-strip">
-            <span class="cine-stat-num">5–6 人</span>
-            <span class="cine-stat-txt">以孙维为核心 · 亲密同学协同配合</span>
-          </div>
-          <div id="s16b-note-2b" class="cine-niangzi-strip">
-            往来邮件内彼此互称：“娘子们”
-          </div>
-        </div>
-
-        <div id="c16b-2013" class="big-metric" style="border-color:rgba(255,90,61,0.85);">
-          <div class="big-metric-val" style="font-size:76px;">2013 春</div>
-          <div class="big-metric-lbl">十八年旧案 · 重回公众视野</div>
-        </div>
-      </div>
-
-      <div class="crt-scanlines" data-layout-ignore></div>
-      <div class="crt-bezel" data-layout-ignore></div>
-      <div class="crt-corners" data-layout-ignore></div>
     </div>
   </div>
   <script>
@@ -1083,6 +1928,277 @@
       const draw3d = window.CRT3D
         ? window.CRT3D.mount(canvasEl, "ch5-s16b-emailgate", { duration: D, ts: {"hack":22.91,"gmail":33.2,"act2":46.62,"roles":62.43,"rules":79.43,"act3":105.12,"diff":123.93,"act4":154.41,"lss":163.54,"act5":176.83,"docs2008":188.55,"spark2013":214.89} })
         : null;
+
+      // Deterministic Shot A Canvas: subtle winter snow flurries & faint CRT window pulse (0 - 18.8s)
+      const saCanvas = q("#s16b-sa-canvas");
+      const saCtx = saCanvas ? saCanvas.getContext("2d") : null;
+      function drawShotA(t) {
+        if (!saCtx) return;
+        saCtx.clearRect(0, 0, 1920, 1080);
+        if (t < 0 || t > 18.9) return;
+        for (let i = 0; i < 42; i++) {
+          const seed = i * 97.31;
+          const x = ((seed * 19.7 + t * (16 + (i % 5) * 6) + Math.sin(t * 0.7 + i) * 26) % 1920 + 1920) % 1920;
+          const y = ((seed * 11.3 + t * (28 + (i % 7) * 7)) % 1080 + 1080) % 1080;
+          const r = 1.0 + (i % 3) * 0.65;
+          const a = (0.12 + 0.16 * (0.5 + 0.5 * Math.sin(t * 1.4 + i))) * (y > 880 ? 0.3 : 1);
+          saCtx.fillStyle = `rgba(218, 232, 248, ${a.toFixed(3)})`;
+          saCtx.beginPath();
+          saCtx.arc(x, y, r, 0, Math.PI * 2);
+          saCtx.fill();
+        }
+      }
+
+      // Deterministic Shot B Canvas: mail-relay interception, breach vector, snap & leaked ribbons (17.8s - 47.4s)
+      const sbCanvas = q("#s16b-sb-canvas");
+      const sbCtx = sbCanvas ? sbCanvas.getContext("2d") : null;
+      function drawShotB(t) {
+        if (!sbCtx) return;
+        sbCtx.clearRect(0, 0, 1920, 1080);
+        if (t < 17.7 || t > 47.5) return;
+
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const pIntro = clamp((t - 18.2) / 1.4, 0, 1);
+        const pBreach = clamp((t - 23.06) / 1.3, 0, 1);
+        const pSnap = clamp((t - 33.35) / 1.1, 0, 1);
+        const pLeak = clamp((t - 39.1) / 1.6, 0, 1);
+        const fadeOutFinale = 1 - clamp((t - 38.85) / 0.85, 0, 1);
+
+        // Anchor coordinates in lower-left / center-right dark negative space above subtitle zone
+        const x1 = 150, y1 = 684;
+        const x2 = 1138, y2 = 556;
+        const cx = 640, cy = 518;
+
+        sbCtx.shadowColor = "rgba(4, 6, 10, 0.94)";
+        sbCtx.shadowBlur = 10;
+
+        // Helper for quadratic bezier point
+        const qPt = (u, ax, ay, bx, by, px, py) => {
+          const m = 1 - u;
+          return [m * m * ax + 2 * m * u * bx + u * u * px, m * m * ay + 2 * m * u * by + u * u * py];
+        };
+
+        // 1. Original private email relay arc (snaps at 33.35s)
+        if (pIntro > 0) {
+          const lineAlpha = pIntro * (1 - pSnap * 0.75) * fadeOutFinale;
+          sbCtx.save();
+          sbCtx.strokeStyle = `rgba(164, 198, 232, ${(0.52 * lineAlpha).toFixed(3)})`;
+          sbCtx.lineWidth = 1.6;
+          sbCtx.setLineDash([7, 7]);
+          sbCtx.lineDashOffset = -t * 28;
+          sbCtx.beginPath();
+          if (pSnap < 0.05) {
+            sbCtx.moveTo(x1, y1);
+            sbCtx.quadraticCurveTo(cx, cy, x2, y2);
+          } else {
+            // Split arc with growing gap around u = 0.52
+            const gap = 0.06 + pSnap * 0.14;
+            const steps = 18;
+            for (let i = 0; i <= steps; i++) {
+              const u = (i / steps) * (0.5 - gap);
+              const [px, py] = qPt(u, x1, y1, cx, cy, x2, y2);
+              if (i === 0) sbCtx.moveTo(px, py);
+              else sbCtx.lineTo(px, py);
+            }
+            for (let i = 0; i <= steps; i++) {
+              const u = 0.5 + gap + (i / steps) * (0.5 - gap);
+              const [px, py] = qPt(u, x1, y1, cx, cy, x2, y2);
+              if (i === 0) sbCtx.moveTo(px, py);
+              else sbCtx.lineTo(px, py);
+            }
+          }
+          sbCtx.stroke();
+          sbCtx.restore();
+
+          // Endpoints
+          const nodes = [
+            { x: x1, y: y1, lbl: "同盟邮箱" },
+            { x: x2, y: y2, lbl: "往来节点" },
+          ];
+          for (const nd of nodes) {
+            sbCtx.fillStyle = `rgba(164, 198, 232, ${(0.85 * lineAlpha).toFixed(3)})`;
+            sbCtx.beginPath();
+            sbCtx.arc(nd.x, nd.y, 4.5, 0, Math.PI * 2);
+            sbCtx.fill();
+            sbCtx.font = "15px ArchiveSans, sans-serif";
+            sbCtx.fillStyle = `rgba(210, 224, 240, ${(0.76 * lineAlpha).toFixed(3)})`;
+            sbCtx.fillText(nd.lbl, nd.x - 28, nd.y + 26);
+          }
+
+          // Flowing mail packets along the curve before snap
+          if (pSnap < 0.85) {
+            for (let k = 0; k < 5; k++) {
+              const u = ((t * 0.22 + k * 0.2) % 1);
+              const [px, py] = qPt(u, x1, y1, cx, cy, x2, y2);
+              sbCtx.fillStyle = `rgba(198, 224, 250, ${(0.72 * (1 - pSnap) * fadeOutFinale).toFixed(3)})`;
+              sbCtx.beginPath();
+              sbCtx.arc(px, py, 3, 0, Math.PI * 2);
+              sbCtx.fill();
+            }
+          }
+        }
+
+        // 2. Crimson hacker breach vector cutting into the arc at u = 0.52 (23.06s+)
+        if (pBreach > 0) {
+          const [ix, iy] = qPt(0.52, x1, y1, cx, cy, x2, y2);
+          const hx = 430, hy = 802;
+          const curX = hx + (ix - hx) * pBreach;
+          const curY = hy + (iy - hy) * pBreach;
+
+          sbCtx.save();
+          sbCtx.strokeStyle = `rgba(229, 86, 60, ${(0.86 * fadeOutFinale).toFixed(3)})`;
+          sbCtx.lineWidth = 2;
+          sbCtx.beginPath();
+          sbCtx.moveTo(hx, hy);
+          sbCtx.lineTo(curX, curY);
+          sbCtx.stroke();
+
+          // Expanding radar ring at interception point
+          if (pBreach > 0.85) {
+            const pulse = ((t - 23.8) * 0.65) % 1;
+            sbCtx.strokeStyle = `rgba(255, 128, 102, ${((1 - pulse) * 0.65 * fadeOutFinale).toFixed(3)})`;
+            sbCtx.lineWidth = 1.4;
+            sbCtx.beginPath();
+            sbCtx.arc(ix, iy, 8 + pulse * 48, 0, Math.PI * 2);
+            sbCtx.stroke();
+
+            sbCtx.fillStyle = `rgba(255, 130, 105, ${(0.95 * fadeOutFinale).toFixed(3)})`;
+            sbCtx.beginPath();
+            sbCtx.arc(ix, iy, 5.5, 0, Math.PI * 2);
+            sbCtx.fill();
+
+            sbCtx.font = "700 16px ArchiveSans, sans-serif";
+            sbCtx.fillStyle = `rgba(255, 166, 146, ${(0.92 * fadeOutFinale).toFixed(3)})`;
+            sbCtx.fillText("黑客“追铊”截获点", ix - 68, iy - 18);
+          }
+          sbCtx.restore();
+        }
+
+        // 3. Migrated shielded channel toward upper-right (33.35s+)
+        if (pSnap > 0.15 && fadeOutFinale > 0.01) {
+          const mx1 = 790, my1 = 538;
+          const mx2 = 1140, my2 = 426;
+          const prog = clamp((t - 34.0) / 1.4, 0, 1);
+          const ex = mx1 + (mx2 - mx1) * prog;
+          const ey = my1 + (my2 - my1) * prog;
+          sbCtx.save();
+          sbCtx.strokeStyle = `rgba(240, 164, 77, ${(0.76 * fadeOutFinale).toFixed(3)})`;
+          sbCtx.lineWidth = 1.5;
+          sbCtx.setLineDash([4, 5]);
+          sbCtx.beginPath();
+          sbCtx.moveTo(mx1, my1);
+          sbCtx.lineTo(ex, ey);
+          sbCtx.stroke();
+          if (prog > 0.6) {
+            sbCtx.fillStyle = `rgba(240, 164, 77, ${(0.9 * fadeOutFinale).toFixed(3)})`;
+            sbCtx.beginPath();
+            sbCtx.arc(ex, ey, 4.5, 0, Math.PI * 2);
+            sbCtx.fill();
+            sbCtx.font = "16px ArchiveSans, sans-serif";
+            sbCtx.fillText("集体改换谷歌邮箱", mx2 - 126, my2 - 14);
+          }
+          sbCtx.restore();
+        }
+
+        // 4. Radiating mail-header light streaks for "数十封往来邮件公之于众" (39.1s+)
+        if (pLeak > 0) {
+          const ox = 960, oy = 475;
+          sbCtx.save();
+          for (let i = 0; i < 28; i++) {
+            const ang = (i / 28) * Math.PI * 2 + 0.18;
+            const len = (140 + (i % 5) * 95) * pLeak;
+            const drift = ((t - 39.1) * (18 + (i % 4) * 9)) % 120;
+            const r0 = 70 + drift;
+            const r1 = r0 + len * 0.55;
+            const grad = sbCtx.createLinearGradient(
+              ox + Math.cos(ang) * r0, oy + Math.sin(ang) * r0,
+              ox + Math.cos(ang) * r1, oy + Math.sin(ang) * r1
+            );
+            grad.addColorStop(0, "rgba(255, 130, 105, 0)");
+            grad.addColorStop(0.5, `rgba(255, 142, 118, ${(0.24 * pLeak).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(240, 180, 110, 0)");
+            sbCtx.strokeStyle = grad;
+            sbCtx.lineWidth = i % 3 === 0 ? 1.8 : 1.0;
+            sbCtx.beginPath();
+            sbCtx.moveTo(ox + Math.cos(ang) * r0, oy + Math.sin(ang) * r0);
+            sbCtx.lineTo(ox + Math.cos(ang) * r1, oy + Math.sin(ang) * r1);
+            sbCtx.stroke();
+          }
+          sbCtx.restore();
+        }
+      }
+
+      // Deterministic Shot D Canvas: subtle screen-node pings along the receding CRT row (62.0s - 80.2s)
+      const sdCanvas = q("#s16b-sd-canvas");
+      const sdCtx = sdCanvas ? sdCanvas.getContext("2d") : null;
+      const sdCountEl = q("#s16b-sd-count");
+      function drawShotD(t) {
+        if (!sdCtx) return;
+        sdCtx.clearRect(0, 0, 1920, 1080);
+        if (t < 62.0 || t > 80.3) return;
+
+        // Deterministic 01 -> 09 counter synced to 62.9s - 71.0s
+        if (sdCountEl) {
+          const prog = Math.max(0, Math.min(1, (t - 63.0) / 7.8));
+          const num = Math.min(9, Math.max(1, Math.floor(1 + prog * 8.4)));
+          sdCountEl.textContent = "0" + num;
+        }
+
+        // Receding CRT monitor anchor positions on right half of s16b_netcafe_2006.jpg
+        const monitors = [
+          { x: 685, y: 405 },
+          { x: 965, y: 392 },
+          { x: 1142, y: 382 },
+          { x: 1266, y: 376 },
+          { x: 1358, y: 372 },
+          { x: 1430, y: 368 },
+          { x: 1488, y: 365 },
+        ];
+        const hotPhase = t >= 71.88;
+        for (let i = 0; i < monitors.length; i++) {
+          const m = monitors[i];
+          const phase = ((t * 0.72 + i * 0.37) % 1);
+          const alpha = Math.sin(phase * Math.PI) * (hotPhase ? 0.55 : 0.32);
+          const r = 6 + phase * (hotPhase ? 34 : 22);
+          sdCtx.strokeStyle = hotPhase
+            ? `rgba(255, 130, 105, ${alpha.toFixed(3)})`
+            : `rgba(164, 198, 232, ${alpha.toFixed(3)})`;
+          sdCtx.lineWidth = 1.4;
+          sdCtx.beginPath();
+          sdCtx.arc(m.x, m.y, r, 0, Math.PI * 2);
+          sdCtx.stroke();
+        }
+      }
+
+      // Deterministic Shot E Canvas: subtle archival light-beam sweep & floating dust motes (79.2s - 105.2s)
+      const seCanvas = q("#s16b-se-canvas");
+      const seCtx = seCanvas ? seCanvas.getContext("2d") : null;
+      function drawShotE(t) {
+        if (!seCtx) return;
+        seCtx.clearRect(0, 0, 1920, 1080);
+        if (t < 79.1 || t > 105.3) return;
+
+        // Slow diagonal volumetric light shaft drifting right
+        const bx = 560 + ((t - 79.2) / 26.0) * 820;
+        const g = seCtx.createLinearGradient(bx - 260, 0, bx + 260, 1080);
+        g.addColorStop(0, "rgba(164, 198, 232, 0)");
+        g.addColorStop(0.5, "rgba(164, 198, 232, 0.045)");
+        g.addColorStop(1, "rgba(164, 198, 232, 0)");
+        seCtx.fillStyle = g;
+        seCtx.fillRect(0, 0, 1920, 1080);
+
+        // Subtle floating dust particles
+        for (let i = 0; i < 30; i++) {
+          const s = i * 61.7;
+          const x = ((s * 29.1 + t * (8 + (i % 4) * 3)) % 1920 + 1920) % 1920;
+          const y = ((s * 17.3 - t * (5 + (i % 5) * 2.5)) % 920 + 920) % 920;
+          const a = 0.09 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.1 + i));
+          seCtx.fillStyle = `rgba(235, 226, 210, ${a.toFixed(3)})`;
+          seCtx.beginPath();
+          seCtx.arc(x, y, 1.1 + (i % 3) * 0.5, 0, Math.PI * 2);
+          seCtx.fill();
+        }
+      }
 
       // Deterministic documentary audio waveform for Shot 3 (154.3s - 176.9s)
       const waveCanvas = q("#s16b-wave-canvas");
@@ -1130,6 +2246,103 @@
         }
       }
 
+      // Deterministic Shot 5 Canvas: subtle five-year silent timeline (2008 -> 2013) & 2013 spring ripple (210.2s - 224.01s)
+      const s5Canvas = q("#s16b-s5-canvas");
+      const s5Ctx = s5Canvas ? s5Canvas.getContext("2d") : null;
+      function drawShot5(t) {
+        if (!s5Ctx) return;
+        s5Ctx.clearRect(0, 0, 1920, 1080);
+        if (t < 210.0) return;
+
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const fadeIn = clamp((t - 210.4) / 0.9, 0, 1);
+        const pYears = clamp((t - 210.7) / 4.0, 0, 1);
+        const pSpark = clamp((t - 214.74) / 1.4, 0, 1);
+
+        // Subtle floating dust motes (cool slate during 2008-2012, warming slightly after 2013 spring)
+        for (let i = 0; i < 36; i++) {
+          const s = (i + 1) * 73.13;
+          const x = ((s * 23.7 + t * (9 + (i % 4) * 3.5)) % 1920 + 1920) % 1920;
+          const y = ((s * 13.9 - t * (5 + (i % 5) * 2.2)) % 880 + 880) % 880 + 20;
+          const a = (0.08 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.3 + i))) * fadeIn;
+          s5Ctx.fillStyle = pSpark > 0.2
+            ? `rgba(246, 204, 152, ${a.toFixed(3)})`
+            : `rgba(184, 210, 238, ${a.toFixed(3)})`;
+          s5Ctx.beginPath();
+          s5Ctx.arc(x, y, 1.0 + (i % 3) * 0.55, 0, Math.PI * 2);
+          s5Ctx.fill();
+        }
+
+        // Minimal frameless horizontal five-year timeline at y = 694 (well above bottom 172px caption safe zone)
+        const x0 = 360;
+        const x1 = 1560;
+        const y = 694;
+        const years = ["2008", "2009", "2010", "2011", "2012", "2013"];
+        const curX = x0 + (x1 - x0) * pYears;
+
+        s5Ctx.save();
+        // Base hairline track
+        s5Ctx.strokeStyle = `rgba(242, 237, 227, ${(0.16 * fadeIn).toFixed(3)})`;
+        s5Ctx.lineWidth = 1.4;
+        s5Ctx.beginPath();
+        s5Ctx.moveTo(x0, y);
+        s5Ctx.lineTo(x1, y);
+        s5Ctx.stroke();
+
+        // Active advancing line
+        const grad = s5Ctx.createLinearGradient(x0, y, x1, y);
+        grad.addColorStop(0, `rgba(164, 198, 232, ${(0.72 * fadeIn).toFixed(3)})`);
+        grad.addColorStop(0.78, `rgba(240, 164, 77, ${(0.82 * fadeIn).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(217, 83, 58, ${(0.95 * fadeIn).toFixed(3)})`);
+        s5Ctx.strokeStyle = grad;
+        s5Ctx.lineWidth = 2.2;
+        s5Ctx.beginPath();
+        s5Ctx.moveTo(x0, y);
+        s5Ctx.lineTo(curX, y);
+        s5Ctx.stroke();
+
+        // Year ticks & labels
+        s5Ctx.textAlign = "center";
+        for (let i = 0; i < years.length; i++) {
+          const frac = i / (years.length - 1);
+          const tx = x0 + (x1 - x0) * frac;
+          const reached = pYears >= frac - 0.01;
+          const is2013 = i === years.length - 1;
+
+          s5Ctx.fillStyle = is2013 && pSpark > 0.05
+            ? `rgba(255, 130, 105, ${(0.95 * fadeIn).toFixed(3)})`
+            : reached
+              ? `rgba(242, 237, 227, ${(0.82 * fadeIn).toFixed(3)})`
+              : `rgba(184, 200, 220, ${(0.34 * fadeIn).toFixed(3)})`;
+          s5Ctx.beginPath();
+          s5Ctx.arc(tx, y, is2013 && pSpark > 0.05 ? 6 : reached ? 3.8 : 2.6, 0, Math.PI * 2);
+          s5Ctx.fill();
+
+          s5Ctx.font = is2013 ? "700 18px ArchiveMono, monospace" : "15px ArchiveMono, monospace";
+          s5Ctx.fillStyle = is2013 && pSpark > 0.05
+            ? `rgba(240, 184, 114, ${(0.96 * fadeIn).toFixed(3)})`
+            : reached
+              ? `rgba(220, 230, 242, ${(0.78 * fadeIn).toFixed(3)})`
+              : `rgba(160, 178, 200, ${(0.36 * fadeIn).toFixed(3)})`;
+          s5Ctx.fillText(years[i], tx, y + 32);
+        }
+
+        // Restrained expanding ripple at 2013 terminal once narration mentions 2013 spring
+        if (pSpark > 0) {
+          for (let k = 0; k < 2; k++) {
+            const ph = ((t - 214.74) * 0.42 + k * 0.5) % 1;
+            const r = 10 + ph * 64;
+            const alpha = (1 - ph) * 0.52 * pSpark;
+            s5Ctx.strokeStyle = `rgba(255, 130, 105, ${alpha.toFixed(3)})`;
+            s5Ctx.lineWidth = 1.4;
+            s5Ctx.beginPath();
+            s5Ctx.arc(x1, y, r, 0, Math.PI * 2);
+            s5Ctx.stroke();
+          }
+        }
+        s5Ctx.restore();
+      }
+
       const clockState = { t: 0 };
       tl.to(
         clockState,
@@ -1138,48 +2351,173 @@
           duration: D,
           ease: "none",
           onUpdate: function () {
-            if (draw3d) draw3d(clockState.t);
+            drawShotA(clockState.t);
+            drawShotB(clockState.t);
+            drawShotD(clockState.t);
+            drawShotE(clockState.t);
             drawWave(clockState.t);
+            drawShot5(clockState.t);
           },
         },
         0
       );
 
-      const show = (sel, at, dur = 0.45) => {
+      const show = (sel, at, dur = 0.55) => {
         const el = q(sel);
         if (el) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       };
-      const hide = (sel, at, dur = 0.35) => {
+      const hide = (sel, at, dur = 0.4) => {
         const el = q(sel);
         if (el) tl.to(el, { opacity: 0, duration: dur, ease: "power1.inOut" }, at);
       };
 
-      // Acts 1 & 2 (unchanged)
-      show("#b16b-1", 0.35);
-      hide("#b16b-1", 46.35);
-      show("#b16b-2", 62.15);
-      hide("#b16b-2", 104.55);
+      // =====================================================================
+      // PART 1: A+B HYBRID DOCUMENTARY CINEMA SEQUENCE (0.00s - 104.60s | 27:22-29:06)
+      // =====================================================================
 
-      // Act 2A (46.2s - 62.3s): Full-bleed CRT Night Illustration + Slow Ken Burns + Borderless Cards
-      tl.fromTo(q("#s16b-bg-2a"), { opacity: 0 }, { opacity: 1, duration: 0.65, ease: "power1.inOut" }, 46.2);
-      tl.fromTo(q("#s16b-kb-2a"), { scale: 1.0, x: 0 }, { scale: 1.08, x: -16, duration: 16.4, ease: "none" }, 46.2);
-      show("#s16b-slate-2a", 46.8, 0.55);
-      show("#s16b-note-2a", 53.45, 0.5);
-      show("#s16b-note-2b", 59.15, 0.5);
-      hide("#s16b-slate-2a", 61.55, 0.45);
-      hide("#s16b-note-2a", 61.55, 0.4);
-      hide("#s16b-note-2b", 61.55, 0.4);
-      tl.to(q("#s16b-bg-2a"), { opacity: 0, duration: 0.65, ease: "power1.inOut" }, 61.65);
+      // --- SHOT A (0.00s - 18.65s): 2006 Lunar New Year Night & Anonymous Post ---
+      tl.fromTo(q("#s16b-shot-a"), { opacity: 0 }, { opacity: 1, duration: 0.65, ease: "power1.out" }, 0);
+      tl.fromTo(
+        q("#s16b-sa-photo"),
+        { scale: 1.03, x: 10, y: 4 },
+        { scale: 1.14, x: -20, y: -8, duration: 18.8, ease: "none" },
+        0
+      );
+      show("#s16b-sa-kicker", 0.75, 0.55);
+      tl.to(q("#s16b-sa-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 1.15);
+      show("#s16b-sa-plat", 4.65, 0.5);
+      show("#s16b-sa-title", 5.05, 0.65);
+      show("#s16b-sa-n1", 9.9, 0.6);
+      show("#s16b-sa-n2", 14.85, 0.6);
+      tl.to(q("#s16b-shot-a"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 17.9);
 
-      show("#c16b-hack", 22.91);
-      hide("#c16b-hack", 46.35);
-      show("#c16b-org", 62.2);
-      hide("#c16b-org", 104.55);
+      // --- SHOT B (17.95s - 47.15s): Hacker Interception & Email Migration ---
+      tl.fromTo(q("#s16b-shot-b"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 17.95);
+      tl.fromTo(
+        q("#s16b-sb-photo"),
+        { scale: 1.04, x: -10, y: 6 },
+        { scale: 1.15, x: 18, y: -8, duration: 29.2, ease: "none" },
+        17.95
+      );
+      show("#s16b-sb-kicker", 18.45, 0.55);
+      show("#s16b-sb-title", 23.0, 0.65);
+      show("#s16b-sb-sub", 28.25, 0.6);
+      show("#s16b-sb-switch", 33.35, 0.6);
+      // 39.10s: Focus-pull blur to monumental "邮件门" reveal
+      hide("#s16b-sb-ed", 38.9, 0.55);
+      tl.to(
+        q("#s16b-sb-photo"),
+        { filter: "blur(9px) brightness(0.42) saturate(0.65)", duration: 1.15, ease: "power2.inOut" },
+        39.05
+      );
+      tl.to(q("#s16b-sb-veil"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 39.05);
+      tl.fromTo(q("#s16b-sb-finale"), { scale: 0.96 }, { scale: 1.02, duration: 7.8, ease: "none" }, 39.15);
+      tl.fromTo(q("#s16b-sb-finale"), { opacity: 0 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 39.15);
+      show("#s16b-sb-ft", 43.65, 0.65);
+      tl.to(q("#s16b-sb-fr"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 44.0);
+      show("#s16b-sb-fs", 44.2, 0.55);
+      tl.to(q("#s16b-shot-b"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 46.4);
+
+      // --- SHOT C (46.45s - 62.90s): 2006 Winter Study & Inner Circle Constellation ---
+      tl.fromTo(q("#s16b-shot-c"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 46.45);
+      tl.fromTo(
+        q("#s16b-sc-photo"),
+        { scale: 1.02, x: 14, y: 6 },
+        { scale: 1.13, x: -20, y: -8, duration: 16.5, ease: "none" },
+        46.45
+      );
+      show("#s16b-sc-kicker", 47.05, 0.55);
+      show("#s16b-sc-title", 47.6, 0.65);
+      tl.to(q("#s16b-sc-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 48.1);
+
+      // Prep SVG radial connector lines for deterministic strokeDashoffset draw
+      const scLines = ["#sc-l1", "#sc-l2", "#sc-l3", "#sc-l4", "#sc-l5"];
+      const scNodes = ["#sc-n1", "#sc-n2", "#sc-n3", "#sc-n4", "#sc-n5"];
+      scLines.forEach((sel, idx) => {
+        const ln = q(sel);
+        if (ln) {
+          const len = 90;
+          ln.style.strokeDasharray = len;
+          ln.style.strokeDashoffset = len;
+          tl.to(ln, { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 53.75 + idx * 0.14);
+        }
+        const nd = q(scNodes[idx]);
+        if (nd) {
+          tl.fromTo(nd, { opacity: 0, scale: 0.4, transformOrigin: "center center" }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 54.05 + idx * 0.14);
+        }
+      });
+      tl.fromTo(q("#s16b-sc-orbit"), { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 53.55);
+      show("#s16b-sc-copy", 54.0, 0.6);
+      show("#s16b-sc-niangzi", 59.35, 0.6);
+      tl.to(q("#s16b-shot-c"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 62.15);
+
+      // --- SHOT D (62.20s - 80.10s): 2006 Internet Cafe · 9 Roles & Operational Directives ---
+      tl.fromTo(q("#s16b-shot-d"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 62.2);
+      tl.fromTo(
+        q("#s16b-sd-photo"),
+        { scale: 1.04, x: -16, y: 4 },
+        { scale: 1.15, x: 18, y: -8, duration: 18.0, ease: "none" },
+        62.2
+      );
+      show("#s16b-sd-head", 62.85, 0.6);
+      const roleCues = [
+        ["#sd-r1", "#sd-rb1", 65.0],
+        ["#sd-r2", "#sd-rb2", 66.2],
+        ["#sd-r3", "#sd-rb3", 67.35],
+        ["#sd-r4", "#sd-rb4", 68.55],
+        ["#sd-r5", "#sd-rb5", 69.35],
+        ["#sd-r6", "#sd-rb6", 70.15],
+      ];
+      roleCues.forEach(([rSel, bSel, at]) => {
+        show(rSel, at, 0.48);
+        tl.to(q(bSel), { scaleX: 1, duration: 0.5, ease: "power2.out" }, at + 0.05);
+      });
+      show("#s16b-sd-more", 70.85, 0.5);
+
+      // Phase D2 (71.88s): Cleanly clear role ledger, bring operational rules into sharp focus
+      tl.to(q("#s16b-sd-roles"), { opacity: 0, y: -14, duration: 0.45, ease: "power2.inOut" }, 71.55);
+      tl.to(q("#s16b-sd-photo"), { filter: "brightness(0.56) contrast(1.08)", duration: 0.85, ease: "power2.inOut" }, 71.8);
+      show("#s16b-sd-opk", 71.95, 0.45);
+      show("#sd-op1", 72.3, 0.5);
+      tl.to(q("#sd-opl1"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, 72.45);
+      show("#sd-op2", 73.5, 0.5);
+      tl.to(q("#sd-opl2"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, 73.65);
+      show("#sd-op3", 74.65, 0.5);
+      tl.to(q("#sd-opl3"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, 74.8);
+      show("#s16b-sd-warn", 76.4, 0.6);
+      tl.to(q("#s16b-shot-d"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 79.35);
+
+      // --- SHOT E (79.40s - 105.10s): Cautious Discipline Rules & Unified Talking Points ---
+      tl.fromTo(q("#s16b-shot-e"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 79.4);
+      tl.fromTo(q("#s16b-se-cam"), { scale: 1.0 }, { scale: 1.055, duration: 25.8, ease: "none" }, 79.4);
+      show("#s16b-se-kicker", 79.9, 0.55);
+      tl.to(q("#s16b-se-spine"), { scaleY: 1, duration: 0.9, ease: "power2.out" }, 80.2);
+
+      // Rule 1 (83.63s - 90.25s)
+      show("#s16b-se-q1", 83.6, 0.65);
+      tl.to(q("#se-m1"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 86.15);
+      tl.to(q("#se-m2"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 88.35);
+
+      // Rule 2 (90.57s - 96.56s)
+      tl.to(q("#s16b-se-q1"), { opacity: 0.34, duration: 0.6, ease: "power2.inOut" }, 90.45);
+      show("#s16b-se-q2", 90.55, 0.65);
+      tl.to(q("#se-m3"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 91.85);
+      tl.to(q("#se-m4"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, 93.45);
+
+      // Part E2 (96.65s - 105.10s): Unified Narrative Template -> Handoff to Shot 1 (104.60s)
+      tl.to(q("#s16b-se-p1"), { opacity: 0, y: -18, duration: 0.55, ease: "power2.inOut" }, 96.45);
+      tl.fromTo(q("#s16b-se-p2"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 96.75);
+      tl.to(q("#s16b-se-axis"), { scaleX: 1, duration: 0.85, ease: "power2.out" }, 97.1);
+      show("#se-pil1", 98.1, 0.55);
+      show("#se-pil2", 100.1, 0.55);
+      show("#se-pil3", 102.25, 0.6);
+
+      // Smooth cross-dissolve directly into existing Shot 1 (104.60s)
+      tl.to(q("#s16b-shot-e"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 104.35);
 
       // =====================================================================
-      // A+B HYBRID DOCUMENTARY CINEMA SEQUENCE (104.6s - 212.6s | 1746-1854s)
+      // PART 2: EXISTING A+B HYBRID DOCUMENTARY SEQUENCE (104.6s - 212.6s | 1746-1854s)
       // =====================================================================
-      tl.fromTo(q("#s16b-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 104.6);
 
       // --- SHOT 1 (104.6s - 133.9s): Live Macro Document Edit ---
       tl.fromTo(q("#s16b-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 104.6);
@@ -1322,11 +2660,24 @@
       show("#s16b-legal-sub", 199.3, 0.55);
       show("#s16b-legal-pair", 205.55, 0.6);
 
-      // Dissolve cleanly out of cinema stage back to dark vault for 2013 Spark (214.89s)
-      tl.to(q("#s16b-doc-stage"), { opacity: 0, duration: 1.05, ease: "power1.inOut" }, 211.2);
+      // --- SHOT 5 (210.3s - 224.01s | 31:07 - 31:19): Five-Year Seal -> 2013 Spring Re-emergence ---
+      tl.to(q("#s16b-shot-4"), { opacity: 0, duration: 0.85, ease: "power1.inOut" }, 210.25);
+      tl.fromTo(q("#s16b-shot-5"), { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.inOut" }, 210.35);
+      tl.fromTo(
+        q("#s16b-s5-photo"),
+        { scale: 1.03, x: 10, y: 6 },
+        { scale: 1.13, x: -16, y: -8, duration: 13.7, ease: "none" },
+        210.35
+      );
+      // Phase 5A (210.7s - 214.4s): "案卷深锁，信息不公开，一晃又是五年"
+      tl.fromTo(q("#s16b-s5-p1"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 210.7);
+      tl.to(q("#s16b-s5-p1"), { opacity: 0, y: -12, duration: 0.55, ease: "power2.inOut" }, 214.25);
 
-      // 2013 Spring Spark (unchanged)
-      show("#c16b-2013", 214.89, 0.55);
+      // Phase 5B (214.74s - 224.01s): "直到 2013 年春天，上海一所高校的饮水机投毒案，让这起十八年前的旧案再次被公众提起"
+      tl.to(q("#s16b-s5-warm"), { opacity: 1, duration: 1.2, ease: "power2.out" }, 214.7);
+      tl.fromTo(q("#s16b-s5-p2"), { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1.0, duration: 0.75, ease: "power2.out" }, 214.75);
+      tl.to(q("#s16b-s5-p2"), { scale: 1.03, duration: 9.0, ease: "none" }, 215.5);
+      tl.to(q("#s16b-s5-rule"), { scaleX: 1, duration: 0.85, ease: "power2.out" }, 219.25);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

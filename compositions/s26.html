@@ -66,87 +66,15 @@
       pointer-events: none;
       z-index: 26;
     }
-    [data-composition-id="s26"] .dark-slate {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 50% 42%, #111824 0%, #06090e 78%);
-    }
-    [data-composition-id="s26"] .s1-wrap {
-      position: absolute;
-      left: 104px;
-      right: 104px;
-      top: 146px;
-      z-index: 12;
-    }
-    [data-composition-id="s26"] .kicker {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      letter-spacing: 0.24em;
-      color: #f0a44d;
-      opacity: 0;
-    }
-    [data-composition-id="s26"] .title-lg {
-      margin-top: 12px;
-      font-family: var(--font-serif);
-      font-size: 50px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #f7f2e8;
-      opacity: 0;
-    }
-    [data-composition-id="s26"] .mirrors-grid {
-      margin-top: 48px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 40px;
-    }
-    [data-composition-id="s26"] .m-col {
-      position: relative;
-      padding-top: 26px;
-      opacity: 0;
-    }
-    [data-composition-id="s26"] .m-top {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 2.5px;
-      background: linear-gradient(90deg, #f0a44d, rgba(240, 164, 77, 0.2));
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
-    [data-composition-id="s26"] .m-top.red { background: linear-gradient(90deg, #d9533a, rgba(217, 83, 58, 0.2)); }
-    [data-composition-id="s26"] .m-top.blue { background: linear-gradient(90deg, #6cb4f5, rgba(108, 180, 245, 0.2)); }
-    [data-composition-id="s26"] .m-idx {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      letter-spacing: 0.22em;
-      color: #f0a44d;
-    }
-    [data-composition-id="s26"] .m-h {
-      margin-top: 12px;
-      font-family: var(--font-serif);
-      font-size: 34px;
-      font-weight: 700;
-      color: #f7f2e8;
-      line-height: 1.32;
-    }
-    [data-composition-id="s26"] .m-p {
-      margin-top: 14px;
-      font-family: var(--font-sans);
-      font-size: 20px;
-      line-height: 1.62;
-      color: rgba(210, 222, 238, 0.86);
-    }
 
-    /* SHOT 2 (45.2s - 74.57s): Compact Summer Portrait -> Full-Circle Guqin Dawn Echo */
-    [data-composition-id="s26"] #s26-shot-2 {
+    /* EPILOGUE (0.0s - 29.82s): Compact Summer Portrait -> 1994 Concert Hall -> Full-Circle Guqin Dawn Echo */
+    [data-composition-id="s26"] #s26-shot-finale {
       background: radial-gradient(ellipse at 50% 42%, #151a24 0%, #06090e 76%);
     }
     [data-composition-id="s26"] .s2-portrait-center {
       position: absolute;
       left: 50%;
-      top: 436px;
+      top: 422px;
       transform: translate(-50%, -50%);
       width: 680px;
       height: 510px;
@@ -154,12 +82,55 @@
       box-shadow: 0 38px 104px rgba(0, 0, 0, 0.94), 0 10px 28px rgba(0, 0, 0, 0.65);
       z-index: 6;
     }
+    [data-composition-id="s26"] .s2-portrait-cap {
+      position: absolute;
+      left: 50%;
+      top: 694px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      letter-spacing: 0.1em;
+      color: rgba(235, 229, 218, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+      white-space: nowrap;
+      z-index: 14;
+    }
+    [data-composition-id="s26"] .s2-portrait-cap::before {
+      content: "";
+      width: 2.5px;
+      height: 14px;
+      background: #f0a44d;
+      flex-shrink: 0;
+    }
     [data-composition-id="s26"] .s2-portrait-center img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 50% 22%;
       filter: sepia(0.14) contrast(1.04) brightness(0.92);
+      display: block;
+    }
+    [data-composition-id="s26"] .s2-concert-center {
+      position: absolute;
+      left: 50%;
+      top: 422px;
+      transform: translate(-50%, -50%);
+      width: 760px;
+      height: 475px;
+      overflow: hidden;
+      box-shadow: 0 38px 104px rgba(0, 0, 0, 0.94), 0 10px 28px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      z-index: 7;
+    }
+    [data-composition-id="s26"] .s2-concert-center img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 48% 36%;
+      filter: sepia(0.08) contrast(1.06) brightness(0.95);
       display: block;
     }
     [data-composition-id="s26"] .s2-scrim {
@@ -229,55 +200,21 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s26" data-width="1920" data-height="1080" data-duration="74.57">
+  <div id="root" data-composition-id="s26" data-width="1920" data-height="1080" data-duration="29.82">
     <div id="s26-doc-stage" class="doc-film-stage" data-layout-ignore>
 
-      <!-- SHOT 1 (0 - 45.8s): The Four Mirrors Suspended Above Society -->
-      <div id="s26-shot-1" class="film-shot" style="z-index: 4;">
-        <div class="dark-slate"></div>
-        <div class="film-tag">
-          <span class="film-tag-dot"></span>
-          <span>尾声 · 悬在社会头顶的四面镜子</span>
-        </div>
-
-        <div class="s1-wrap">
-          <div id="s26-s1-k" class="kicker">三十年过去 · 档案重新摊开的意义</div>
-          <div id="s26-s1-t" class="title-lg">朱令案留下的四面镜子</div>
-
-          <div class="mirrors-grid">
-            <div id="s26-m1" class="m-col">
-              <div id="s26-mt1" class="m-top red"></div>
-              <div class="m-idx" style="color:#ff8269;">镜 零一</div>
-              <div class="m-h">高校危化品监管</div>
-              <div class="m-p">教委十三号文换来的剧毒“双人双锁”，背后是惨痛的生命代价。</div>
-            </div>
-            <div id="s26-m2" class="m-col">
-              <div id="s26-mt2" class="m-top blue"></div>
-              <div class="m-idx" style="color:rgba(154,198,240,0.94);">镜 零二</div>
-              <div class="m-h">临床排查机制</div>
-              <div class="m-p">高度怀疑时，一纸“无接触史”绝不该锁死毒物检测通道。</div>
-            </div>
-            <div id="s26-m3" class="m-col">
-              <div id="s26-mt3" class="m-top red"></div>
-              <div class="m-idx" style="color:#ff8269;">镜 零三</div>
-              <div class="m-h">刑侦现场保护</div>
-              <div class="m-p">那九天未封存的宿舍警示着：证据一旦灭失，再尖端科技也难拼回原状。</div>
-            </div>
-            <div id="s26-m4" class="m-col">
-              <div id="s26-mt4" class="m-top"></div>
-              <div class="m-idx">镜 零四</div>
-              <div class="m-h">屏幕前的我们</div>
-              <div class="m-p">铭记悲剧需要良知，但追问真相必须守住不造谣、不私刑的理性底线。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SHOT 2 (45.2s - 74.57s): Compact Summer Portrait -> Guqin Dawn Echo -->
-      <div id="s26-shot-2" class="film-shot" style="z-index: 6;">
+      <!-- EPILOGUE (0.0s - 29.82s): Summer Portrait -> 1994 Beijing Concert Hall Guqin Solo -> Guqin Dawn Echo -->
+      <div id="s26-shot-finale" class="film-shot" style="z-index: 6;">
         <div id="s26-s2a-wrap" class="s2-portrait-center">
           <img id="s26-s2a" src="assets/images/zhu_ling_young_lotus_cctv.jpg" alt="患病前明媚夏天的朱令历史照片" />
         </div>
+        <div id="s26-s2a-cap" class="s2-portrait-cap">朱令 · 患病前夏日留影</div>
+
+        <div id="s26-s2c-wrap" class="s2-concert-center">
+          <img id="s26-s2c" src="assets/images/zhu_ling_concert_hall_1994.jpg" alt="1994年12月11日朱令在北京音乐厅独奏古琴历史照片" />
+        </div>
+        <div id="s26-s2c-cap" class="s2-portrait-cap" style="opacity: 0; top: 682px;">朱令 · 1994 年 12 月 11 日 · 北京音乐厅《广陵散》独奏</div>
+
         <div id="s26-s2b-wrap" class="shot-photo-wrap" style="opacity: 0; z-index: 8;">
           <img id="s26-s2b" class="shot-photo" src="assets/images/s26_guqin_dawn_echo.jpg" alt="晨曦暖光照耀下的古琴七弦终章情景示意" />
         </div>
@@ -307,7 +244,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 74.57;
+      const D = 29.82;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -315,7 +252,7 @@
         tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
 
-      // Deterministic golden dawn dust motes in Shot 2 (45.2s - 74.57s)
+      // Deterministic golden dawn dust motes across the epilogue (0.0s - 29.82s)
       const dCanvas = q("#s26-dust-canvas");
       const dCtx = dCanvas ? dCanvas.getContext("2d") : null;
       const MOTES = [];
@@ -333,13 +270,11 @@
       function drawDust(t) {
         if (!dCtx) return;
         dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
-        if (t < 45.0) return;
-        const lt = t - 45.2;
-        const env = Math.min(1, lt / 1.4) * (t > 71.0 ? Math.max(0, 1 - (t - 71.0) / 3.0) : 1);
+        const env = Math.min(1, t / 1.4) * (t > 26.2 ? Math.max(0, 1 - (t - 26.2) / 3.0) : 1);
         for (const m of MOTES) {
-          const x = m.x0 + m.vx * lt + Math.sin(lt * 0.7 + m.ph) * 8;
-          const y = m.y0 + m.vy * lt;
-          const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(lt * 1.4 + m.ph));
+          const x = m.x0 + m.vx * t + Math.sin(t * 0.7 + m.ph) * 8;
+          const y = m.y0 + m.vy * t;
+          const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.4 + m.ph));
           dCtx.fillStyle = `rgba(255, 226, 174, ${(tw * env * 0.42).toFixed(3)})`;
           dCtx.beginPath();
           dCtx.arc(x, y, m.r, 0, Math.PI * 2);
@@ -350,35 +285,28 @@
       const clockState = { t: 0 };
       tl.to(clockState, { t: D, duration: D, ease: "none", onUpdate: () => drawDust(clockState.t) }, 0);
 
-      // SHOT 1 (0 - 45.8s)
-      tl.fromTo(q("#s26-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
-      show("#s26-s1-k", 0.85, 0.55);
-      show("#s26-s1-t", 10.0, 0.6);
-      show("#s26-m1", 14.1, 0.6);
-      tl.to(q("#s26-mt1"), { scaleX: 1, duration: 0.7 }, 14.2);
-      show("#s26-m2", 22.1, 0.6);
-      tl.to(q("#s26-mt2"), { scaleX: 1, duration: 0.7 }, 22.2);
-      show("#s26-m3", 28.6, 0.6);
-      tl.to(q("#s26-mt3"), { scaleX: 1, duration: 0.7 }, 28.7);
-      show("#s26-m4", 37.1, 0.6);
-      tl.to(q("#s26-mt4"), { scaleX: 1, duration: 0.7 }, 37.2);
-      tl.to(q("#s26-shot-1"), { opacity: 0, duration: 0.85, ease: "power1.inOut" }, 45.05);
+      // Summer Portrait (0.0 - 5.4s) -> 1994 Beijing Concert Hall Photo (5.4 - 12.3s) -> Guqin Dawn Echo (12.3 - 29.82s)
+      tl.fromTo(q("#s26-shot-finale"), { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.inOut" }, 0);
+      tl.fromTo(q("#s26-s2a"), { scale: 1.06, y: 6 }, { scale: 1.13, y: -6, duration: 6.3, ease: "none" }, 0);
 
-      // SHOT 2 (45.2s - 74.57s)
-      tl.fromTo(q("#s26-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.inOut" }, 45.2);
-      tl.fromTo(q("#s26-s2a"), { scale: 1.02, y: 6 }, { scale: 1.1, y: -8, duration: 9.5, ease: "none" }, 45.2);
-      tl.to(q("#s26-s2a-wrap"), { opacity: 0, duration: 1.2, ease: "power1.inOut" }, 52.8);
-      tl.to(q("#s26-s2b-wrap"), { opacity: 1, duration: 1.5, ease: "power1.inOut" }, 53.0);
-      tl.fromTo(q("#s26-s2b"), { scale: 1.03, x: 10 }, { scale: 1.15, x: -16, duration: 21.6, ease: "none" }, 53.0);
+      // 5.4s: Smooth cross-dissolve to 1994 Beijing Concert Hall photo on "留给 1994 年北京音乐厅里..." (5.457s)
+      tl.to([q("#s26-s2a-wrap"), q("#s26-s2a-cap")], { opacity: 0, duration: 1.05, ease: "power1.inOut" }, 5.25);
+      tl.to([q("#s26-s2c-wrap"), q("#s26-s2c-cap")], { opacity: 1, duration: 1.05, ease: "power1.inOut" }, 5.4);
+      tl.fromTo(q("#s26-s2c"), { scale: 1.02, y: 6 }, { scale: 1.1, y: -8, duration: 8.2, ease: "none" }, 5.4);
 
-      show("#s26-fu", 57.5, 0.75);
-      tl.fromTo(q("#s26-fm"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.9, ease: "power2.out" }, 59.8);
-      tl.to(q("#s26-fr"), { scaleX: 1, duration: 0.9, ease: "power2.out" }, 60.8);
-      show("#s26-fe", 64.4, 0.75);
-      tl.to(q("#s26-finale"), { scale: 1.035, duration: 12.0, ease: "none" }, 60.6);
+      // 12.15s: Dissolve from Beijing Concert Hall photo into Dawn Guqin Echo & Finale on "广陵散终成绝响" (12.522s)
+      tl.to([q("#s26-s2c-wrap"), q("#s26-s2c-cap")], { opacity: 0, duration: 1.35, ease: "power1.inOut" }, 12.15);
+      tl.to(q("#s26-s2b-wrap"), { opacity: 1, duration: 1.5, ease: "power1.inOut" }, 12.3);
+      tl.fromTo(q("#s26-s2b"), { scale: 1.03, x: 8 }, { scale: 1.11, x: -10, duration: 17.3, ease: "none" }, 12.3);
+
+      show("#s26-fu", 12.5, 0.7);
+      tl.fromTo(q("#s26-fm"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.85, ease: "power2.out" }, 14.2);
+      tl.to(q("#s26-fr"), { scaleX: 1, duration: 0.85, ease: "power2.out" }, 15.15);
+      show("#s26-fe", 19.65, 0.75);
+      tl.to(q("#s26-finale"), { scale: 1.03, duration: 14.5, ease: "none" }, 14.2);
 
       // Graceful fade to dark at very end of the entire film
-      tl.to(q("#s26-outro-black"), { opacity: 1, duration: 2.2, ease: "power1.inOut" }, 71.8);
+      tl.to(q("#s26-outro-black"), { opacity: 1, duration: 2.3, ease: "power1.inOut" }, 27.25);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

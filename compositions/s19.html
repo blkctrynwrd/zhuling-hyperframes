@@ -18,31 +18,11 @@
       overflow: hidden;
       pointer-events: none;
     }
-    [data-composition-id="s19"] .film-tag {
-      position: absolute;
-      top: 50px;
-      left: 78px;
-      font-family: var(--font-mono);
-      font-size: 15px;
-      letter-spacing: 0.18em;
-      color: rgba(242, 237, 227, 0.68);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 18;
-    }
-    [data-composition-id="s19"] .film-tag-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #5ba4e8;
-      box-shadow: 0 0 10px rgba(91, 164, 232, 0.88);
-    }
     [data-composition-id="s19"] .hdr-row {
       position: absolute;
-      left: 78px;
-      right: 78px;
-      top: 90px;
+      left: 112px;
+      right: 112px;
+      top: 52px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -50,7 +30,7 @@
     }
     [data-composition-id="s19"] .hdr-title {
       font-family: var(--font-serif);
-      font-size: 40px;
+      font-size: 36px;
       font-weight: 700;
       color: #f7f2e8;
       letter-spacing: 0.08em;
@@ -62,19 +42,19 @@
       color: #f0a44d;
     }
 
-    /* Frameless Rostrum Paper Plate (zero border boxes, soft shadow only) */
+    /* Enlarged Frameless Rostrum Paper Plate (zero border boxes, soft shadow only) */
     [data-composition-id="s19"] .rostrum-stage {
       position: absolute;
       left: 50%;
-      top: 164px;
+      top: 112px;
       transform: translateX(-50%);
-      width: 1520px;
+      width: 1560px;
       z-index: 10;
     }
     [data-composition-id="s19"] .paper-sheet {
       position: relative;
-      width: 1520px;
-      height: 468px;
+      width: 1560px;
+      height: 506px;
       background: #f5f2eb;
       box-shadow: 0 34px 96px rgba(0, 0, 0, 0.92), 0 8px 24px rgba(0, 0, 0, 0.65);
       overflow: hidden;
@@ -92,20 +72,20 @@
       pointer-events: none;
     }
 
-    /* Frameless Callout Strip Below Chart (above bottom 172px caption zone) */
+    /* Ultra-Minimal Frameless Anchor Strip Below Hair Reference (above bottom 172px caption zone) */
     [data-composition-id="s19"] .callout-strip {
       position: absolute;
       left: 112px;
       right: 112px;
-      top: 722px;
+      top: 766px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 34px;
+      gap: 36px;
       z-index: 14;
     }
     [data-composition-id="s19"] .c-item {
       position: relative;
-      padding-top: 14px;
+      padding-top: 12px;
       opacity: 0;
     }
     [data-composition-id="s19"] .c-line {
@@ -124,57 +104,20 @@
       color: #f7f2e8;
       letter-spacing: 0.04em;
     }
-    [data-composition-id="s19"] .c-p {
-      margin-top: 6px;
+    [data-composition-id="s19"] .c-tag {
+      margin-top: 5px;
       font-family: var(--font-sans);
-      font-size: 17px;
-      line-height: 1.5;
-      color: rgba(206, 218, 234, 0.84);
-    }
-    [data-composition-id="s19"] .caution-veil {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 50% 45%, rgba(6, 9, 14, 0.72) 0%, rgba(4, 6, 10, 0.94) 100%);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 18;
-    }
-    [data-composition-id="s19"] .caution-center {
-      position: absolute;
-      left: 50%;
-      top: 438px;
-      transform: translate(-50%, -50%);
-      width: 1240px;
-      text-align: center;
-      opacity: 0;
-      z-index: 20;
-    }
-    [data-composition-id="s19"] .cc-k {
-      font-family: var(--font-mono);
-      font-size: 19px;
-      letter-spacing: 0.24em;
-      color: rgba(164, 198, 232, 0.92);
-      margin-bottom: 18px;
-    }
-    [data-composition-id="s19"] .cc-m {
-      font-family: var(--font-serif);
-      font-size: 50px;
-      font-weight: 700;
-      line-height: 1.44;
-      color: #f7f2e8;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: #c2d4e8;
     }
   </style>
 
-  <div id="root" data-composition-id="s19" data-width="1920" data-height="1080" data-duration="131.52">
+  <div id="root" data-composition-id="s19" data-width="1920" data-height="1080" data-duration="120.92">
     <div id="s19-doc-stage" class="doc-film-stage" data-layout-ignore>
-      <div class="film-tag">
-        <span class="film-tag-dot"></span>
-        <span>2018 论文实测图一 · 七厘米长发质谱曲线</span>
-      </div>
-
       <div class="hdr-row">
-        <div class="hdr-title">全长约 171 天 · 识别出 25 个明显铊峰</div>
-        <div class="hdr-meta">倒推估算区间：1994 年 8 月初 — 12 月下旬（增速误差约 ±13%）</div>
+        <div class="hdr-title">七厘米长发质谱曲线</div>
+        <div class="hdr-meta">约 171 天 · 25 峰（±13%）</div>
       </div>
 
       <div id="s19-rostrum" class="rostrum-stage">
@@ -187,44 +130,151 @@
           <div id="s19-sp4" class="spot-hl" style="left:77%; top:62%; width:17%; height:32%; background:rgba(66,220,136,0.2); border-bottom:3px solid #42dc88;"></div>
         </div>
 
-        <!-- Clean Hair Tip -> Hair Root Alignment Axis -->
-        <svg viewBox="0 0 1520 56" width="1520" height="56" style="display:block; margin-top:10px; overflow:visible;">
-          <line x1="112" y1="22" x2="1465" y2="22" stroke="rgba(242,237,227,0.34)" stroke-width="1.5" />
-          <circle cx="112" cy="22" r="4.5" fill="#ff8269" />
-          <circle cx="1465" cy="22" r="5" fill="#5ce89b" />
-          <text x="112" y="48" fill="#ffb09c" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">发梢 · 第 0 天（约 1994.08 初）</text>
-          <text x="790" y="48" text-anchor="middle" fill="rgba(196,214,236,0.82)" font-family="ArchiveSans, sans-serif" font-size="15">首末峰相距约 55 毫米 · 折算至少约四个月</text>
-          <text x="1465" y="48" text-anchor="end" fill="#63ed9f" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">发根 · 第 171 天（约 1994.12 下旬）</text>
+        <!-- Realistic 7cm Single Hair Strand Reference Aligned 1:1 with Mass-Spec X-Axis -->
+        <svg viewBox="0 0 1560 98" width="1560" height="98" style="display:block; margin-top:6px; overflow:visible;">
+          <defs>
+            <linearGradient id="s19-hair-body" x1="148" y1="0" x2="1474" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3c352e" />
+              <stop offset="10%" stop-color="#171412" />
+              <stop offset="50%" stop-color="#221d1a" />
+              <stop offset="88%" stop-color="#12100e" />
+              <stop offset="96%" stop-color="#4e4338" />
+              <stop offset="100%" stop-color="#cbbba2" />
+            </linearGradient>
+            <linearGradient id="s19-hair-sheen" x1="148" y1="0" x2="1474" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(255,250,242,0.22)" />
+              <stop offset="24%" stop-color="rgba(255,250,242,0.88)" />
+              <stop offset="50%" stop-color="rgba(230,238,250,0.48)" />
+              <stop offset="76%" stop-color="rgba(255,248,236,0.9)" />
+              <stop offset="95%" stop-color="rgba(255,246,232,0.55)" />
+              <stop offset="100%" stop-color="rgba(255,246,232,0)" />
+            </linearGradient>
+            <radialGradient id="s19-bulb-grad" cx="42%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.98" />
+              <stop offset="55%" stop-color="#decdae" stop-opacity="0.94" />
+              <stop offset="100%" stop-color="#7c6c56" stop-opacity="0.78" />
+            </radialGradient>
+            <linearGradient id="s19-slide-bg" x1="114" y1="0" x2="1518" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(242,236,224,0.03)" />
+              <stop offset="8%" stop-color="rgba(242,236,224,0.18)" />
+              <stop offset="92%" stop-color="rgba(242,236,224,0.18)" />
+              <stop offset="100%" stop-color="rgba(242,236,224,0.03)" />
+            </linearGradient>
+            <filter id="s19-hair-glow" x="-10%" y="-80%" width="120%" height="260%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.85" />
+            </filter>
+          </defs>
+
+          <rect x="114" y="14" width="1404" height="38" rx="19" fill="url(#s19-slide-bg)" />
+
+          <!-- Subtle dashed vertical connectors from chart peaks down onto exact millimeter spots on hair shaft -->
+          <g id="s19-hm1" opacity="0">
+            <line x1="296" y1="-8" x2="296" y2="33" stroke="#ff8269" stroke-width="1.8" stroke-dasharray="4 4" />
+            <circle cx="296" cy="33" r="8.5" fill="rgba(217,83,58,0.32)" stroke="#ff8269" stroke-width="1.6" />
+            <circle cx="296" cy="33" r="3.2" fill="#ffd2c8" />
+          </g>
+          <g id="s19-hm2" opacity="0">
+            <line x1="691" y1="-8" x2="691" y2="33" stroke="#f0a44d" stroke-width="1.4" stroke-dasharray="3 4" />
+            <line x1="846" y1="-8" x2="846" y2="33" stroke="#f0a44d" stroke-width="1.4" stroke-dasharray="3 4" />
+            <rect x="691" y="23" width="155" height="20" rx="10" fill="rgba(240,164,77,0.22)" stroke="rgba(240,164,77,0.85)" stroke-width="1.3" />
+          </g>
+          <g id="s19-hm3" opacity="0">
+            <line x1="885" y1="-10" x2="885" y2="33" stroke="#ff5244" stroke-width="2.2" stroke-dasharray="4 3" />
+            <circle cx="885" cy="33" r="14" fill="rgba(255,82,68,0.26)" stroke="#ff6c5c" stroke-width="1.8" />
+            <circle cx="885" cy="33" r="4.5" fill="#fff2ee" />
+          </g>
+          <g id="s19-hm4" opacity="0">
+            <line x1="1373" y1="-8" x2="1373" y2="33" stroke="#42dc88" stroke-width="1.8" stroke-dasharray="4 4" />
+            <circle cx="1373" cy="33" r="9.5" fill="rgba(66,220,136,0.26)" stroke="#5ce89b" stroke-width="1.6" />
+            <circle cx="1373" cy="33" r="3.4" fill="#d9ffea" />
+          </g>
+
+          <!-- Realistic tapered 7cm single hair strand -->
+          <g filter="url(#s19-hair-glow)">
+            <path
+              d="M 148,33
+                 C 268,28.6 410,28.0 574,29.2
+                 C 758,30.6 954,27.8 1150,29.0
+                 C 1288,29.9 1390,28.9 1458,29.1
+                 L 1458,37.1
+                 C 1390,36.9 1288,37.9 1150,37.0
+                 C 954,35.8 758,38.6 574,37.0
+                 C 410,35.8 268,35.8 148,33 Z"
+              fill="url(#s19-hair-body)"
+              stroke="rgba(245,240,232,0.34)"
+              stroke-width="0.7"
+            />
+            <path
+              d="M 162,32.0
+                 C 276,29.9 416,29.4 574,30.6
+                 C 758,32.0 954,29.2 1150,30.4
+                 C 1288,31.3 1390,30.3 1456,30.5"
+              fill="none"
+              stroke="url(#s19-hair-sheen)"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 1456,29.1
+                 C 1464,27.0 1473,24.2 1482,26.6
+                 C 1490,28.6 1491,37.4 1482,39.4
+                 C 1473,41.8 1464,39.0 1456,37.1 Z"
+              fill="url(#s19-bulb-grad)"
+              stroke="rgba(255,248,232,0.82)"
+              stroke-width="1.0"
+            />
+            <ellipse cx="1474" cy="33" rx="6" ry="2.4" fill="rgba(54,44,34,0.58)" />
+          </g>
+
+          <!-- Clean Minimal Centimeter Ruler (0 .. 7 厘米) -->
+          <line x1="148" y1="64" x2="1474" y2="64" stroke="rgba(242,237,227,0.3)" stroke-width="1.2" />
+          <g fill="rgba(206,220,238,0.78)" font-family="ArchiveMono, monospace" font-size="14" text-anchor="middle">
+            <line x1="148" y1="58" x2="148" y2="70" stroke="#ff8269" stroke-width="1.8" />
+            <text x="148" y="88" fill="#ffb09c">0</text>
+            <line x1="337.4" y1="60" x2="337.4" y2="68" stroke="rgba(242,237,227,0.45)" stroke-width="1.2" />
+            <text x="337.4" y="88">1</text>
+            <line x1="526.9" y1="60" x2="526.9" y2="68" stroke="rgba(242,237,227,0.45)" stroke-width="1.2" />
+            <text x="526.9" y="88">2</text>
+            <line x1="716.3" y1="60" x2="716.3" y2="68" stroke="rgba(242,237,227,0.45)" stroke-width="1.2" />
+            <text x="716.3" y="88">3</text>
+            <line x1="905.7" y1="60" x2="905.7" y2="68" stroke="rgba(242,237,227,0.45)" stroke-width="1.2" />
+            <text x="905.7" y="88">4</text>
+            <line x1="1095.1" y1="60" x2="1095.1" y2="68" stroke="rgba(242,237,227,0.45)" stroke-width="1.2" />
+            <text x="1095.1" y="88">5</text>
+            <line x1="1284.6" y1="60" x2="1284.6" y2="68" stroke="rgba(242,237,227,0.45)" stroke-width="1.2" />
+            <text x="1284.6" y="88">6</text>
+            <line x1="1474" y1="58" x2="1474" y2="70" stroke="#5ce89b" stroke-width="1.8" />
+            <text x="1474" y="88" fill="#63ed9f">7 厘米</text>
+          </g>
+
+          <!-- Minimal 2-character endpoint anchors -->
+          <text x="104" y="38" text-anchor="end" fill="#ffb09c" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">发梢</text>
+          <text x="1526" y="38" text-anchor="start" fill="#63ed9f" font-family="ArchiveSans, sans-serif" font-size="16" font-weight="700">发根</text>
         </svg>
       </div>
 
+      <!-- 4 Ultra-Minimal Frameless Anchors (zero prose paragraphs) -->
       <div class="callout-strip">
         <div id="s19-c1" class="c-item">
           <div id="s19-cl1" class="c-line" style="background:#d9533a;"></div>
-          <div class="c-h" style="color:#ff917a;">第 19 天附近 · 早期峰</div>
-          <div class="c-p">倒推约 1994 年 8 月中下旬，属相对增速估算而非精确日历</div>
+          <div class="c-h" style="color:#ff917a;">第 19 天 · 早期峰</div>
+          <div class="c-tag">约 1994.08 中下旬</div>
         </div>
         <div id="s19-c2" class="c-item">
           <div id="s19-cl2" class="c-line" style="background:#f0a44d;"></div>
           <div class="c-h" style="color:#f4bc74;">第 70—90 天 · 小峰密集</div>
-          <div class="c-p">倒推约 9 月底至 10 月初，相邻波峰间隔两日至二十日不等</div>
+          <div class="c-tag">约 9 月底至 10 月初</div>
         </div>
         <div id="s19-c3" class="c-item">
           <div id="s19-cl3" class="c-line" style="background:#ff5244;"></div>
           <div class="c-h" style="color:#ff8269;">第 95 天 · 最高峰 530</div>
-          <div class="c-p">约本底两百倍却无腹痛、仅突发失明；作者推测疑与隐形眼镜接触有关</div>
+          <div class="c-tag">突发失明 · 疑眼部接触</div>
         </div>
         <div id="s19-c4" class="c-item">
           <div id="s19-cl4" class="c-line" style="background:#42dc88;"></div>
           <div class="c-h" style="color:#6ef5aa;">第 157—159 天 · 主双峰</div>
-          <div class="c-p">倒推落于 12 月初，伴剧烈腹痛与脱发，论文推测可能转为口服摄入</div>
+          <div class="c-tag">12 月初 · 疑口服摄入</div>
         </div>
-      </div>
-
-      <div id="s19-cveil" class="caution-veil"></div>
-      <div id="s19-ccenter" class="caution-center">
-        <div class="cc-k">科学边界 · 相对增速估算</div>
-        <div class="cc-m">以上属基于生长时间与症状对齐的科学推测<br />不能直接等同精确日历，更不能据此认定投毒者</div>
       </div>
     </div>
   </div>
@@ -235,7 +285,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 131.52;
+      const D = 120.92;
 
       function show(sel, at, dur = 0.6, dy = 14) {
         const el = q(sel);
@@ -244,32 +294,31 @@
       }
 
       // Subtle continuous rostrum breathing scale on the chart
-      tl.fromTo(q("#s19-rostrum"), { scale: 0.985, y: 8 }, { scale: 1.02, y: -6, duration: 120, ease: "none" }, 0);
+      tl.fromTo(q("#s19-rostrum"), { scale: 0.985, y: 6 }, { scale: 1.018, y: -6, duration: 120.9, ease: "none" }, 0);
 
       // Beat 1: Day 19 (31.38s)
       tl.to(q("#s19-sp1"), { opacity: 1, duration: 0.7 }, 31.35);
+      tl.to(q("#s19-hm1"), { opacity: 1, duration: 0.65 }, 31.35);
       show("#s19-c1", 31.4, 0.55);
       tl.to(q("#s19-cl1"), { scaleX: 1, duration: 0.65 }, 31.5);
 
       // Beat 2: Days 70-90 (48.40s)
       tl.to(q("#s19-sp2"), { opacity: 1, duration: 0.7 }, 48.35);
+      tl.to(q("#s19-hm2"), { opacity: 1, duration: 0.65 }, 48.35);
       show("#s19-c2", 48.4, 0.55);
       tl.to(q("#s19-cl2"), { scaleX: 1, duration: 0.65 }, 48.5);
 
       // Beat 3: Day 95 Central Peak 530 ng/g (61.41s)
       tl.to(q("#s19-sp3"), { opacity: 1, duration: 0.7 }, 61.4);
+      tl.to(q("#s19-hm3"), { opacity: 1, duration: 0.65 }, 61.4);
       show("#s19-c3", 61.5, 0.55);
       tl.to(q("#s19-cl3"), { scaleX: 1, duration: 0.65 }, 61.6);
 
       // Beat 4: Days 157-159 Double Peak (105.39s)
       tl.to(q("#s19-sp4"), { opacity: 1, duration: 0.7 }, 105.35);
+      tl.to(q("#s19-hm4"), { opacity: 1, duration: 0.65 }, 105.35);
       show("#s19-c4", 105.4, 0.55);
       tl.to(q("#s19-cl4"), { scaleX: 1, duration: 0.65 }, 105.5);
-
-      // Beat 5: Scientific Caution Veil (119.9s)
-      tl.to(q("#s19-cveil"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 119.8);
-      tl.fromTo(q("#s19-ccenter"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 120.1);
-      tl.fromTo(q("#s19-ccenter"), { scale: 0.96 }, { scale: 1.03, duration: 11.2, ease: "none" }, 120.1);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

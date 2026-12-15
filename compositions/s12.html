@@ -771,13 +771,13 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080" data-duration="59.23">
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080" data-duration="63.52">
     <div class="scene-stage">
       <!-- Chapter 4 Title Card (0.0 -> 3.6s) -->
       <div class="chapter-overlay ch-card">
         <div class="chapter-num">第四章</div>
         <div class="chapter-rule"></div>
-        <div class="chapter-title">灭失的黄金时间</div>
+        <div class="chapter-title">错失的黄金时间</div>
         <div class="chapter-sub">1995.04.28 — 05.07 · 报案、失窃与制度漏洞</div>
       </div>
 
@@ -798,8 +798,8 @@
           </div>
 
           <div id="s12-s1-axiom" class="s1-axiom-stage">
-            <div id="s12-s1-kicker" class="s1-axiom-kicker">刑侦铁律</div>
-            <div id="s12-s1-title" class="s1-axiom-title">时间越长，现场越冷</div>
+            <div id="s12-s1-kicker" class="s1-axiom-kicker">刑侦原则 · 第一时间保护现场</div>
+            <div id="s12-s1-title" class="s1-axiom-title">拖得越久，物证越易流失</div>
             <div id="s12-s1-rule" class="s1-axiom-rule"></div>
           </div>
 
@@ -810,7 +810,7 @@
             <div id="s12-s1-scrub" class="s1-scrub-wrap">
               <div class="s1-scrub-dates">
                 <span>1995.04.28 · 确诊</span>
-                <span class="s1-scrub-mid">黄金取证窗口持续冷却</span>
+                <span class="s1-scrub-mid">黄金取证窗口持续流失</span>
                 <span>1995.05.07 · 立案</span>
               </div>
               <div class="s1-scrub-track">
@@ -944,7 +944,7 @@
           <div id="s12-s4-veil" class="s4-dark-veil"></div>
           <div id="s12-s4-finale" class="s4-finale-stage">
             <div class="s4-finale-kicker">1995.04.29 — 05.05 · 横跨五一假期 · 无人封存</div>
-            <div class="s4-finale-main">黄金九天，现场冷却</div>
+            <div class="s4-finale-main">九天真空，现场失守</div>
             <div id="s4-finale-rule" class="s4-finale-rule"></div>
             <div id="s4-finale-sub" class="s4-finale-sub">就在无人封存的短短几天里，这起案件滑向了最深的黑洞</div>
           </div>
@@ -963,7 +963,7 @@
       const root = document.querySelector('[data-composition-id="s12"]');
       if (!root) return;
       const tl = gsap.timeline({ paused: true });
-      const D = 59.23;
+      const D = 63.52;
       const q = (sel) => root.querySelector(sel);
 
       // Chapter 4 Title Card (0.0 -> 3.6s)
@@ -974,7 +974,7 @@
         tl.set(chCard, { pointerEvents: "none", visibility: "hidden" }, 3.6);
       }
 
-      // Deterministic documentary audio waveform for Shot 2 (12.6s - 27.3s)
+      // Deterministic documentary audio waveform for Shot 2 (14.7s - 29.8s)
       const waveCanvas = q("#s12-wave-canvas");
       const waveCtx = waveCanvas ? waveCanvas.getContext("2d") : null;
       function drawWave(t) {
@@ -982,16 +982,16 @@
         const w = waveCanvas.width;
         const h = waveCanvas.height;
         waveCtx.clearRect(0, 0, w, h);
-        if (t < 12.6 || t > 27.6) return;
+        if (t < 14.7 || t > 29.8) return;
 
         // Energy envelope aligned precisely to narration beats:
-        // 12.88-15.23 (result), 15.55-21.38 (aunt -> Xue Fangyu), 22.03-23.30 (Xinmin Weekly), 23.61-26.54 (leaders -> security office)
+        // 15.03-17.30 (result), 17.64-23.55 (aunt -> Xue Fangyu), 24.16-25.53 (Xinmin Weekly), 25.73-28.91 (leaders -> security office)
         let energy = 0.22;
-        if (t >= 12.88 && t < 15.23) energy = 0.72 + 0.16 * Math.sin((t - 12.88) * 6.4);
-        else if (t >= 15.55 && t < 21.38) energy = 0.84 + 0.14 * Math.sin((t - 15.55) * 7.2);
-        else if (t >= 22.03 && t < 23.30) energy = 0.62 + 0.15 * Math.sin((t - 22.03) * 5.8);
-        else if (t >= 23.61 && t <= 26.54) energy = 0.92 + 0.08 * Math.sin((t - 23.61) * 8.4);
-        else if (t > 26.54) energy = 0.16;
+        if (t >= 15.03 && t < 17.30) energy = 0.72 + 0.16 * Math.sin((t - 15.03) * 6.4);
+        else if (t >= 17.64 && t < 23.55) energy = 0.84 + 0.14 * Math.sin((t - 17.64) * 7.2);
+        else if (t >= 24.16 && t < 25.53) energy = 0.62 + 0.15 * Math.sin((t - 24.16) * 5.8);
+        else if (t >= 25.73 && t <= 28.91) energy = 0.92 + 0.08 * Math.sin((t - 25.73) * 8.4);
+        else if (t > 28.91) energy = 0.16;
 
         const bars = 46;
         const gap = 8;
@@ -1003,7 +1003,7 @@
         waveCtx.fillStyle = "rgba(242, 237, 227, 0.16)";
         waveCtx.fillRect(startX - 18, midY - 0.5, totalW + 36, 1);
 
-        const isStalled = t >= 23.61;
+        const isStalled = t >= 25.73;
         for (let i = 0; i < bars; i++) {
           const norm = (i / (bars - 1)) * 2 - 1;
           const windowShape = Math.exp(-norm * norm * 2.6);
@@ -1047,167 +1047,167 @@
       tl.fromTo(q("#s12-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
 
       // =====================================================================
-      // SHOT 1 (3.15s - 13.05s): Dorm Corridor Slow-Push + Focus-Pull Axioms
+      // SHOT 1 (3.15s - 15.25s): Dorm Corridor Slow-Push + Focus-Pull Principles
       // =====================================================================
       tl.fromTo(q("#s12-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
       tl.fromTo(
         q("#s12-s1-photo"),
         { scale: 1.04, x: 18, y: 8 },
-        { scale: 1.18, x: -18, y: -8, duration: 10.2, ease: "none" },
+        { scale: 1.18, x: -18, y: -8, duration: 12.2, ease: "none" },
         3.15
       );
-      // 3.84s: "刑侦有一句铁律"
-      show("#s12-s1-kicker", 3.84, 0.5);
-      // 5.49s: "时间越长，现场越冷"
-      show("#s12-s1-title", 5.45, 0.65);
-      tl.to(q("#s12-s1-rule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 5.75);
-      // 8.03s: "而朱令案最致命的伤痕，就刻在确诊后的九天里" -> Focus-Pull!
-      hide("#s12-s1-axiom", 7.8, 0.45);
+      // 3.83s: "刑事侦查讲究第一时间保护现场"
+      show("#s12-s1-kicker", 3.83, 0.5);
+      // 6.57s: "拖得越久，物证越容易流失"
+      show("#s12-s1-title", 6.55, 0.65);
+      tl.to(q("#s12-s1-rule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 6.85);
+      // 9.84s: "而朱令案最致命的伤痕，就刻在确诊后的九天里" -> Focus-Pull!
+      hide("#s12-s1-axiom", 9.6, 0.45);
       tl.to(
         q("#s12-s1-photo"),
         { filter: "blur(9px) contrast(1.08) saturate(0.58) brightness(0.36)", duration: 1.05, ease: "power2.inOut" },
-        7.9
+        9.7
       );
       tl.fromTo(
         q("#s12-s1-nine"),
         { opacity: 0, scale: 0.96 },
         { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" },
-        8.05
+        9.85
       );
-      show("#s12-s1-scrub", 8.45, 0.55);
-      tl.to(q("#s12-s1-fill"), { scaleX: 1, duration: 3.4, ease: "power1.inOut" }, 8.65);
+      show("#s12-s1-scrub", 10.25, 0.55);
+      tl.to(q("#s12-s1-fill"), { scaleX: 1, duration: 3.7, ease: "power1.inOut" }, 10.45);
       // Cross-dissolve out of Shot 1
-      tl.to(q("#s12-shot-1"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 12.5);
+      tl.to(q("#s12-shot-1"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 14.55);
 
       // =====================================================================
-      // SHOT 2 (12.60s - 27.30s): Night Office Phone + Reporting Chain + Wave
+      // SHOT 2 (14.70s - 29.70s): Night Office Phone + Reporting Chain + Wave
       // =====================================================================
-      tl.fromTo(q("#s12-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 12.6);
+      tl.fromTo(q("#s12-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 14.7);
       tl.fromTo(
         q("#s12-s2-photo"),
         { scale: 1.04, x: -12, y: 6 },
-        { scale: 1.17, x: 18, y: -10, duration: 15.0, ease: "none" },
-        12.6
+        { scale: 1.17, x: 18, y: -10, duration: 15.2, ease: "none" },
+        14.7
       );
-      // 12.88s: "4 月 28 日晚拿到口头结果"
-      show("#s12-s2-kicker", 12.88, 0.5);
-      show("#s12-s2-headline", 13.15, 0.55);
-      tl.fromTo(q("#s12-s2-wave"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.25);
+      // 15.03s: "4 月 28 日晚拿到口头结果"
+      show("#s12-s2-kicker", 15.03, 0.5);
+      show("#s12-s2-headline", 15.3, 0.55);
+      tl.fromTo(q("#s12-s2-wave"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 15.4);
 
-      // 15.55s: "朱家立刻通过同为清华教师的朱令舅妈"
-      tl.to(q("#s12-s2-rail"), { scaleY: 0.36, duration: 0.65, ease: "power2.out" }, 15.55);
-      show("#s12-s2-step1", 15.55, 0.55);
-      // 18.48s: "找到化学系副系主任薛芳渝报案"
-      tl.to(q("#s12-s2-rail"), { scaleY: 0.72, duration: 0.65, ease: "power2.out" }, 18.48);
-      show("#s12-s2-step2", 18.48, 0.55);
-      // 22.03s: "据《新民周刊》报道"
-      show("#s12-s2-src", 22.05, 0.45);
-      // 23.61s: "薛芳渝请示校领导后报告了校保卫处"
-      tl.to(q("#s12-s2-rail"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 23.6);
-      show("#s12-s2-step3", 23.6, 0.55);
+      // 17.64s: "朱家立刻通过同为清华教师的朱令舅妈"
+      tl.to(q("#s12-s2-rail"), { scaleY: 0.36, duration: 0.65, ease: "power2.out" }, 17.64);
+      show("#s12-s2-step1", 17.64, 0.55);
+      // 21.05s: "找到化学系副系主任薛芳渝报案"
+      tl.to(q("#s12-s2-rail"), { scaleY: 0.72, duration: 0.65, ease: "power2.out" }, 21.04);
+      show("#s12-s2-step2", 21.04, 0.55);
+      // 24.16s: "据《新民周刊》报道"
+      show("#s12-s2-src", 24.16, 0.45);
+      // 25.73s: "薛芳渝请示校领导后报告了校保卫处"
+      tl.to(q("#s12-s2-rail"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 25.72);
+      show("#s12-s2-step3", 25.72, 0.55);
 
       // Cross-dissolve out of Shot 2
-      tl.to(q("#s12-shot-2"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 26.75);
+      tl.to(q("#s12-shot-2"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 29.0);
 
       // =====================================================================
-      // SHOT 3 (26.90s - 44.65s): Live Macro Archival Record Edit & Stamp
+      // SHOT 3 (29.15s - 47.45s): Live Macro Archival Record Edit & Stamp
       // =====================================================================
-      tl.fromTo(q("#s12-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 26.9);
+      tl.fromTo(q("#s12-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 29.15);
       tl.fromTo(
         q("#s12-manuscript"),
         { scale: 0.94, y: 22, rotateX: 8.2, rotateY: -2.8, rotateZ: -0.9 },
-        { scale: 1.1, y: -12, rotateX: 3.4, rotateY: 1.0, rotateZ: 0.25, duration: 17.8, ease: "none" },
-        26.9
+        { scale: 1.1, y: -12, rotateX: 3.4, rotateY: 1.0, rotateZ: 0.25, duration: 18.3, ease: "none" },
+        29.15
       );
-      // 30.10s: "强烈要求迁出室友、封存 114 宿舍"
-      tl.to(q("#s3-hl-move"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, 30.55);
-      tl.to(q("#s3-hl-seal"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, 31.65);
-      // 33.54s: "查封物品化验"
-      tl.to(q("#s3-hl-test"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 33.5);
+      // 32.74s: "强烈要求迁出室友、封存 114 宿舍"
+      tl.to(q("#s3-hl-move"), { scaleX: 1, duration: 0.5, ease: "power2.out" }, 33.2);
+      tl.to(q("#s3-hl-seal"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, 34.35);
+      // 36.18s: "查封物品化验"
+      tl.to(q("#s3-hl-test"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 36.18);
 
-      // 35.22s: "可据她后来受访转述，校方以马上校庆不好安排，班里女生五一旅游不在宿舍为由"
-      show("#s3-reply-label", 35.25, 0.45);
+      // 38.06s: "可据她后来受访转述，校方以马上校庆不好安排，班里女生五一旅游不在宿舍为由"
+      show("#s3-reply-label", 38.05, 0.45);
       const typedEl = q("#s3-typed-mask");
       const fullW = typedEl && typedEl.scrollWidth > 100 ? typedEl.scrollWidth + 6 : 796;
       const part1W = Math.round(fullW * 0.465);
-      tl.to(q("#s3-caret"), { opacity: 1, duration: 0.15 }, 36.85);
-      // Part 1: "“马上校庆不好安排，" (36.90s -> 39.20s)
-      tl.fromTo(typedEl, { width: 0 }, { width: part1W, duration: 2.3, ease: "none" }, 36.9);
-      // Part 2: "班里女生五一旅游不在宿舍”" (39.60s -> 41.35s)
-      tl.to(typedEl, { width: fullW, duration: 1.75, ease: "none" }, 39.6);
+      tl.to(q("#s3-caret"), { opacity: 1, duration: 0.15 }, 39.75);
+      // Part 1: "“马上校庆不好安排，" (39.80s -> 42.10s)
+      tl.fromTo(typedEl, { width: 0 }, { width: part1W, duration: 2.3, ease: "none" }, 39.8);
+      // Part 2: "班里女生五一旅游不在宿舍”" (42.30s -> 44.30s)
+      tl.to(typedEl, { width: fullW, duration: 2.0, ease: "none" }, 42.3);
 
-      // 41.45s: "没有封存现场" -> Switch badge, slash through seal requests, press red ink stamp!
-      tl.to(q("#s3-caret"), { opacity: 0, duration: 0.18 }, 41.45);
-      tl.to(q("#s3-ver-req"), { opacity: 0, duration: 0.3 }, 41.4);
-      tl.to(q("#s3-ver-refuse"), { opacity: 1, duration: 0.4 }, 41.55);
-      tl.to(q("#s3-st-move"), { scaleX: 1, duration: 0.32, ease: "power2.inOut" }, 41.45);
-      tl.to(q("#s3-st-seal"), { scaleX: 1, duration: 0.36, ease: "power2.inOut" }, 41.58);
-      tl.to(q("#s3-st-test"), { scaleX: 1, duration: 0.34, ease: "power2.inOut" }, 41.72);
+      // 44.50s: "没有封存现场" -> Switch badge, slash through seal requests, press red ink stamp!
+      tl.to(q("#s3-caret"), { opacity: 0, duration: 0.18 }, 44.5);
+      tl.to(q("#s3-ver-req"), { opacity: 0, duration: 0.3 }, 44.45);
+      tl.to(q("#s3-ver-refuse"), { opacity: 1, duration: 0.4 }, 44.6);
+      tl.to(q("#s3-st-move"), { scaleX: 1, duration: 0.32, ease: "power2.inOut" }, 44.5);
+      tl.to(q("#s3-st-seal"), { scaleX: 1, duration: 0.36, ease: "power2.inOut" }, 44.63);
+      tl.to(q("#s3-st-test"), { scaleX: 1, duration: 0.34, ease: "power2.inOut" }, 44.77);
       tl.to(
         root.querySelectorAll("#s3-tok-move, #s3-tok-seal, #s3-tok-test"),
         { opacity: 0.38, duration: 0.4 },
-        41.9
+        44.95
       );
       tl.fromTo(
         q("#s3-stamp"),
         { opacity: 0, scale: 1.5, rotate: -10 },
         { opacity: 0.92, scale: 1.0, rotate: -7, duration: 0.36, ease: "power3.in" },
-        41.65
+        44.7
       );
 
       // Cross-dissolve out of Shot 3
-      tl.to(q("#s12-shot-3"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 44.1);
+      tl.to(q("#s12-shot-3"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 46.75);
 
       // =====================================================================
-      // SHOT 4 (44.25s - 59.23s): 2013 Police Statement Rostrum Glide + Finale
+      // SHOT 4 (46.90s - 63.57s): 2013 Police Statement Rostrum Glide + Finale
       // =====================================================================
-      tl.fromTo(q("#s12-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 44.25);
+      tl.fromTo(q("#s12-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 46.9);
 
       // Archival sheet rostrum entry & continuous macro push-in
       tl.fromTo(
         q("#s12-sheet-police"),
         { opacity: 0, x: -34, y: 36, scale: 0.98, rotateX: 11, rotateY: 4.5, rotateZ: -2.0 },
         { opacity: 1, x: 0, y: 14, scale: 1.04, rotateX: 9, rotateY: 3.2, rotateZ: -1.3, duration: 0.85, ease: "power2.out" },
-        44.3
+        46.95
       );
       tl.to(
         q("#s12-sheet-police"),
-        { y: -22, scale: 1.18, rotateX: 4.5, rotateY: 1.2, rotateZ: -0.35, duration: 14.2, ease: "none" },
-        45.15
+        { y: -22, scale: 1.18, rotateX: 4.5, rotateY: 1.2, rotateZ: -0.35, duration: 15.6, ease: "none" },
+        47.8
       );
 
-      // 44.58s: "据北京警方 2013 年通报"
-      show("#s4-kicker", 44.58, 0.5);
-      show("#s4-title", 44.85, 0.55);
-      tl.to(q("#s4-hl-diag"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 45.35);
+      // 47.26s: "据北京警方 2013 年通报"
+      show("#s4-kicker", 47.26, 0.5);
+      show("#s4-title", 47.55, 0.55);
+      tl.to(q("#s4-hl-diag"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 48.05);
 
-      // 46.89s: "直到 5 月 5 日清华保卫部才正式向市局报案"
-      tl.to(q("#s4-hl-may5"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 46.9);
-      show("#s4-m1", 47.0, 0.55);
+      // 49.63s: "直到 5 月 5 日清华保卫部才正式向市局报案"
+      tl.to(q("#s4-hl-may5"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 49.63);
+      show("#s4-m1", 49.75, 0.55);
 
-      // 50.42s: "5 月 7 日正式立案"
-      tl.to(q("#s4-hl-case"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 50.42);
-      tl.to(q("#s4-div"), { scaleX: 1, duration: 0.45, ease: "power2.out" }, 50.38);
-      show("#s4-m2", 50.45, 0.55);
+      // 53.66s: "5 月 7 日正式立案"
+      tl.to(q("#s4-hl-case"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 53.65);
+      tl.to(q("#s4-div"), { scaleX: 1, duration: 0.45, ease: "power2.out" }, 53.6);
+      show("#s4-m2", 53.7, 0.55);
 
-      // 52.20s - 59.23s: Focus-Pull into the Dark Void Finale
-      hide("#s12-s4-notes", 51.95, 0.5);
+      // 55.88s - 63.57s: Focus-Pull into the Dark Void Finale
+      hide("#s12-s4-notes", 55.55, 0.5);
       tl.to(
         q("#s12-s4-rostrum"),
         { filter: "blur(10px)", duration: 1.05, ease: "power2.inOut" },
-        52.05
+        55.65
       );
-      tl.to(q("#s12-s4-veil"), { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 52.05);
+      tl.to(q("#s12-s4-veil"), { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 55.65);
       tl.fromTo(
         q("#s12-s4-finale"),
         { opacity: 0, scale: 0.96 },
         { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" },
-        52.35
+        55.95
       );
-      tl.to(q("#s4-finale-rule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 53.2);
-      show("#s4-finale-sub", 55.3, 0.65);
+      tl.to(q("#s4-finale-rule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 56.85);
+      show("#s4-finale-sub", 59.75, 0.65);
       // Continuous subtle breathing push-in through the end of the scene (zero static freeze)
-      tl.to(q("#s12-s4-finale"), { scale: 1.035, duration: 6.0, ease: "none" }, 53.2);
+      tl.to(q("#s12-s4-finale"), { scale: 1.035, duration: 6.6, ease: "none" }, 56.85);
 
       // Ensure timeline spans full duration
       tl.set(root, {}, Math.max(0.1, D - 0.05));

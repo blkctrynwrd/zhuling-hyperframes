@@ -770,7 +770,7 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-duration="80.58">
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-duration="84.52">
     <div class="scene-stage">
       <!-- Chapter 2 Title Card (0.0s -> 3.6s) -->
       <div class="chapter-overlay ch-card">
@@ -919,8 +919,8 @@
               poster="assets/images/zhu_ling_guqin_performance.jpg"
               muted
               playsinline
-              data-start="47.55"
-              data-duration="10.9"
+              data-start="50.3"
+              data-duration="11.2"
             ></video>
           </div>
           <div class="s4-scrim"></div>
@@ -1109,7 +1109,7 @@
       const root = document.querySelector('[data-composition-id="s06"]');
       if (!root) return;
       const tl = gsap.timeline({ paused: true });
-      const D = 80.58;
+      const D = 84.52;
       const q = (sel) => root.querySelector(sel);
 
       // Chapter 2 Title Card (0.0 -> 3.6s)
@@ -1152,25 +1152,25 @@
         const w = opticCanvas.width;
         const h = opticCanvas.height;
         opticCtx.clearRect(0, 0, w, h);
-        if (t < 7.8 || t > 20.4) return;
+        if (t < 8.6 || t > 21.4) return;
 
-        // Smooth envelope peaking during blindness & eye-clinic exam (8.4s - 18.2s)
+        // Smooth envelope peaking during blindness & eye-clinic exam (9.2s - 19.2s)
         let alpha = 0;
-        if (t < 8.8) alpha = (t - 7.8) / 1.0;
-        else if (t < 17.8) alpha = 1;
-        else alpha = Math.max(0, 1 - (t - 17.8) / 1.8);
+        if (t < 9.6) alpha = (t - 8.6) / 1.0;
+        else if (t < 18.8) alpha = 1;
+        else alpha = Math.max(0, 1 - (t - 18.8) / 1.8);
         alpha *= 0.34;
         if (alpha <= 0.005) return;
 
         // Track subtly with the right-side eyeglasses center
-        const p = Math.min(1, Math.max(0, (t - 3.15) / 21.3));
+        const p = Math.min(1, Math.max(0, (t - 3.15) / 23.0));
         const cx = 1320 - p * 42;
         const cy = 602 - p * 18;
 
         // Instability jitter during the two brief blindness pulses
         const blurWave =
-          Math.exp(-Math.pow((t - 9.6) / 0.8, 2)) +
-          Math.exp(-Math.pow((t - 12.1) / 0.9, 2));
+          Math.exp(-Math.pow((t - 10.5) / 0.8, 2)) +
+          Math.exp(-Math.pow((t - 13.0) / 0.9, 2));
         const baseR = 136 + blurWave * 38 + Math.sin(t * 1.6) * 5;
 
         opticCtx.save();
@@ -1215,9 +1215,9 @@
         const w = traceCanvas.width;
         const h = traceCanvas.height;
         traceCtx.clearRect(0, 0, w, h);
-        if (t < 58.2 || t > 69.2) return;
+        if (t < 61.4 || t > 72.5) return;
 
-        const prog = Math.min(1, Math.max(0, (t - 58.6) / 9.2));
+        const prog = Math.min(1, Math.max(0, (t - 61.8) / 9.2));
         const drawW = w * prog;
         const midY = h * 0.54;
 
@@ -1229,8 +1229,8 @@
         traceCtx.lineTo(w, midY);
         traceCtx.stroke();
 
-        // Slow indeterminate clinical waveform (turns muted crimson after 65.89s)
-        const isMystery = t >= 65.89;
+        // Slow indeterminate clinical waveform (turns muted crimson after 68.91s)
+        const isMystery = t >= 68.91;
         traceCtx.strokeStyle = isMystery ? "rgba(255, 134, 110, 0.72)" : "rgba(156, 204, 245, 0.68)";
         traceCtx.lineWidth = 1.8;
         traceCtx.beginPath();
@@ -1282,8 +1282,8 @@
         const w = motesCanvas.width;
         const h = motesCanvas.height;
         motesCtx.clearRect(0, 0, w, h);
-        if (t < 68.4) return;
-        const lt = t - 68.4;
+        if (t < 71.8) return;
+        const lt = t - 71.8;
         const fadeIn = Math.min(1, lt / 1.2);
         for (let i = 0; i < MOTES.length; i++) {
           const m = MOTES[i];
@@ -1318,87 +1318,87 @@
       tl.fromTo(q("#s06-doc-stage"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
 
       // =====================================================================
-      // SHOT 1 (3.15s - 24.45s): 1994.10 Brief Blindness & Glasses Macro
+      // SHOT 1 (3.15s - 26.25s): 1994.10 Brief Blindness & Glasses Macro
       // =====================================================================
       tl.fromTo(q("#s06-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 3.15);
       tl.fromTo(
         q("#s06-s1-photo"),
         { scale: 1.04, x: 18, y: 8 },
-        { scale: 1.19, x: -22, y: -10, duration: 21.5, ease: "none" },
+        { scale: 1.19, x: -22, y: -10, duration: 23.2, ease: "none" },
         3.15
       );
 
-      // 4.92s: "最早的异常始于 1994 年 10 月"
-      show("#s06-s1-kicker", 4.9, 0.55);
-      // 8.40s: "开学刚一个月，健康的朱令眼睛突然两次短暂失明"
-      show("#s06-s1-title", 8.35, 0.65);
-      tl.to(q("#s06-s1-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 8.65);
+      // 5.75s: "最早的异常始于 1994 年 10 月"
+      show("#s06-s1-kicker", 5.7, 0.55);
+      // 9.25s: "开学刚一个月，健康的朱令眼睛突然两次短暂失明"
+      show("#s06-s1-title", 9.2, 0.65);
+      tl.to(q("#s06-s1-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 9.5);
 
-      // Subjective Brief Blindness Pulses (Pulse 1: 8.8s-10.6s, Pulse 2: 11.1s-13.9s)
-      tl.to(q("#s06-s1-photo"), { filter: "blur(11px) contrast(1.08) saturate(0.52) brightness(0.34)", duration: 0.85, ease: "power2.inOut" }, 8.85);
-      tl.to(q("#s06-s1-scotoma"), { opacity: 0.86, duration: 0.85, ease: "power2.inOut" }, 8.85);
-      tl.to(q("#s06-s1-photo"), { filter: "blur(3px) contrast(1.06) saturate(0.76) brightness(0.68)", duration: 0.75, ease: "power1.out" }, 10.05);
-      tl.to(q("#s06-s1-scotoma"), { opacity: 0.25, duration: 0.75, ease: "power1.out" }, 10.05);
+      // Subjective Brief Blindness Pulses (Pulse 1: 9.7s-11.4s, Pulse 2: 12.0s-14.6s)
+      tl.to(q("#s06-s1-photo"), { filter: "blur(11px) contrast(1.08) saturate(0.52) brightness(0.34)", duration: 0.85, ease: "power2.inOut" }, 9.7);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0.86, duration: 0.85, ease: "power2.inOut" }, 9.7);
+      tl.to(q("#s06-s1-photo"), { filter: "blur(3px) contrast(1.06) saturate(0.76) brightness(0.68)", duration: 0.75, ease: "power1.out" }, 10.9);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0.25, duration: 0.75, ease: "power1.out" }, 10.9);
 
-      tl.to(q("#s06-s1-photo"), { filter: "blur(12px) contrast(1.08) saturate(0.5) brightness(0.38)", duration: 0.85, ease: "power2.inOut" }, 11.15);
-      tl.to(q("#s06-s1-scotoma"), { opacity: 0.78, duration: 0.85, ease: "power2.inOut" }, 11.15);
-      // 13.08s: "视力模糊" -> holds misty defocus during clinic visits
-      tl.to(q("#s06-s1-photo"), { filter: "blur(7px) contrast(1.06) saturate(0.66) brightness(0.56)", duration: 0.95, ease: "power1.out" }, 12.85);
-      tl.to(q("#s06-s1-scotoma"), { opacity: 0.42, duration: 0.95, ease: "power1.out" }, 12.85);
+      tl.to(q("#s06-s1-photo"), { filter: "blur(12px) contrast(1.08) saturate(0.5) brightness(0.38)", duration: 0.85, ease: "power2.inOut" }, 12.0);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0.78, duration: 0.85, ease: "power2.inOut" }, 12.0);
+      // 13.86s: "视力模糊" -> holds misty defocus during clinic visits
+      tl.to(q("#s06-s1-photo"), { filter: "blur(7px) contrast(1.06) saturate(0.66) brightness(0.56)", duration: 0.95, ease: "power1.out" }, 13.7);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0.42, duration: 0.95, ease: "power1.out" }, 13.7);
 
-      // 14.50s: "校医院和北医三院眼科都查不出病因"
-      show("#s06-s1-note1", 14.5, 0.55);
-      tl.to(q("#s06-s1-bar1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 14.55);
+      // 15.34s: "校医院和北医三院眼科都查不出病因"
+      show("#s06-s1-note1", 15.3, 0.55);
+      tl.to(q("#s06-s1-bar1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 15.35);
 
-      // 17.78s: "几天后视力自行恢复" -> Crisp Focus Pull Restoration!
-      tl.to(q("#s06-s1-photo"), { filter: "blur(0px) contrast(1.06) saturate(0.88) brightness(0.84)", duration: 1.25, ease: "power2.out" }, 17.75);
-      tl.to(q("#s06-s1-scotoma"), { opacity: 0, duration: 1.15, ease: "power2.out" }, 17.75);
+      // 18.85s: "几天后视力自行恢复" -> Crisp Focus Pull Restoration!
+      tl.to(q("#s06-s1-photo"), { filter: "blur(0px) contrast(1.06) saturate(0.88) brightness(0.84)", duration: 1.25, ease: "power2.out" }, 18.8);
+      tl.to(q("#s06-s1-scotoma"), { opacity: 0, duration: 1.15, ease: "power2.out" }, 18.8);
 
-      // 20.01s: "唯一的改变是她摘掉了隐形眼镜，换上框架眼镜"
-      show("#s06-s1-swap", 20.0, 0.55);
-      tl.to(q("#s06-s1-strike"), { scaleX: 1, duration: 0.55, ease: "power2.inOut" }, 20.95);
+      // 21.20s: "唯一的改变是她摘掉了隐形眼镜，换上框架眼镜"
+      show("#s06-s1-swap", 21.2, 0.55);
+      tl.to(q("#s06-s1-strike"), { scaleX: 1, duration: 0.55, ease: "power2.inOut" }, 22.15);
 
       // Cross-dissolve out of Shot 1
-      tl.to(q("#s06-shot-1"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 23.75);
+      tl.to(q("#s06-shot-1"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 25.55);
 
       // =====================================================================
-      // SHOT 2 (23.85s - 40.05s): 1994.11.24 21st Birthday Dinner Table
+      // SHOT 2 (25.65s - 42.65s): 1994.11.24 21st Birthday Dinner Table
       // =====================================================================
-      tl.fromTo(q("#s06-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 23.85);
+      tl.fromTo(q("#s06-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 25.65);
       tl.fromTo(
         q("#s06-s2-photo"),
         { scale: 1.03, x: -12, y: 6 },
-        { scale: 1.18, x: 14, y: -12, duration: 16.4, ease: "none" },
-        23.85
+        { scale: 1.18, x: 14, y: -12, duration: 17.2, ease: "none" },
+        25.65
       );
 
-      // 24.42s: "紧接着，更大的风暴袭来"
-      show("#s06-s2-storm", 24.42, 0.55);
-      // 27.20s: "1994 年 11 月 24 日"
-      show("#s06-s2-date", 27.18, 0.55);
-      // 29.39s: "朱令二十一岁生日，据央视《社会记录》等报道"
-      show("#s06-s2-title", 29.35, 0.6);
-      tl.to(q("#s06-s2-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 29.6);
-      show("#s06-s2-footnote", 30.8, 0.55);
-      // 33.44s: "当晚父亲去学校附近陪她吃饭，菜刚点上"
-      show("#s06-s2-detail", 33.4, 0.55);
-      // 37.23s: "她就腹痛难忍、什么也吃不下" -> Color chill + crimson tension
-      tl.to(q("#s06-s2-photo"), { filter: "contrast(1.12) saturate(0.66) brightness(0.62)", duration: 1.15, ease: "power2.inOut" }, 37.1);
-      tl.to(q("#s06-s2-chill"), { opacity: 1, duration: 1.1, ease: "power2.inOut" }, 37.1);
-      show("#s06-s2-crisis", 37.2, 0.55);
+      // 26.25s: "紧接着，更大的风暴袭来"
+      show("#s06-s2-storm", 26.25, 0.55);
+      // 29.03s: "1994 年 11 月 24 日"
+      show("#s06-s2-date", 29.0, 0.55);
+      // 31.10s: "朱令二十一岁生日，据央视《社会记录》等报道"
+      show("#s06-s2-title", 31.05, 0.6);
+      tl.to(q("#s06-s2-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 31.35);
+      show("#s06-s2-footnote", 32.5, 0.55);
+      // 35.24s: "当晚父亲去学校附近陪她吃饭，菜刚点上"
+      show("#s06-s2-detail", 35.2, 0.55);
+      // 39.39s: "她就腹痛难忍、什么也吃不下" -> Color chill + crimson tension
+      tl.to(q("#s06-s2-photo"), { filter: "contrast(1.12) saturate(0.66) brightness(0.62)", duration: 1.15, ease: "power2.inOut" }, 39.25);
+      tl.to(q("#s06-s2-chill"), { opacity: 1, duration: 1.1, ease: "power2.inOut" }, 39.25);
+      show("#s06-s2-crisis", 39.35, 0.55);
 
       // Cross-dissolve out of Shot 2
-      tl.to(q("#s06-shot-2"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 39.35);
+      tl.to(q("#s06-shot-2"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 41.95);
 
       // =====================================================================
-      // SHOT 3 (39.45s - 48.20s): 1994.12.05-08 Spreading Pain & Hair Loss
+      // SHOT 3 (42.05s - 50.95s): 1994.12.05-08 Spreading Pain & Hair Loss
       // =====================================================================
-      tl.fromTo(q("#s06-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 39.45);
+      tl.fromTo(q("#s06-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 42.05);
       tl.fromTo(
         q("#s06-s3-photo"),
         { scale: 1.04, x: 16, y: 10 },
         { scale: 1.18, x: -18, y: -10, duration: 9.0, ease: "none" },
-        39.45
+        42.05
       );
 
       const s3Spine = prepPath("#s06-s3-spine");
@@ -1406,119 +1406,119 @@
       const s3Br2 = prepPath("#s06-s3-br2");
       const s3Br3 = prepPath("#s06-s3-br3");
 
-      // 39.93s: "12 月 5 日，疼痛蔓延到胃、腰和四肢关节"
-      show("#s06-s3-date", 39.9, 0.45);
-      show("#s06-s3-headline", 40.05, 0.5);
-      if (s3Spine) tl.to(s3Spine.el, { strokeDashoffset: 0, duration: 2.2, ease: "power1.inOut" }, 40.7);
-      if (s3Br1) tl.to(s3Br1.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 40.95);
-      tl.fromTo(q("#s06-s3-nd1"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 41.0);
-      if (s3Br2) tl.to(s3Br2.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 41.7);
-      tl.fromTo(q("#s06-s3-nd2"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 41.75);
-      if (s3Br3) tl.to(s3Br3.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 42.45);
-      tl.fromTo(q("#s06-s3-nd3"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 42.5);
+      // 42.54s: "12 月 5 日，疼痛蔓延到胃、腰和四肢关节"
+      show("#s06-s3-date", 42.5, 0.45);
+      show("#s06-s3-headline", 42.65, 0.5);
+      if (s3Spine) tl.to(s3Spine.el, { strokeDashoffset: 0, duration: 2.2, ease: "power1.inOut" }, 43.3);
+      if (s3Br1) tl.to(s3Br1.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 43.55);
+      tl.fromTo(q("#s06-s3-nd1"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 43.6);
+      if (s3Br2) tl.to(s3Br2.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 44.3);
+      tl.fromTo(q("#s06-s3-nd2"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 44.35);
+      if (s3Br3) tl.to(s3Br3.el, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 45.05);
+      tl.fromTo(q("#s06-s3-nd3"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 45.1);
 
-      // 43.99s: "12 月 8 日，头发开始一把一把往下掉"
-      tl.to(q("#s06-s3-phase-a"), { opacity: 0.48, duration: 0.55, ease: "power1.inOut" }, 43.95);
-      show("#s06-s3-phase-b", 44.0, 0.55);
-      tl.to(q("#s06-s3-bdiv"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 44.05);
-      tl.to(q("#s06-s3-photo"), { filter: "contrast(1.1) saturate(0.86) brightness(0.9)", duration: 0.9, ease: "power2.out" }, 44.0);
+      // 46.98s: "12 月 8 日，头发开始一把一把往下掉"
+      tl.to(q("#s06-s3-phase-a"), { opacity: 0.48, duration: 0.55, ease: "power1.inOut" }, 46.95);
+      show("#s06-s3-phase-b", 47.0, 0.55);
+      tl.to(q("#s06-s3-bdiv"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 47.05);
+      tl.to(q("#s06-s3-photo"), { filter: "contrast(1.1) saturate(0.86) brightness(0.9)", duration: 0.9, ease: "power2.out" }, 47.0);
 
       // Cross-dissolve out of Shot 3
-      tl.to(q("#s06-shot-3"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 47.5);
+      tl.to(q("#s06-shot-3"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 50.25);
 
       // =====================================================================
-      // SHOT 4 (47.60s - 58.25s): Real 1994.12.11 Archival Footage + Dec 12 Exit
+      // SHOT 4 (50.35s - 61.45s): Real 1994.12.11 Archival Footage + Dec 12 Exit
       // =====================================================================
-      tl.fromTo(q("#s06-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 47.6);
+      tl.fromTo(q("#s06-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 50.35);
       tl.fromTo(
         q("#s06-s4-media"),
         { scale: 1.04, x: 0, y: 0 },
-        { scale: 1.15, x: -14, y: -8, duration: 10.8, ease: "none" },
-        47.6
+        { scale: 1.15, x: -14, y: -8, duration: 11.2, ease: "none" },
+        50.35
       );
 
-      // 47.93s: "可距“一二·九”专场只剩三天"
-      show("#s06-s4-kicker", 47.92, 0.5);
-      // 50.58s: "极度要强的她硬是饿着肚子撑完了 / 12 月 11 日的演出"
-      show("#s06-s4-title", 50.45, 0.6);
-      tl.to(q("#s06-s4-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 50.7);
-      show("#s06-s4-meta", 51.0, 0.55);
+      // 50.76s: "可距“一二·九”专场只剩三天"
+      show("#s06-s4-kicker", 50.75, 0.5);
+      // 53.59s: "极度要强的她硬是饿着肚子撑完了 / 12 月 11 日的演出"
+      show("#s06-s4-title", 53.5, 0.6);
+      tl.to(q("#s06-s4-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 53.75);
+      show("#s06-s4-meta", 54.05, 0.55);
 
-      // 55.28s: "次日疼得受不了独自回家" -> Focus-Pull & Cold Shift
-      hide("#s06-s4-right", 55.05, 0.45);
-      tl.to(q("#s06-guqin-video"), { filter: "blur(10px) contrast(1.08) saturate(0.42) brightness(0.36)", duration: 1.0, ease: "power2.inOut" }, 55.15);
-      tl.to(q("#s06-s4-cold"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 55.15);
-      tl.fromTo(q("#s06-s4-exit"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.7, ease: "power2.out" }, 55.3);
-      tl.to(q("#s06-s4-exit-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 55.65);
+      // 58.46s: "次日疼得受不了独自回家" -> Focus-Pull & Cold Shift
+      hide("#s06-s4-right", 58.25, 0.45);
+      tl.to(q("#s06-guqin-video"), { filter: "blur(10px) contrast(1.08) saturate(0.42) brightness(0.36)", duration: 1.0, ease: "power2.inOut" }, 58.35);
+      tl.to(q("#s06-s4-cold"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 58.35);
+      tl.fromTo(q("#s06-s4-exit"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.7, ease: "power2.out" }, 58.5);
+      tl.to(q("#s06-s4-exit-rule"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 58.85);
 
       // Cross-dissolve out of Shot 4
-      tl.to(q("#s06-shot-4"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 57.55);
+      tl.to(q("#s06-shot-4"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 60.75);
 
       // =====================================================================
-      // SHOT 5 (57.65s - 69.05s): 1994.12.23 Tongren Hospital Ward
+      // SHOT 5 (60.85s - 72.45s): 1994.12.23 Tongren Hospital Ward
       // =====================================================================
-      tl.fromTo(q("#s06-shot-5"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 57.65);
+      tl.fromTo(q("#s06-shot-5"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 60.85);
       tl.fromTo(
         q("#s06-s5-photo"),
         { scale: 1.03, x: -16, y: 4 },
-        { scale: 1.15, x: 18, y: -8, duration: 11.6, ease: "none" },
-        57.65
+        { scale: 1.15, x: 18, y: -8, duration: 11.7, ease: "none" },
+        60.85
       );
 
-      // 57.95s: "12 月 23 日，她住进北京同仁医院消化内科"
-      show("#s06-s5-date", 57.95, 0.5);
-      show("#s06-s5-headline", 58.2, 0.55);
-      tl.to(q("#s06-ward-trace"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 58.65);
+      // 61.26s: "12 月 23 日，她住进北京同仁医院消化内科"
+      show("#s06-s5-date", 61.25, 0.5);
+      show("#s06-s5-headline", 61.5, 0.55);
+      tl.to(q("#s06-ward-trace"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 61.95);
 
-      // 62.11s: "长发彻底掉光，腰部长出带状疱疹"
-      tl.to(q("#s06-s5-rail"), { scaleY: 0.5, duration: 0.65, ease: "power2.out" }, 62.08);
-      show("#s06-s5-item1", 62.1, 0.55);
+      // 65.34s: "长发彻底掉光，腰部长出带状疱疹"
+      tl.to(q("#s06-s5-rail"), { scaleY: 0.5, duration: 0.65, ease: "power2.out" }, 65.3);
+      show("#s06-s5-item1", 65.32, 0.55);
 
-      // 65.89s: "住院整整一个月仍查不出病因"
-      tl.to(q("#s06-s5-rail"), { scaleY: 1.0, duration: 0.65, ease: "power2.out" }, 65.85);
-      show("#s06-s5-item2", 65.88, 0.55);
+      // 68.91s: "住院整整一个月仍查不出病因"
+      tl.to(q("#s06-s5-rail"), { scaleY: 1.0, duration: 0.65, ease: "power2.out" }, 68.88);
+      show("#s06-s5-item2", 68.9, 0.55);
 
       // Cross-dissolve out of Shot 5
-      tl.to(q("#s06-shot-5"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 68.35);
+      tl.to(q("#s06-shot-5"), { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 71.75);
 
       // =====================================================================
-      // SHOT 6 (68.45s - 80.58s): Recovery Curve over Dawn Window + Jan 23 Finale
+      // SHOT 6 (71.85s - 84.52s): Recovery Curve over Dawn Window + Jan 23 Finale
       // =====================================================================
-      tl.fromTo(q("#s06-shot-6"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 68.45);
+      tl.fromTo(q("#s06-shot-6"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 71.85);
       tl.fromTo(
         q("#s06-s6-photo"),
         { scale: 1.03, x: 12, y: 6 },
-        { scale: 1.15, x: -14, y: -10, duration: 12.15, ease: "none" },
-        68.45
+        { scale: 1.15, x: -14, y: -10, duration: 12.7, ease: "none" },
+        71.85
       );
 
       const s6Red = prepPath("#s06-s6-path-red");
       const s6Green = prepPath("#s06-s6-path-green");
 
-      // 68.81s: "奇妙的是，离开校园后她的身体渐渐好转"
-      show("#s06-s6-kicker", 68.75, 0.45);
-      show("#s06-s6-title", 68.9, 0.55);
-      show("#s06-s6-note", 69.2, 0.5);
+      // 72.28s: "奇妙的是，离开校园后她的身体渐渐好转"
+      show("#s06-s6-kicker", 72.15, 0.45);
+      show("#s06-s6-title", 72.3, 0.55);
+      show("#s06-s6-note", 72.6, 0.5);
 
       // Rapid campus-deterioration recap -> Dec 12 boundary -> Emerald recovery drop
-      if (s6Red) tl.to(s6Red.el, { strokeDashoffset: 0, duration: 1.35, ease: "power1.inOut" }, 68.85);
-      tl.fromTo(q("#s06-s6-lbl-campus"), { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 69.4);
-      tl.fromTo(q("#s06-s6-divider"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 70.05);
-      if (s6Green) tl.to(s6Green.el, { strokeDashoffset: 0, duration: 2.85, ease: "power2.out" }, 70.25);
+      if (s6Red) tl.to(s6Red.el, { strokeDashoffset: 0, duration: 1.35, ease: "power1.inOut" }, 72.25);
+      tl.fromTo(q("#s06-s6-lbl-campus"), { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 72.8);
+      tl.fromTo(q("#s06-s6-divider"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 73.45);
+      if (s6Green) tl.to(s6Green.el, { strokeDashoffset: 0, duration: 2.85, ease: "power2.out" }, 73.65);
 
-      // 72.38s: "头顶冒出了新发茬"
-      tl.fromTo(q("#s06-s6-lbl-hair"), { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 72.1);
-      tl.fromTo(q("#s06-s6-lbl-jan23"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 72.85);
+      // 75.88s: "头顶冒出了新发茬"
+      tl.fromTo(q("#s06-s6-lbl-hair"), { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 75.7);
+      tl.fromTo(q("#s06-s6-lbl-jan23"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 76.5);
 
-      // 74.66s - 80.58s: "1995 年 1 月 23 日 / 惦记功课的朱令坚决要求出院" -> Focus-Pull Finale
-      tl.to(q("#s06-s6-curve-layer"), { opacity: 0, duration: 0.85, ease: "power2.inOut" }, 74.35);
-      tl.to(q("#s06-s6-photo"), { filter: "blur(5px) contrast(1.08) saturate(0.82) brightness(0.68)", duration: 1.05, ease: "power2.inOut" }, 74.45);
-      tl.to(q("#s06-s6-veil"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 74.45);
-      tl.fromTo(q("#s06-s6-finale"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" }, 74.65);
-      tl.to(q("#s06-s6-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 75.55);
-      show("#s06-s6-fsub", 77.2, 0.65);
+      // 78.28s - 84.52s: "1995 年 1 月 23 日 / 惦记功课的朱令坚决要求出院" -> Focus-Pull Finale
+      tl.to(q("#s06-s6-curve-layer"), { opacity: 0, duration: 0.85, ease: "power2.inOut" }, 77.95);
+      tl.to(q("#s06-s6-photo"), { filter: "blur(5px) contrast(1.08) saturate(0.82) brightness(0.68)", duration: 1.05, ease: "power2.inOut" }, 78.05);
+      tl.to(q("#s06-s6-veil"), { opacity: 1, duration: 0.95, ease: "power1.inOut" }, 78.05);
+      tl.fromTo(q("#s06-s6-finale"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" }, 78.25);
+      tl.to(q("#s06-s6-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 79.15);
+      show("#s06-s6-fsub", 80.8, 0.65);
       // Continuous subtle breathing push-in through end of scene (zero static freeze)
-      tl.to(q("#s06-s6-finale"), { scale: 1.035, duration: 5.0, ease: "none" }, 75.5);
+      tl.to(q("#s06-s6-finale"), { scale: 1.035, duration: 5.2, ease: "none" }, 79.1);
 
       // Ensure timeline spans full duration
       tl.set(root, {}, Math.max(0.1, D - 0.05));

@@ -1,0 +1,639 @@
+<template id="tpl-s22b">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #06090e;
+    }
+    [data-composition-id="s22b"] .doc-film-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #06090e;
+      z-index: 20;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    [data-composition-id="s22b"] .film-shot {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    [data-composition-id="s22b"] .shot-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    [data-composition-id="s22b"] .shot-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    [data-composition-id="s22b"] .film-tag {
+      position: absolute;
+      top: 54px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: rgba(242, 237, 227, 0.72);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 24;
+    }
+    [data-composition-id="s22b"] .film-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f0a44d;
+      box-shadow: 0 0 10px rgba(240, 164, 77, 0.88);
+    }
+    [data-composition-id="s22b"] .film-tag-dot.cool {
+      background: #89b4dc;
+      box-shadow: 0 0 10px rgba(137, 180, 220, 0.85);
+    }
+    [data-composition-id="s22b"] .global-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 9, 14, 0.42) 0%,
+        rgba(6, 9, 14, 0.04) 18%,
+        rgba(6, 9, 14, 0.02) 72%,
+        rgba(6, 9, 14, 0.94) 100%
+      );
+      pointer-events: none;
+      z-index: 28;
+    }
+    [data-composition-id="s22b"] .scrim-left {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(6, 9, 14, 0.86) 0%,
+          rgba(6, 9, 14, 0.52) 34%,
+          rgba(6, 9, 14, 0.08) 64%,
+          rgba(6, 9, 14, 0.18) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(6, 9, 14, 0.42) 0%,
+          rgba(6, 9, 14, 0.04) 28%,
+          rgba(6, 9, 14, 0.9) 100%
+        );
+      pointer-events: none;
+      z-index: 8;
+    }
+    [data-composition-id="s22b"] .scrim-right {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          270deg,
+          rgba(6, 9, 14, 0.88) 0%,
+          rgba(6, 9, 14, 0.56) 36%,
+          rgba(6, 9, 14, 0.08) 68%,
+          rgba(6, 9, 14, 0.18) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(6, 9, 14, 0.42) 0%,
+          rgba(6, 9, 14, 0.04) 28%,
+          rgba(6, 9, 14, 0.92) 100%
+        );
+      pointer-events: none;
+      z-index: 8;
+    }
+    [data-composition-id="s22b"] .scrim-top-left {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 22% 28%, rgba(6, 9, 14, 0.78) 0%, rgba(6, 9, 14, 0.25) 48%, rgba(6, 9, 14, 0.06) 80%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.46) 0%, rgba(6, 9, 14, 0) 30%, rgba(6, 9, 14, 0.9) 100%);
+      pointer-events: none;
+      z-index: 8;
+    }
+    /* Shot 1: Softly feathered double-exposure memory dissolve (zero visible edge) */
+    [data-composition-id="s22b"] .memory-ghost {
+      position: absolute;
+      right: 92px;
+      top: 176px;
+      width: 680px;
+      height: 500px;
+      opacity: 0;
+      z-index: 10;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 10%, rgba(0, 0, 0, 0.48) 46%, rgba(0, 0, 0, 0) 76%);
+      mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, rgba(0, 0, 0, 0.96) 10%, rgba(0, 0, 0, 0.48) 46%, rgba(0, 0, 0, 0) 76%);
+      mix-blend-mode: screen;
+    }
+    [data-composition-id="s22b"] .memory-ghost img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 48% 36%;
+      filter: sepia(0.32) saturate(0.76) contrast(1.06) brightness(0.92) blur(0.4px);
+      display: block;
+    }
+    /* Frameless ultra-minimal anchors (strictly respecting AGENTS.md minimal text rule) */
+    [data-composition-id="s22b"] .anchor-left {
+      position: absolute;
+      left: 96px;
+      top: 176px;
+      width: 720px;
+      z-index: 16;
+    }
+    [data-composition-id="s22b"] .anchor-right {
+      position: absolute;
+      right: 108px;
+      top: 256px;
+      width: 620px;
+      text-align: right;
+      z-index: 16;
+    }
+    [data-composition-id="s22b"] .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.24em;
+      color: #f0a44d;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    [data-composition-id="s22b"] .eyebrow.cool {
+      color: #9dc2e6;
+    }
+    [data-composition-id="s22b"] .headline {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s22b"] .accent-rule {
+      width: 120px;
+      height: 1.5px;
+      margin: 22px 0 24px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.9), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s22b"] .accent-rule.right {
+      margin-left: auto;
+      background: linear-gradient(270deg, rgba(157, 194, 230, 0.9), transparent);
+      transform-origin: right center;
+    }
+    [data-composition-id="s22b"] .short-quote {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 1.52;
+      letter-spacing: 0.05em;
+      color: #f6ead4;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s22b"] .sub-anchor {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: rgba(218, 228, 240, 0.84);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    /* Deterministic atmosphere / piano ripple / golden dust canvas */
+    [data-composition-id="s22b"] .fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 14;
+    }
+    /* Shot 3 cool breathing veil */
+    [data-composition-id="s22b"] .breath-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 32% 52%, rgba(110, 160, 215, 0.12) 0%, rgba(6, 10, 18, 0.34) 72%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+    /* Shot 4 warm light bloom transition & poetic finale */
+    [data-composition-id="s22b"] .warm-bloom {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 42%, rgba(255, 224, 168, 0.62) 0%, rgba(240, 178, 96, 0.18) 54%, rgba(6, 9, 14, 0) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 22;
+      mix-blend-mode: screen;
+    }
+    [data-composition-id="s22b"] .garden-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 44%, rgba(10, 12, 16, 0.48) 0%, rgba(6, 9, 14, 0.88) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    [data-composition-id="s22b"] .garden-finale {
+      position: absolute;
+      left: 50%;
+      top: 416px;
+      transform: translate(-50%, -50%);
+      width: 1320px;
+      text-align: center;
+      opacity: 0;
+      z-index: 20;
+    }
+    [data-composition-id="s22b"] .gf-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.28em;
+      color: #f4bd76;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      margin-bottom: 20px;
+    }
+    [data-composition-id="s22b"] .gf-line {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: 0.08em;
+      color: #faf3e6;
+      text-shadow: 0 10px 44px rgba(0, 0, 0, 0.99);
+    }
+    [data-composition-id="s22b"] .gf-rule {
+      width: 140px;
+      height: 1.5px;
+      margin: 26px auto 0;
+      background: linear-gradient(90deg, transparent, rgba(244, 189, 118, 0.9), transparent);
+      transform: scaleX(0);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s22b" data-width="1920" data-height="1080" data-duration="76.45">
+    <div id="s22b-doc-stage" class="doc-film-stage" data-layout-ignore>
+
+      <!-- SHOT 1 (0.0s - 40.55s): 1997 Living Room Reunion + Feathered Youth Memory Double-Exposure -->
+      <div id="s22b-shot-1" class="film-shot" style="z-index: 4;">
+        <div class="shot-photo-wrap">
+          <img id="s22b-s1-photo" class="shot-photo" src="assets/images/s22b_livingroom_1997.jpg" alt="1997年北京居民楼客厅午后光影与轮椅情景示意" />
+        </div>
+        <div class="scrim-left"></div>
+
+        <!-- Youth memory double-exposure ghost (real clean archival photo, feathered frameless) -->
+        <div id="s22b-mem-ghost" class="memory-ghost">
+          <img id="s22b-mem-img" src="assets/images/zhu_ling_young_boat.jpg" alt="患病前的朱令留影" />
+        </div>
+
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>1997 · 清华民乐队成员探望回忆 · 情景示意</span>
+        </div>
+
+        <div class="anchor-left">
+          <div id="s22b-s1-k" class="eyebrow">清华民乐队队友口述 · 1997 年</div>
+          <div id="s22b-s1-t" class="headline">那次探望</div>
+          <div id="s22b-s1-r" class="accent-rule"></div>
+          <div id="s22b-s1-q1" class="short-quote">“朱令显然还记得我们和以前那些有趣的事。”</div>
+          <div id="s22b-s1-q2" class="sub-anchor">从音调里，还能猜出她的话语</div>
+        </div>
+      </div>
+
+      <!-- SHOT 2 (39.95s - 56.45s): Single-Finger Piano 《瑶族舞曲》 & Dream of Returning to Tsinghua -->
+      <div id="s22b-shot-2" class="film-shot" style="z-index: 6;">
+        <div class="shot-photo-wrap">
+          <img id="s22b-s2-photo" class="shot-photo" src="assets/images/s22b_piano_1997.jpg" alt="老式立式钢琴琴键与单指轻触白键微距情景示意" />
+        </div>
+        <div class="scrim-top-left"></div>
+
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>1997 · 单指琴声与未竟心愿 · 情景示意</span>
+        </div>
+
+        <div class="anchor-left" style="top: 146px; width: 680px;">
+          <div id="s22b-s2-k" class="eyebrow">白发斑斑的父母 · 客厅里的旧钢琴</div>
+          <div id="s22b-s2-t" class="headline">单指弹出《瑶族舞曲》</div>
+          <div id="s22b-s2-r" class="accent-rule"></div>
+          <div id="s22b-s2-q1" class="short-quote" style="color: #f7c782;">“最大的心愿，仍然是回清华念书。”</div>
+        </div>
+      </div>
+
+      <!-- SHOT 3 (55.85s - 62.55s): Daily Rehab, Treatment & Oxygen (Cool Shift) -->
+      <div id="s22b-shot-3" class="film-shot" style="z-index: 8;">
+        <div class="shot-photo-wrap">
+          <img id="s22b-s3-photo" class="shot-photo" src="assets/images/s22b_rehab_oxygen_1997.jpg" alt="卧室床头康复握球与吸氧管静物情景示意" />
+        </div>
+        <div class="scrim-right"></div>
+        <div id="s22b-s3-breath" class="breath-veil"></div>
+
+        <div class="film-tag">
+          <span class="film-tag-dot cool"></span>
+          <span>1997 · 居家康复日常 · 情景示意</span>
+        </div>
+
+        <div class="anchor-right">
+          <div id="s22b-s3-k" class="eyebrow cool">日复一日的居家照护</div>
+          <div id="s22b-s3-t" class="headline">康复 · 治疗 · 吸氧</div>
+          <div id="s22b-s3-r" class="accent-rule right"></div>
+          <div id="s22b-s3-s" class="sub-anchor">每过一会儿，就需要吸氧</div>
+        </div>
+      </div>
+
+      <!-- SHOT 4 (61.90s - 76.45s): Downstairs Courtyard Garden Afternoon Sunlight & Poetic Hold -->
+      <div id="s22b-shot-4" class="film-shot" style="z-index: 10;">
+        <div class="shot-photo-wrap">
+          <img id="s22b-s4-photo" class="shot-photo" src="assets/images/s22b_garden_sunlight_1997.jpg" alt="1997年北京老小区楼下花园金色树影与三名队友推轮椅背影情景示意" />
+        </div>
+        <div class="scrim-top-left" style="opacity: 0.86;"></div>
+        <div id="s22b-s4-veil" class="garden-veil"></div>
+
+        <div class="film-tag">
+          <span class="film-tag-dot"></span>
+          <span>1997 · 楼下花园的午后阳光 · 情景示意</span>
+        </div>
+
+        <div id="s22b-s4-ed" class="anchor-left" style="top: 138px; width: 760px;">
+          <div id="s22b-s4-k" class="eyebrow">稍微特殊的一天</div>
+          <div id="s22b-s4-t" class="headline" style="font-size: 40px;">推着她，到楼下花园晒太阳</div>
+        </div>
+
+        <div id="s22b-s4-finale" class="garden-finale">
+          <div class="gf-kicker">1997 · 民乐队队友回忆</div>
+          <div class="gf-line">阳光中的朱令，似乎恢复了往常的幸福和美丽。</div>
+          <div id="s22b-s4-frule" class="gf-rule"></div>
+        </div>
+      </div>
+
+      <!-- Deterministic Canvas Layer: subtle floating dust motes & single-finger piano light ripples -->
+      <canvas id="s22b-fx-canvas" class="fx-canvas" width="1920" height="1080"></canvas>
+
+      <!-- Warm golden light bloom transition into Shot 4 -->
+      <div id="s22b-warm-bloom" class="warm-bloom"></div>
+
+      <div class="global-scrim"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s22b"]');
+      if (!root) return;
+      const q = (sel) => root.querySelector(sel);
+      const tl = gsap.timeline({ paused: true });
+      const D = 76.45;
+
+      function show(sel, at, dur = 0.65, dy = 14) {
+        const el = q(sel);
+        if (!el) return;
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+      }
+
+      // Deterministic PRNG for dust motes (identical across frame snapshots & video export)
+      let seed = 19970812;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      const dustMotes = Array.from({ length: 42 }, () => ({
+        x: rand() * 1920,
+        y: rand() * 880 + 40,
+        r: rand() * 2.1 + 0.8,
+        vx: (rand() - 0.35) * 9,
+        vy: -rand() * 5.5 - 1.5,
+        phase: rand() * Math.PI * 2,
+        alpha: rand() * 0.32 + 0.14,
+      }));
+
+      // Single-finger felt piano SFX starts at scene t = 47.40s
+      // 7 gentle notes at exact synthesis offsets (+0.12, +0.96, +1.72, +2.54, +3.58, +4.34, +5.20)
+      const PIANO_SFX_T0 = 47.4;
+      const pianoNotes = [
+        { dt: 0.12, x: 1185, y: 695 },
+        { dt: 0.96, x: 1218, y: 678 },
+        { dt: 1.72, x: 1246, y: 662 },
+        { dt: 2.54, x: 1278, y: 646 },
+        { dt: 3.58, x: 1246, y: 662 },
+        { dt: 4.34, x: 1218, y: 678 },
+        { dt: 5.20, x: 1185, y: 695 },
+      ];
+
+      const canvas = q("#s22b-fx-canvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      const clockState = { t: 0 };
+
+      function drawFx(t) {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, 1920, 1080);
+
+        // 1. Subtle floating sunlit dust motes (warm amber in Shot 1, 2, 4; muted cool in Shot 3)
+        let dustStrength = 0;
+        let warm = true;
+        if (t < 40.3) {
+          dustStrength = Math.min(1, t / 1.5) * 0.52;
+        } else if (t < 56.2) {
+          dustStrength = 0.68;
+        } else if (t < 62.3) {
+          dustStrength = 0.22;
+          warm = false;
+        } else {
+          dustStrength = Math.min(1, (t - 62.0) / 1.4) * (t > 73.6 ? Math.max(0.35, 1 - (t - 73.6) / 3.5) : 0.95);
+        }
+
+        if (dustStrength > 0.01) {
+          for (let i = 0; i < dustMotes.length; i++) {
+            const m = dustMotes[i];
+            const px = ((m.x + m.vx * t) % 1920 + 1920) % 1920;
+            const py = ((m.y + m.vy * t) % 900 + 900) % 900 + 30;
+            const twinkle = 0.55 + 0.45 * Math.sin(t * 1.4 + m.phase);
+            const a = m.alpha * twinkle * dustStrength;
+            ctx.beginPath();
+            ctx.arc(px, py, m.r * (warm ? 1.15 : 0.9), 0, Math.PI * 2);
+            ctx.fillStyle = warm
+              ? `rgba(255, 224, 168, ${a.toFixed(3)})`
+              : `rgba(176, 206, 236, ${a.toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        // 2. Shot 2 Single-finger piano warm amber acoustic ripples synced to exact note strikes
+        if (t >= PIANO_SFX_T0 - 0.1 && t <= 56.3) {
+          const shotFade = t > 55.6 ? Math.max(0, 1 - (t - 55.6) / 0.7) : 1;
+          for (let i = 0; i < pianoNotes.length; i++) {
+            const n = pianoNotes[i];
+            const age = t - (PIANO_SFX_T0 + n.dt);
+            if (age < 0 || age > 2.4) continue;
+            const prog = age / 2.4;
+            const easeOut = 1 - Math.pow(1 - prog, 2.4);
+            const r = 16 + easeOut * 155;
+            const alpha = Math.pow(1 - prog, 1.8) * 0.52 * shotFade;
+
+            // Soft radial amber glow on the touched key
+            const grad = ctx.createRadialGradient(n.x, n.y, 2, n.x, n.y, r);
+            grad.addColorStop(0, `rgba(255, 214, 146, ${(alpha * 0.65).toFixed(3)})`);
+            grad.addColorStop(0.45, `rgba(240, 164, 77, ${(alpha * 0.24).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(240, 164, 77, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Hairline acoustic ring
+            ctx.strokeStyle = `rgba(255, 226, 174, ${(alpha * 0.85).toFixed(3)})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, r * 0.78, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Gentle upward floating light spark
+            const sy = n.y - easeOut * 110;
+            const sx = n.x + Math.sin(age * 2.5 + i) * 14;
+            ctx.fillStyle = `rgba(255, 232, 186, ${(alpha * 0.95).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 2.4 * (1 - prog * 0.5), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      tl.to(
+        clockState,
+        {
+          t: D,
+          duration: D,
+          ease: "none",
+          onUpdate: () => drawFx(clockState.t),
+        },
+        0
+      );
+      drawFx(0);
+
+      // ================================================================
+      // SHOT 1 (0.0s - 40.55s): Living Room Reunion + Youth Memory Ghost
+      // ================================================================
+      tl.fromTo(q("#s22b-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "power1.out" }, 0);
+      tl.fromTo(
+        q("#s22b-s1-photo"),
+        { scale: 1.03, x: 14, y: 6 },
+        { scale: 1.15, x: -20, y: -10, duration: 40.6, ease: "none" },
+        0
+      );
+      show("#s22b-s1-k", 0.9, 0.6);
+      show("#s22b-s1-t", 5.5, 0.65);
+      tl.to(q("#s22b-s1-r"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 6.0);
+      show("#s22b-s1-q1", 22.1, 0.75);
+      show("#s22b-s1-q2", 28.85, 0.7);
+
+      // 33.75s - 40.0s: "偶尔闪现出的眼光，让人联想起眼前的这个人曾经是多么的聪明和健康"
+      // Feathered frameless memory double-exposure gently blooms & recedes
+      tl.fromTo(
+        q("#s22b-mem-ghost"),
+        { opacity: 0, scale: 0.97 },
+        { opacity: 0.44, scale: 1.02, duration: 1.65, ease: "power2.out" },
+        33.75
+      );
+      tl.to(q("#s22b-mem-ghost"), { scale: 1.06, duration: 4.5, ease: "none" }, 35.4);
+      tl.to(q("#s22b-mem-ghost"), { opacity: 0, duration: 1.15, ease: "power1.inOut" }, 38.95);
+      tl.to(q("#s22b-shot-1"), { opacity: 0, duration: 0.8, ease: "power1.inOut" }, 39.85);
+
+      // ================================================================
+      // SHOT 2 (39.95s - 56.45s): Single-Finger Piano 《瑶族舞曲》
+      // ================================================================
+      tl.fromTo(q("#s22b-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "power1.inOut" }, 39.95);
+      tl.fromTo(
+        q("#s22b-s2-photo"),
+        { scale: 1.04, x: -16, y: 8 },
+        { scale: 1.14, x: 16, y: -8, duration: 16.6, ease: "none" },
+        39.95
+      );
+      show("#s22b-s2-k", 40.75, 0.6);
+      show("#s22b-s2-t", 47.0, 0.7);
+      tl.to(q("#s22b-s2-r"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 47.6);
+      show("#s22b-s2-q1", 52.85, 0.75);
+      tl.to(q("#s22b-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 55.75);
+
+      // ================================================================
+      // SHOT 3 (55.85s - 62.55s): Daily Rehab & Oxygen (Cool Shift)
+      // ================================================================
+      tl.fromTo(q("#s22b-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.inOut" }, 55.85);
+      tl.fromTo(
+        q("#s22b-s3-photo"),
+        { scale: 1.03, x: 10, y: 4 },
+        { scale: 1.11, x: -12, y: -6, duration: 6.8, ease: "none" },
+        55.85
+      );
+      // Gentle slow breathing luminance rhythm (2 cycles across 6.5s)
+      tl.fromTo(q("#s22b-s3-breath"), { opacity: 0.15 }, { opacity: 0.85, duration: 1.7, ease: "sine.inOut" }, 56.2);
+      tl.to(q("#s22b-s3-breath"), { opacity: 0.2, duration: 1.6, ease: "sine.inOut" }, 57.9);
+      tl.to(q("#s22b-s3-breath"), { opacity: 0.85, duration: 1.5, ease: "sine.inOut" }, 59.5);
+      tl.to(q("#s22b-s3-breath"), { opacity: 0.15, duration: 1.4, ease: "sine.inOut" }, 61.0);
+
+      show("#s22b-s3-k", 56.55, 0.55);
+      show("#s22b-s3-t", 57.1, 0.6);
+      tl.to(q("#s22b-s3-r"), { scaleX: 1, duration: 0.65, ease: "power2.out" }, 57.5);
+      show("#s22b-s3-s", 59.6, 0.6);
+      tl.to(q("#s22b-shot-3"), { opacity: 0, duration: 0.85, ease: "power1.inOut" }, 61.8);
+
+      // ================================================================
+      // SHOT 4 (61.90s - 76.45s): Garden Sunlight & Poetic Hold
+      // ================================================================
+      // Warm light bloom bridging cold bedroom to golden sunlit courtyard garden
+      tl.fromTo(q("#s22b-warm-bloom"), { opacity: 0 }, { opacity: 0.82, duration: 0.55, ease: "power2.out" }, 61.75);
+      tl.to(q("#s22b-warm-bloom"), { opacity: 0, duration: 1.15, ease: "power2.inOut" }, 62.3);
+
+      tl.fromTo(q("#s22b-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.inOut" }, 61.9);
+      // Gentle cinematic pull-back widening into sunlit courtyard
+      tl.fromTo(
+        q("#s22b-s4-photo"),
+        { scale: 1.12, y: 12 },
+        { scale: 1.02, y: -6, duration: 14.5, ease: "none" },
+        61.9
+      );
+      show("#s22b-s4-k", 62.55, 0.6);
+      show("#s22b-s4-t", 64.5, 0.7);
+
+      // 69.5s - 76.45s: Poetic finale sentence + 2.8s warm emotional hold before dissolving to S22C
+      tl.to(q("#s22b-s4-ed"), { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 69.25);
+      tl.to(
+        q("#s22b-s4-photo"),
+        { filter: "blur(5px) saturate(0.86) brightness(0.54)", duration: 1.35, ease: "power2.inOut" },
+        69.5
+      );
+      tl.to(q("#s22b-s4-veil"), { opacity: 1, duration: 1.2, ease: "power1.inOut" }, 69.5);
+      tl.fromTo(
+        q("#s22b-s4-finale"),
+        { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1.0, duration: 0.95, ease: "power2.out" },
+        69.75
+      );
+      tl.to(q("#s22b-s4-finale"), { scale: 1.03, duration: 6.4, ease: "none" }, 70.7);
+      tl.to(q("#s22b-s4-frule"), { scaleX: 1, duration: 0.9, ease: "power2.out" }, 70.35);
+
+      // Soft dissolve out at end into S22C (2007 winter sunlit window)
+      tl.to(q("#s22b-shot-4"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 75.65);
+
+      tl.set(root, {}, Math.max(0.1, D - 0.05));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s22b"] = tl;
+    })();
+  </script>
+</template>

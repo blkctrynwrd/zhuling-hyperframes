@@ -231,6 +231,40 @@
       box-shadow: 0 36px 96px rgba(0, 0, 0, 0.92), 0 10px 28px rgba(0, 0, 0, 0.65);
       z-index: 10;
     }
+    [data-composition-id="s05"] .photo-note {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: rgba(235, 229, 218, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+      z-index: 12;
+    }
+    [data-composition-id="s05"] .photo-note::before {
+      content: "";
+      width: 2.5px;
+      height: 14px;
+      background: #f0a44d;
+      flex-shrink: 0;
+    }
+    [data-composition-id="s05"] .photo-note-right {
+      right: 118px;
+      top: 662px;
+      width: 640px;
+    }
+    [data-composition-id="s05"] .photo-note-left {
+      left: 118px;
+      top: 662px;
+      width: 640px;
+    }
+    [data-composition-id="s05"] .photo-note-lijian {
+      right: 118px;
+      top: 602px;
+      width: 604px;
+    }
     [data-composition-id="s05"] #s05-wave-canvas {
       position: absolute;
       inset: 0;
@@ -322,6 +356,8 @@
             <img id="s05-s1b-photo" class="archival-photo" style="object-position: 50% 24%;" src="assets/images/zhu_ling_young_lotus_cctv.jpg" alt="清华荷塘边的朱令历史照片" />
           </div>
         </div>
+        <div id="s05-s1a-cap" class="photo-note photo-note-right">朱令与清华大学同学昔日合影</div>
+        <div id="s05-s1b-cap" class="photo-note photo-note-right" style="opacity: 0;">朱令 · 大学时期夏日留影</div>
         <div class="film-tag">
           <span class="film-tag-dot"></span>
           <span>1992.09 · 清华大学化学系物化二班 · 历史照片</span>
@@ -353,6 +389,8 @@
             <img id="s05-s2b-photo" class="archival-photo" style="object-position: 50% 34%;" src="assets/images/zhu_ling_guqin_performance.jpg" alt="朱令古琴独奏历史画面" />
           </div>
         </div>
+        <div id="s05-s2a-cap" class="photo-note photo-note-left">朱令弹奏钢琴留影</div>
+        <div id="s05-s2b-cap" class="photo-note photo-note-left" style="opacity: 0;">1994.12.11 · 朱令在北京音乐厅独奏古琴</div>
         <canvas id="s05-wave-canvas" width="1920" height="1080"></canvas>
         <div class="film-tag">
           <span class="film-tag-dot"></span>
@@ -380,6 +418,7 @@
         <div class="portrait-plate-right">
           <img id="s05-s3-photo" class="archival-photo" style="object-position: 50% 24%;" src="assets/images/zhu_ling_young_boat.jpg" alt="朱令青年泛舟历史照片" />
         </div>
+        <div class="photo-note photo-note-right">朱令 · 大学时期出游留影</div>
         <div class="film-tag">
           <span class="film-tag-dot"></span>
           <span>1993 — 1994 · 荣誉、巡演与爱情 · 历史照片</span>
@@ -444,8 +483,9 @@
       <div id="s05-shot-5" class="film-shot" style="z-index: 12;">
         <div class="dark-warm-bg"></div>
         <div id="s05-s5-plate" class="s5-lijian-plate">
-          <img id="s05-s5-photo" class="archival-photo" style="object-fit: contain; filter: contrast(1.02) brightness(0.97);" src="assets/images/li_jian_memory.jpg" alt="李健微博回忆资料图" />
+          <img id="s05-s5-photo" class="archival-photo" style="object-fit: contain; filter: contrast(1.02) brightness(0.97);" src="assets/images/li_jian_memory.jpg" alt="李健微博回忆截图" />
         </div>
+        <div class="photo-note photo-note-lijian">清华校友李健微博公开回忆截图</div>
         <div class="film-tag">
           <span class="film-tag-dot"></span>
           <span>昔日同窗记忆 · 公开资料</span>
@@ -507,6 +547,8 @@
       tl.fromTo(q("#s05-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
       tl.fromTo(q("#s05-s1a-photo"), { scale: 1.03, x: 10, y: 6 }, { scale: 1.15, x: -16, y: -10, duration: 16.5, ease: "none" }, 0);
       tl.to(q("#s05-s1b-wrap"), { opacity: 1, duration: 1.1, ease: "power1.inOut" }, 15.0);
+      tl.to(q("#s05-s1a-cap"), { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 15.0);
+      tl.to(q("#s05-s1b-cap"), { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 15.3);
       tl.fromTo(q("#s05-s1b-photo"), { scale: 1.04, x: -12, y: 6 }, { scale: 1.16, x: 14, y: -10, duration: 16.2, ease: "none" }, 15.0);
       show("#s05-s1-k", 0.85, 0.55);
       show("#s05-s1-t", 5.5, 0.6);
@@ -519,6 +561,8 @@
       tl.fromTo(q("#s05-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 30.4);
       tl.fromTo(q("#s05-s2a-photo"), { scale: 1.03, x: -10, y: 6 }, { scale: 1.14, x: 14, y: -8, duration: 16.0, ease: "none" }, 30.4);
       tl.to(q("#s05-s2b-wrap"), { opacity: 1, duration: 1.1, ease: "power1.inOut" }, 44.8);
+      tl.to(q("#s05-s2a-cap"), { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 44.8);
+      tl.to(q("#s05-s2b-cap"), { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 45.1);
       tl.fromTo(q("#s05-s2b-photo"), { scale: 1.04, x: 12, y: 4 }, { scale: 1.16, x: -16, y: -10, duration: 16.5, ease: "none" }, 44.8);
       show("#s05-s2-k", 31.0, 0.55);
       show("#s05-s2-t", 34.8, 0.6);

@@ -42,39 +42,179 @@
       border-color: rgba(158, 49, 29, 0.45);
       color: #8f2514;
     }
+
+    /* Merged Chapter 6 Closing Overlay (71.6s - 104.33s) */
+    [data-composition-id="s20"] .s20-closing {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 40;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    [data-composition-id="s20"] .s20-cl-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: blur(0px) saturate(1) brightness(1);
+    }
+    [data-composition-id="s20"] .s20-cl-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.94) 0%, rgba(6, 9, 14, 0.72) 48%, rgba(6, 9, 14, 0.26) 80%, rgba(6, 9, 14, 0.42) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.46) 0%, rgba(6, 9, 14, 0.08) 32%, rgba(6, 9, 14, 0.92) 100%);
+    }
+    [data-composition-id="s20"] .s20-cl-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, rgba(6, 9, 14, 0.52) 0%, rgba(4, 6, 10, 0.9) 100%);
+      opacity: 0;
+    }
+    [data-composition-id="s20"] .s20-cl-tag {
+      position: absolute;
+      top: 48px;
+      left: 78px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      color: #d0dbe8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+    }
+    [data-composition-id="s20"] .s20-cl-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e87a5e;
+      box-shadow: 0 0 10px rgba(232, 122, 94, 0.85);
+    }
+    [data-composition-id="s20"] .s20-cl-list {
+      position: absolute;
+      left: 104px;
+      top: 198px;
+      width: 920px;
+      z-index: 12;
+    }
+    [data-composition-id="s20"] .s20-cl-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.2em;
+      color: #ff9c86;
+      opacity: 0;
+    }
+    [data-composition-id="s20"] .s20-cl-title {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 50px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s20"] .s20-cl-rule {
+      width: 170px;
+      height: 2px;
+      margin: 24px 0 32px;
+      background: linear-gradient(90deg, #ff8569, transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s20"] .s20-cl-item {
+      margin-bottom: 26px;
+      opacity: 0;
+    }
+    [data-composition-id="s20"] .s20-cl-ih {
+      font-family: var(--font-serif);
+      font-size: 33px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #f4efe6;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.96);
+    }
+    [data-composition-id="s20"] .s20-cl-ip {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      color: #c8d8ea;
+    }
+    [data-composition-id="s20"] .s20-cl-finale {
+      position: absolute;
+      left: 50%;
+      top: 438px;
+      transform: translate(-50%, -50%);
+      width: 1360px;
+      text-align: center;
+      z-index: 16;
+    }
+    [data-composition-id="s20"] .s20-f-k {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.24em;
+      color: #a8ccf0;
+      margin-bottom: 22px;
+      opacity: 0;
+    }
+    [data-composition-id="s20"] .s20-f-m {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.44;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 10px 42px rgba(0, 0, 0, 0.99);
+      opacity: 0;
+    }
+    [data-composition-id="s20"] .s20-f-sub {
+      margin-top: 24px;
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #e6edf5;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
   </style>
-  <div id="root" data-composition-id="s20" data-width="1920" data-height="1080" data-duration="75.98">
+  <div id="root" data-composition-id="s20" data-width="1920" data-height="1080" data-duration="104.33">
     <div class="scene-stage">
       <canvas class="webgl-layer" width="1920" height="1080" data-layout-ignore></canvas>
 
       <div class="scrim-vignette" data-layout-ignore></div>
-      <div class="content-zone" style="display:grid; grid-template-columns: 1.28fr 0.72fr; gap: 30px; align-items:center;">
+      <div class="content-zone" id="s20-chart-stage" style="display:grid; grid-template-columns: 1.28fr 0.72fr; gap: 30px; align-items:center;">
         <!-- Left column: Real Fig. 4A paper chart + 2 numeric anchors -->
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="kicker blue" style="margin-bottom:0;">论文实测图二 · 0.7 cm 短发（ZL1995H5）</div>
+            <div class="kicker blue" style="margin-bottom:0;">论文实测图二 · 0.7 厘米短发</div>
             <div class="red-stamp" style="font-size:15px; padding:4px 12px;">≈ 1995.02 下旬–03 初 ｜ 约 17.3 天（±13%）</div>
           </div>
 
           <div style="background:#ffffff; border:2px solid #e2872c; padding:12px; height: 420px; box-shadow:0 20px 55px rgba(0,0,0,0.8);">
-            <img src="assets/images/hair_Tl_curve_paper.png" style="width:100%; height:100%; object-fit:contain; display:block;" alt="0.7厘米短发ZL1995H5铊铅双曲线" />
+            <img src="assets/images/hair_Tl_curve_paper.png" style="width:100%; height:100%; object-fit:contain; display:block;" alt="0.7厘米短发铊铅双曲线" />
           </div>
 
           <div class="stat-row">
             <div class="stat-box blue s20-el-tl" style="padding:14px 18px;">
-              <div class="stat-val" style="font-size:26px; color:#7ec4ff;">蓝线 铊 · 150–500 ng/g</div>
-              <div class="stat-lbl" style="font-size:16px;">50–180 倍本底（常人 20–65 倍）· 峰距 6–18h</div>
+              <div class="stat-val" style="font-size:25px; color:#7ec4ff;">蓝线 铊 · 150–500 纳克/克</div>
+              <div class="stat-lbl" style="font-size:15px;">峰距 6–18 小时 · 显微镜见表面粗糙损伤横纹</div>
             </div>
             <div class="stat-box amber s20-el-pb" style="padding:14px 18px;">
-              <div class="stat-val" style="font-size:26px; color:#ffc078;">橙线 铅 · 均值 43 µg/g</div>
-              <div class="stat-lbl" style="font-size:16px;">最高 ≈100 倍本底 · 多峰与铊吻合</div>
+              <div class="stat-val" style="font-size:25px; color:#ffc078;">橙线 铅 · 均值 43 微克/克</div>
+              <div class="stat-lbl" style="font-size:15px;">最高 ≈100 倍本底 · 多峰与铊吻合</div>
             </div>
           </div>
         </div>
 
-        <!-- Right column: 3 Ultra-Compact Keyword Anchor Cards (zero prose paragraphs) -->
-        <div style="display:flex; flex-direction:column; gap:18px;">
-          <div class="dossier-card blue s20-el-valley" style="padding:18px 22px;">
+        <!-- Right column: 2 Ultra-Compact Keyword Anchor Cards (zero prose paragraphs) -->
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          <div class="dossier-card blue s20-el-valley" style="padding:22px 24px;">
             <div class="kicker blue" style="margin-bottom:4px;">未见归零谷 · 三种因素</div>
             <div class="s20-tags">
               <span class="s20-tag blue">增速误差 ±13%</span>
@@ -83,22 +223,47 @@
             </div>
           </div>
 
-          <div class="dossier-card amber s20-el-hypo" style="padding:18px 22px;">
-            <div class="kicker amber" style="margin-bottom:4px;">铅铊共峰 · 三种假说</div>
-            <div class="s20-tags">
-              <span class="s20-tag amber">外源污染</span>
-              <span class="s20-tag amber">容器溶出</span>
-              <span class="s20-tag amber">含铅中药载体</span>
-            </div>
-          </div>
-
-          <div class="dossier-card paper s20-el-bound" style="padding:18px 22px;">
+          <div class="dossier-card paper s20-el-bound" style="padding:22px 24px;">
             <div class="kicker" style="color:#8f2514; margin-bottom:4px;">论文科学边界</div>
             <div class="s20-tags">
               <span class="s20-tag paper-ok">铊：证实内源摄入</span>
               <span class="s20-tag paper-warn">铅：内外源难分（止于假说）</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Merged Closing Stage (71.6s - 104.33s): Continuous Poisoning & Lost Physical Evidence -->
+      <div id="s20-closing" class="s20-closing" data-layout-ignore>
+        <img id="s20-cl-photo" class="s20-cl-photo" src="assets/images/s21_evidence_chasm.jpg" alt="空置证物瓶与远方法庭轮廓意象" />
+        <div class="s20-cl-scrim"></div>
+        <div id="s20-cl-veil" class="s20-cl-veil"></div>
+
+        <div class="s20-cl-tag">
+          <span class="s20-cl-dot"></span>
+          <span>1994 秋 — 1995 春 · 两根头发还原的真相</span>
+        </div>
+
+        <div id="s20-cl-list" class="s20-cl-list">
+          <div id="s20-cl-k" class="s20-cl-kicker">两根发丝连起的完整轨迹</div>
+          <div id="s20-cl-t" class="s20-cl-title">长达数月的持续性投毒</div>
+          <div id="s20-cl-r" class="s20-cl-rule"></div>
+
+          <div id="s20-cl-i1" class="s20-cl-item">
+            <div class="s20-cl-ih" style="color:#ffd8cc;">剧痛住院后并未停手</div>
+            <div class="s20-cl-ip">虚弱返校两周内 · 高频大剂量持续投毒</div>
+          </div>
+
+          <div id="s20-cl-i2" class="s20-cl-item">
+            <div class="s20-cl-ih">不可逆的永久伤害</div>
+            <div class="s20-cl-ip">五个月深度昏迷 · 大脑与小脑萎缩</div>
+          </div>
+        </div>
+
+        <div id="s20-cl-finale" class="s20-cl-finale">
+          <div id="s20-f-k" class="s20-f-k">二十三年后的回望</div>
+          <div id="s20-f-m" class="s20-f-m">头发还原了她所经历的过程</div>
+          <div id="s20-f-sub" class="s20-f-sub">但当年流失的现场物证，终究再也找不回来了</div>
         </div>
       </div>
 
@@ -111,21 +276,25 @@
     (function () {
       const root = document.querySelector('[data-composition-id="s20"]');
       if (!root) return;
+      const q = (sel) => root.querySelector(sel);
       /* S20_TIMING_START */
       const T = {
-        "D": 75.98,
-        "tl": 15.03,
-        "valley": 27.9,
-        "pb": 41.77,
-        "hypo": 52.9,
-        "bound": 61.26
+        "D": 104.33,
+        "tl": 15.18,
+        "valley": 33.26,
+        "pb": 47.13,
+        "bound": 58.26,
+        "closing": 71.7,
+        "item1": 80.7,
+        "item2": 89.83,
+        "finale": 95.8
       };
       /* S20_TIMING_END */
 
       const tl = gsap.timeline({ paused: true });
       const D = T.D;
 
-      const canvasEl = root.querySelector(".webgl-layer");
+      const canvasEl = q(".webgl-layer");
       const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "hair-laser", { showLead: true, duration: D }) : null;
       const clockState = { t: 0 };
       if (draw3d) {
@@ -137,17 +306,55 @@
         }, 0);
       }
 
-      function reveal(sel, at) {
-        const el = root.querySelector(sel);
+      function reveal(sel, at, dy = 18) {
+        const el = q(sel);
         if (!el) return;
-        tl.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at);
+        tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at);
       }
 
+      // Part 1: 0.7cm Short Hair & Lead Curve (0s - 71.7s)
       reveal(".s20-el-tl", T.tl);
       reveal(".s20-el-valley", T.valley);
       reveal(".s20-el-pb", T.pb);
-      reveal(".s20-el-hypo", T.hypo);
       reveal(".s20-el-bound", T.bound);
+
+      // Part 2: Merged Closing — Continuous Poisoning & Lost Evidence (71.7s - 104.33s)
+      tl.to(q("#s20-chart-stage"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, T.closing - 0.1);
+      tl.fromTo(q("#s20-closing"), { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "power1.inOut" }, T.closing);
+      tl.fromTo(
+        q("#s20-cl-photo"),
+        { scale: 1.03, x: 10, y: 5 },
+        { scale: 1.11, x: -12, y: -6, duration: D - T.closing, ease: "none" },
+        T.closing
+      );
+
+      // 72.1s: "把这两根头发连起来看，呈现在眼前的是一场长达数月的持续性投毒，和凶手冷静到令人发指的残忍"
+      reveal("#s20-cl-k", 72.1, 12);
+      reveal("#s20-cl-t", 74.0, 14);
+      tl.to(q("#s20-cl-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 74.3);
+
+      // 80.7s: "朱令在年底剧痛脱发、住院一月后，凶手并未停手，反而趁她虚弱返校，在两周内高频大剂量投毒"
+      reveal("#s20-cl-i1", T.item1, 14);
+
+      // 89.83s: "最终造成她五个月深度昏迷，以及大脑与小脑萎缩带来的永久伤害"
+      reveal("#s20-cl-i2", T.item2, 14);
+
+      // 95.8s: Smooth Focus-Pull Finale (identical 3-function filter list -> zero black flash)
+      tl.to(q("#s20-cl-list"), { opacity: 0, duration: 0.6, ease: "power2.inOut" }, T.finale);
+      tl.fromTo(
+        q("#s20-cl-photo"),
+        { filter: "blur(0px) saturate(1) brightness(1)" },
+        { filter: "blur(6px) saturate(0.5) brightness(0.4)", duration: 1.1, ease: "power2.inOut" },
+        T.finale + 0.05
+      );
+      tl.to(q("#s20-cl-veil"), { opacity: 0.92, duration: 1.0, ease: "power1.inOut" }, T.finale + 0.05);
+
+      // 96.32s: "头发还原了她所经历的过程"
+      reveal("#s20-f-k", 96.1, 10);
+      reveal("#s20-f-m", 96.3, 12);
+      // 98.78s: "但当年流失的现场物证，终究再也找不回来了"
+      reveal("#s20-f-sub", 98.75, 12);
+      tl.fromTo(q("#s20-cl-finale"), { scale: 0.975 }, { scale: 1.02, duration: 8.2, ease: "none" }, 96.1);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

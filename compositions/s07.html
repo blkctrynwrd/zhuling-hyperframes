@@ -8,7 +8,264 @@
       overflow: hidden;
       background: #080a0d;
     }
-    
+    [data-composition-id="s07"] .crt-scanlines {
+      opacity: 0.45;
+    }
+    [data-composition-id="s07"] .s07-left-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(6, 9, 14, 0.8) 0%,
+        rgba(6, 9, 14, 0.58) 34%,
+        rgba(6, 9, 14, 0.14) 47%,
+        rgba(6, 9, 14, 0) 56%
+      );
+      pointer-events: none;
+      z-index: 12;
+    }
+    [data-composition-id="s07"] .s07-cal-card {
+      background: rgba(9, 13, 21, 0.96);
+      border: 1px solid rgba(108, 180, 245, 0.42);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78);
+      padding: 20px 22px 18px;
+    }
+    [data-composition-id="s07"] .s07-cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(140, 188, 240, 0.22);
+    }
+    [data-composition-id="s07"] .s07-cal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f7f2e8;
+    }
+    [data-composition-id="s07"] .s07-cal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6cb8ff;
+      box-shadow: 0 0 10px rgba(108, 184, 255, 0.85);
+      flex-shrink: 0;
+    }
+    [data-composition-id="s07"] .s07-cal-pill {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #a8d6ff;
+      background: rgba(58, 132, 204, 0.2);
+      border: 1px solid rgba(108, 180, 245, 0.44);
+      padding: 4px 11px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    [data-composition-id="s07"] .s07-cal-dow {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      text-align: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(242, 237, 227, 0.12);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: #a8bbd1;
+      letter-spacing: 0.04em;
+    }
+    [data-composition-id="s07"] .s07-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+    [data-composition-id="s07"] .cal-cell {
+      position: relative;
+      height: 86px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(24, 34, 49, 0.92);
+      border: 1px solid rgba(154, 180, 212, 0.24);
+    }
+    [data-composition-id="s07"] .cal-cell.cal-mar {
+      background: rgba(31, 39, 53, 0.94);
+      border-color: rgba(172, 190, 214, 0.28);
+    }
+    [data-composition-id="s07"] .cal-cell.cal-mar-start {
+      border-color: rgba(108, 184, 255, 0.5);
+      box-shadow: inset 3px 0 0 #6cb8ff;
+    }
+    [data-composition-id="s07"] .cal-mo {
+      position: absolute;
+      top: 5px;
+      left: 7px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1;
+      color: #8fb2d6;
+    }
+    [data-composition-id="s07"] .cal-mar-start .cal-mo {
+      color: #8fd0ff;
+    }
+    [data-composition-id="s07"] .cal-day {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      color: #e6eef8;
+    }
+    [data-composition-id="s07"] .cal-cell.cal-ev {
+      justify-content: space-between;
+      padding: 18px 4px 6px;
+    }
+    [data-composition-id="s07"] .cal-cell.cal-ev .cal-day {
+      font-size: 28px;
+      color: #ffffff;
+    }
+    [data-composition-id="s07"] .cal-tag {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 2px 5px;
+      border-radius: 3px;
+      white-space: nowrap;
+      color: #ffffff;
+    }
+    [data-composition-id="s07"] .cal-cell.ev-return {
+      background: linear-gradient(180deg, #1f5085 0%, #143458 100%);
+      border: 2px solid #6cb8ff;
+    }
+    [data-composition-id="s07"] .cal-cell.ev-return .cal-mo { color: #b9deff; }
+    [data-composition-id="s07"] .cal-cell.ev-return .cal-tag { background: rgba(108, 184, 255, 0.34); }
+    [data-composition-id="s07"] .cal-cell.ev-warn {
+      background: linear-gradient(180deg, #8f5314 0%, #5c330a 100%);
+      border: 2px solid #f5a94c;
+    }
+    [data-composition-id="s07"] .cal-cell.ev-warn .cal-mo { color: #ffdda6; }
+    [data-composition-id="s07"] .cal-cell.ev-warn .cal-tag { background: rgba(245, 169, 76, 0.32); color: #fff7e8; }
+    [data-composition-id="s07"] .cal-cell.ev-crisis {
+      background: linear-gradient(180deg, #9c3020 0%, #661b11 100%);
+      border: 2px solid #ff7c63;
+    }
+    [data-composition-id="s07"] .cal-cell.ev-crisis .cal-mo { color: #ffcabf; }
+    [data-composition-id="s07"] .cal-cell.ev-crisis .cal-tag { background: rgba(255, 124, 99, 0.32); color: #fff3f0; }
+    [data-composition-id="s07"] .cal-cell.ev-pumch {
+      background: linear-gradient(180deg, #bd3522 0%, #7f1e12 100%);
+      border: 2px solid #ffa38f;
+    }
+    [data-composition-id="s07"] .cal-cell.ev-pumch .cal-mo { color: #ffdad1; }
+    [data-composition-id="s07"] .cal-cell.ev-pumch .cal-tag { background: rgba(255, 255, 255, 0.24); }
+    [data-composition-id="s07"] .cal-pulse {
+      position: absolute;
+      inset: -4px;
+      border-radius: 9px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+    [data-composition-id="s07"] .ev-return .cal-pulse {
+      border-color: #9dd4ff;
+      box-shadow: 0 0 18px rgba(108, 184, 255, 0.72);
+    }
+    [data-composition-id="s07"] .ev-warn .cal-pulse {
+      border-color: #ffd089;
+      box-shadow: 0 0 18px rgba(245, 169, 76, 0.75);
+    }
+    [data-composition-id="s07"] .ev-crisis .cal-pulse,
+    [data-composition-id="s07"] .ev-pumch .cal-pulse {
+      border-color: #ffafa0;
+      box-shadow: 0 0 20px rgba(255, 124, 99, 0.8);
+    }
+    [data-composition-id="s07"] .cal-span-note {
+      grid-column: 4 / 8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      margin-left: 4px;
+      border-left: 2px solid rgba(154, 180, 212, 0.35);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 6px 6px 0;
+    }
+    [data-composition-id="s07"] .cal-span-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: #d6e2f0;
+    }
+    [data-composition-id="s07"] .cal-swatch-muted {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: rgba(28, 38, 54, 0.95);
+      border: 1px solid rgba(154, 180, 212, 0.45);
+      flex-shrink: 0;
+    }
+    [data-composition-id="s07"] .cal-span-sub {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.4;
+      color: #a9bacf;
+    }
+    [data-composition-id="s07"] .s07-cal-legend {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(242, 237, 227, 0.14);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 18px;
+    }
+    [data-composition-id="s07"] .cal-leg-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.35;
+      color: #edf2f8;
+    }
+    [data-composition-id="s07"] .cal-leg-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    [data-composition-id="s07"] .cal-leg-date {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      white-space: nowrap;
+      min-width: 44px;
+    }
+    [data-composition-id="s07"] .cal-leg-date.wide {
+      min-width: 78px;
+    }
+    [data-composition-id="s07"] .s07-cal-foot {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid rgba(108, 180, 245, 0.6);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: #b7c6d9;
+    }
   </style>
   <div id="root" data-composition-id="s07" data-width="1920" data-height="1080" data-duration="79.77">
     <div class="scene-stage">
@@ -38,17 +295,54 @@
             </svg>
           </div>
           <div class="scrim-vignette" data-layout-ignore></div>
+          <div class="s07-left-scrim" data-layout-ignore></div>
           <div class="content-zone" style="display:flex; justify-content:space-between; align-items:flex-start;">
-            <div style="width: 540px; display:flex; flex-direction:column; gap:18px;">
-              <div class="dossier-card reveal-item" data-at="3.71">
-                <div class="kicker">1995.02.20 — 03.07 · 春季返校</div>
-                <div class="card-h2">致命的春季返校两周</div>
-                <div class="card-body" style="font-size:21px;">执意返校准备双学位，虚弱卧床参加物化补考仍列<strong>全班前十</strong>。返校至 3 月 7 日回家历时两周余，其间曾回家休息；媒体常称累计在校约 8 天，逐日出入记录未公开。</div>
+            <div style="width: 668px; display:flex; flex-direction:column; gap:16px;">
+              <div class="dossier-card reveal-item" data-at="3.71" style="padding:20px 26px; background:rgba(10,15,23,0.94);">
+                <div class="kicker" style="margin-bottom:8px;">1995.02.20 — 03.07 · 春季返校</div>
+                <div class="card-h2" style="font-size:32px; margin-bottom:10px;">致命的春季返校两周</div>
+                <div class="card-body" style="font-size:20px; line-height:1.56;">执意返校准备双学位，虚弱卧床参加物化补考仍列<strong>全班前十</strong>。返校至 3 月 7 日回家历时两周余，其间曾回家休息；媒体常称累计在校约 8 天，逐日出入记录未公开。</div>
               </div>
-              <div class="dossier-card blue reveal-item" data-at="16.84" style="padding:20px 24px;">
-                <div class="kicker blue">1995 年 2–3 月 · 据公开报道还原示意</div>
-                <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:6px; font-family:var(--font-mono); text-align:center; font-size:17px;"><div style="color:#dfe5ef; padding:4px;">一</div><div style="color:#dfe5ef; padding:4px;">二</div><div style="color:#dfe5ef; padding:4px;">三</div><div style="color:#dfe5ef; padding:4px;">四</div><div style="color:#dfe5ef; padding:4px;">五</div><div style="color:#dfe5ef; padding:4px;">六</div><div style="color:#dfe5ef; padding:4px;">日</div><div style="padding:7px 2px; background:#173047; border:1px solid #5ca6eb; color:#f2ede3; font-weight:700;">2/20</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">2/21</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">2/22</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">2/23</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">2/24</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">2/25</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">2/26</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">2/27</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">2/28</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">3/01</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">3/02</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">3/03</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">3/04</div><div style="padding:7px 2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:#dfe5ef; font-weight:700;">3/05</div><div style="padding:7px 2px; background:#173047; border:1px solid #5ca6eb; color:#f2ede3; font-weight:700;">3/06</div><div style="padding:7px 2px; background:#173047; border:1px solid #5ca6eb; color:#f2ede3; font-weight:700;">3/07</div><div style="padding:7px 2px; background:#173047; border:1px solid #5ca6eb; color:#f2ede3; font-weight:700;">3/08</div><div></div><div></div><div></div><div></div></div>
-                <div style="margin-top:10px; font-size:17px; line-height:1.55; color:#dfe5ef;">2/20 返校 · 3/6 前后致电母亲 · 3/7 回家 · 3/8 赴协和。<br>日期格仅定位报道事件，不表示逐日全日/半日在校。累计约 8 天为报道口径；不据现代双休日推算出入时间。</div>
+              <div class="s07-cal-card reveal-item" data-at="15.70">
+                <div class="s07-cal-head">
+                  <div class="s07-cal-title"><span class="s07-cal-dot"></span>1995 年 2 月 — 3 月 · 返校时间表</div>
+                  <div class="s07-cal-pill">报道口径：累计在校约 8 天</div>
+                </div>
+                <div class="s07-cal-dow">
+                  <div>周一</div><div>周二</div><div>周三</div><div>周四</div><div>周五</div><div>周六</div><div>周日</div>
+                </div>
+                <div class="s07-cal-grid">
+                  <div id="s07-d-0220" class="cal-cell cal-ev ev-return"><span class="cal-mo">2月</span><span class="cal-day">20</span><span class="cal-tag">返校</span><span class="cal-pulse"></span></div>
+                  <div class="cal-cell"><span class="cal-day">21</span></div>
+                  <div class="cal-cell"><span class="cal-day">22</span></div>
+                  <div class="cal-cell"><span class="cal-day">23</span></div>
+                  <div class="cal-cell"><span class="cal-day">24</span></div>
+                  <div class="cal-cell"><span class="cal-day">25</span></div>
+                  <div class="cal-cell"><span class="cal-day">26</span></div>
+
+                  <div class="cal-cell"><span class="cal-mo">2月</span><span class="cal-day">27</span></div>
+                  <div class="cal-cell"><span class="cal-day">28</span></div>
+                  <div class="cal-cell cal-mar cal-mar-start"><span class="cal-mo">3月</span><span class="cal-day">1</span></div>
+                  <div class="cal-cell cal-mar"><span class="cal-day">2</span></div>
+                  <div class="cal-cell cal-mar"><span class="cal-day">3</span></div>
+                  <div class="cal-cell cal-mar"><span class="cal-day">4</span></div>
+                  <div class="cal-cell cal-mar"><span class="cal-day">5</span></div>
+
+                  <div id="s07-d-0306" class="cal-cell cal-ev ev-warn"><span class="cal-mo">3月</span><span class="cal-day">6</span><span class="cal-tag">致电母亲</span><span class="cal-pulse"></span></div>
+                  <div id="s07-d-0307" class="cal-cell cal-ev ev-crisis"><span class="cal-mo">3月</span><span class="cal-day">7</span><span class="cal-tag">回家送医</span><span class="cal-pulse"></span></div>
+                  <div id="s07-d-0308" class="cal-cell cal-ev ev-pumch"><span class="cal-mo">3月</span><span class="cal-day">8</span><span class="cal-tag">赴协和</span><span class="cal-pulse"></span></div>
+                  <div class="cal-span-note">
+                    <div class="cal-span-row"><span class="cal-swatch-muted"></span><span>2/21 — 3/5 返校两周区间</span></div>
+                    <div class="cal-span-sub">其间曾回家休息，逐日出入记录未公开</div>
+                  </div>
+                </div>
+                <div class="s07-cal-legend">
+                  <div class="cal-leg-item"><span class="cal-leg-dot" style="background:#6cb8ff;"></span><span class="cal-leg-date" style="color:#8fd0ff;">2/20</span><span>春季开学执意返校</span></div>
+                  <div class="cal-leg-item"><span class="cal-leg-dot" style="background:#f5a94c;"></span><span class="cal-leg-date wide" style="color:#ffc978;">3/6 前后</span><span>剧痛哭诉致电母亲</span></div>
+                  <div class="cal-leg-item"><span class="cal-leg-dot" style="background:#ff7c63;"></span><span class="cal-leg-date" style="color:#ff9b87;">3/7</span><span>回家 · 当晚救护车送医</span></div>
+                  <div class="cal-leg-item"><span class="cal-leg-dot" style="background:#ff9f8c;"></span><span class="cal-leg-date wide" style="color:#ffb7a8;">3/8</span><span>次日转赴北京协和医院</span></div>
+                </div>
+                <div class="s07-cal-foot">注：日期格仅定位公开报道事件，不表示逐日全日/半日在校；<br>累计约 8 天为报道口径，不据现代双休日推算出入时间。</div>
               </div>
             </div>
             <div style="width: 500px; display:flex; flex-direction:column; gap:18px;">
@@ -90,6 +384,27 @@
         const at = parseFloat(el.getAttribute("data-at") || (t0 + 0.4 + idx * 1.4));
         tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, at);
       });
+
+      // Narration-synced calendar milestone focus highlights (transform & opacity only)
+      const p0220 = root.querySelector("#s07-d-0220 .cal-pulse");
+      const p0306 = root.querySelector("#s07-d-0306 .cal-pulse");
+      const p0307 = root.querySelector("#s07-d-0307 .cal-pulse");
+      const p0308 = root.querySelector("#s07-d-0308 .cal-pulse");
+      if (p0220) {
+        tl.fromTo(p0220, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 18.0);
+        tl.to(p0220, { opacity: 0.35, duration: 0.8, ease: "power1.inOut" }, 22.8);
+      }
+      if (p0306) {
+        tl.fromTo(p0306, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 60.2);
+        tl.to(p0306, { opacity: 0.35, duration: 0.6, ease: "power1.inOut" }, 69.2);
+      }
+      if (p0307) {
+        tl.fromTo(p0307, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 69.4);
+        tl.to(p0307, { opacity: 0.35, duration: 0.6, ease: "power1.inOut" }, 73.6);
+      }
+      if (p0308) {
+        tl.fromTo(p0308, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 73.8);
+      }
       
           tl.fromTo(root.querySelector(".s07-map"), { scale: 1.0 }, { scale: 1.08, x: -24, y: -16, duration: D, ease: "none" }, 0);
         

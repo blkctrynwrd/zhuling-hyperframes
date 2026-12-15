@@ -627,7 +627,7 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s05b" data-width="1920" data-height="1080" data-duration="165.39">
+  <div id="root" data-composition-id="s05b" data-width="1920" data-height="1080" data-duration="149.32">
     <div id="s05b-doc-stage" class="doc-film-stage" data-layout-ignore>
 
       <!-- SHOT 1 (0.00s - 39.20s): Live 3D Dorm 6 Room 114 Cutaway Model -->
@@ -780,7 +780,7 @@
         </div>
       </div>
 
-      <!-- SHOT 6 (134.70s - 165.39s): 1994 Autumn Campus Dusk -> Shatter Finale -->
+        <!-- SHOT 6 (126.80s - 149.32s): 1994 Autumn Campus Dusk -> Shatter Finale -->
       <div id="s05b-shot-6" class="film-shot">
         <div class="shot-photo-wrap">
           <img id="s05b-s6-photo" class="shot-photo" src="assets/images/s05b_autumn_campus.jpg" alt="1994年秋清华园暮色情景示意" />
@@ -792,25 +792,25 @@
           <span>1994.09 — 1994.10 · 清华园 · 情景示意</span>
         </div>
 
-        <div id="s05b-s6-tracks" class="s6-tracks">
+        <div id="s05b-s6-tracks" class="s6-tracks" style="max-width: 820px;">
           <div id="s05b-s6-hdr" class="s6-header">
-            <div class="s6-kicker">1994 年 9 月 · 升入大三</div>
-            <div class="s6-title">两条同时展开的九月轨迹</div>
+            <div class="s6-kicker" style="color:rgba(164,198,232,0.92);">1994 年 9 月 · 升入大三</div>
+            <div class="s6-title">清澈而笃定的未来规划</div>
           </div>
 
-          <div class="s6-split">
+          <div style="display:flex; flex-direction:column; gap:30px; margin-top:16px;">
             <div id="s05b-s6-col1" class="s6-col">
-              <div id="s05b-s6-bar1" class="s6-col-bar"></div>
-              <div class="s6-col-k">化学系课题组</div>
-              <div class="s6-col-h">孙维退出民乐队<br />进入课题组实习</div>
-              <div class="s6-col-p">大三开学以功课紧张为由退出民乐队，进入化学系课题组实习，实验材料里包含铊盐。</div>
+              <div id="s05b-s6-bar1" class="s6-col-bar blue"></div>
+              <div class="s6-col-k blue">步入大学第三年</div>
+              <div class="s6-col-h">计划年底演出后退出民乐团</div>
+              <div class="s6-col-p">朱令正打算在“一二·九”专场演出之后，结束两年多的社团忙碌。</div>
             </div>
 
             <div id="s05b-s6-col2" class="s6-col">
               <div id="s05b-s6-bar2" class="s6-col-bar blue"></div>
-              <div class="s6-col-k blue">朱令的大三规划</div>
-              <div class="s6-col-h">计划年底演出后退团<br />专注计算机与考研</div>
-              <div class="s6-col-p">准备将重心收回到计算机、双学位与考研上——她原本规划好了清澈而笃定的未来。</div>
+              <div class="s6-col-k blue">学业与深造目标</div>
+              <div class="s6-col-h">重心收回到计算机、双学位与考研</div>
+              <div class="s6-col-p">她原本已为自己铺好了清晰而笃定的下一段路。</div>
             </div>
           </div>
         </div>
@@ -832,7 +832,7 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 165.39;
+      const D = 149.32;
       const B1_DUR = 39.2;
 
       function show(sel, at, dur = 0.6, dy = 16) {
@@ -845,12 +845,12 @@
       const canvasEl = q(".webgl-layer");
       const draw3d = window.CRT3D ? window.CRT3D.mount(canvasEl, "dorm-114", { mode: "intro", duration: B1_DUR }) : null;
 
-      // Curfew Clock deterministic renderer (22:40 -> 24:00 across 67.85s -> 76.5s)
+      // Curfew Clock deterministic renderer (22:40 -> 24:00 across 66.55s -> 75.2s)
       const hourG = q("#s05b-clock-hour");
       const minG = q("#s05b-clock-min");
       const readoutEl = q("#s05b-clock-readout");
       function renderClock(t) {
-        const frac = Math.min(1, Math.max(0, (t - 67.85) / 8.65));
+        const frac = Math.min(1, Math.max(0, (t - 66.55) / 8.65));
         const eased = frac < 0.5 ? 2 * frac * frac : 1 - Math.pow(-2 * frac + 2, 2) / 2;
         const m = eased * 80;
         const totalMins = 22 * 60 + 40 + m;
@@ -892,69 +892,69 @@
       show("#s05b-it4", 34.9, 0.55);
       tl.to(q("#s05b-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 38.6);
 
-      // SHOT 2 (38.7s - 56.8s): Freshman Dorm Diary
+      // SHOT 2 (38.7s - 55.6s): Freshman Dorm Diary
       tl.fromTo(q("#s05b-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 38.7);
-      tl.fromTo(q("#s05b-s2-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 18.4, ease: "none" }, 38.7);
-      show("#s05b-s2-kicker", 39.5, 0.55);
-      show("#s05b-s2-title", 40.0, 0.6);
-      tl.to(q("#s05b-s2-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 40.4);
-      show("#s05b-m1", 43.5, 0.55);
-      show("#s05b-m2", 47.8, 0.55);
-      show("#s05b-m3", 50.95, 0.55);
-      tl.to(q("#s05b-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 56.2);
+      tl.fromTo(q("#s05b-s2-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -18, y: -10, duration: 17.2, ease: "none" }, 38.7);
+      show("#s05b-s2-kicker", 39.4, 0.55);
+      show("#s05b-s2-title", 39.9, 0.6);
+      tl.to(q("#s05b-s2-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 40.3);
+      show("#s05b-m1", 43.25, 0.55);
+      show("#s05b-m2", 47.35, 0.55);
+      show("#s05b-m3", 50.35, 0.55);
+      tl.to(q("#s05b-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 55.0);
 
-      // SHOT 3 (56.3s - 83.9s): Midnight Curfew
-      tl.fromTo(q("#s05b-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 56.3);
-      tl.fromTo(q("#s05b-s3-photo"), { scale: 1.03, x: -14, y: 6 }, { scale: 1.16, x: 18, y: -12, duration: 27.8, ease: "none" }, 56.3);
-      show("#s05b-s3-kicker", 57.0, 0.55);
-      show("#s05b-s3-title", 58.2, 0.6);
-      tl.fromTo(q("#s05b-clock-svg"), { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.75, ease: "power2.out" }, 65.5);
-      tl.to(q("#s05b-curfew-arc"), { opacity: 1, duration: 0.8, ease: "power2.out" }, 67.85);
-      show("#s05b-cn1", 67.85, 0.55);
-      show("#s05b-cn2", 71.89, 0.55);
-      tl.to(q("#s05b-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 83.3);
+      // SHOT 3 (55.1s - 82.6s): Midnight Curfew
+      tl.fromTo(q("#s05b-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 55.1);
+      tl.fromTo(q("#s05b-s3-photo"), { scale: 1.03, x: -14, y: 6 }, { scale: 1.16, x: 18, y: -12, duration: 27.6, ease: "none" }, 55.1);
+      show("#s05b-s3-kicker", 55.7, 0.55);
+      show("#s05b-s3-title", 56.9, 0.6);
+      tl.fromTo(q("#s05b-clock-svg"), { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.75, ease: "power2.out" }, 64.2);
+      tl.to(q("#s05b-curfew-arc"), { opacity: 1, duration: 0.8, ease: "power2.out" }, 66.55);
+      show("#s05b-cn1", 66.55, 0.55);
+      show("#s05b-cn2", 70.59, 0.55);
+      tl.to(q("#s05b-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 82.0);
 
-      // SHOT 4 (83.4s - 112.9s): Rehearsal & Dorm Distance
-      tl.fromTo(q("#s05b-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 83.4);
-      tl.fromTo(q("#s05b-s4-photo"), { scale: 1.03, x: 14, y: 4 }, { scale: 1.16, x: -20, y: -10, duration: 29.8, ease: "none" }, 83.4);
-      show("#s05b-s4-kicker", 84.0, 0.55);
-      show("#s05b-s4-title", 85.0, 0.6);
-      show("#s05b-s4-quote", 98.3, 0.65);
-      tl.to(q("#s05b-s4-qbar"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 98.4);
+      // SHOT 4 (82.1s - 111.75s): Rehearsal & Dorm Distance
+      tl.fromTo(q("#s05b-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 82.1);
+      tl.fromTo(q("#s05b-s4-photo"), { scale: 1.03, x: 14, y: 4 }, { scale: 1.16, x: -20, y: -10, duration: 29.8, ease: "none" }, 82.1);
+      show("#s05b-s4-kicker", 82.7, 0.55);
+      show("#s05b-s4-title", 83.7, 0.6);
+      show("#s05b-s4-quote", 97.1, 0.65);
+      tl.to(q("#s05b-s4-qbar"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 97.2);
 
-      // 105.7s: Focus-Pull to Objective Boundary Statement
-      tl.to(q("#s05b-s4-editorial"), { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 105.2);
-      tl.to(q("#s05b-s4-photo"), { filter: "blur(9px) saturate(0.55) brightness(0.45)", duration: 1.0, ease: "power2.inOut" }, 105.4);
-      tl.to(q("#s05b-s4-veil"), { opacity: 1, duration: 0.9, ease: "power1.inOut" }, 105.4);
-      tl.fromTo(q("#s05b-s4-boundary"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 105.75);
-      tl.fromTo(q("#s05b-s4-boundary"), { scale: 0.96 }, { scale: 1.02, duration: 6.8, ease: "none" }, 105.75);
-      tl.to(q("#s05b-shot-4"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 112.3);
+      // 104.45s: Focus-Pull to Objective Boundary Statement
+      tl.to(q("#s05b-s4-editorial"), { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 104.0);
+      tl.to(q("#s05b-s4-photo"), { filter: "blur(9px) saturate(0.55) brightness(0.45)", duration: 1.0, ease: "power2.inOut" }, 104.15);
+      tl.to(q("#s05b-s4-veil"), { opacity: 1, duration: 0.9, ease: "power1.inOut" }, 104.15);
+      tl.fromTo(q("#s05b-s4-boundary"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 104.45);
+      tl.fromTo(q("#s05b-s4-boundary"), { scale: 0.96 }, { scale: 1.02, duration: 6.8, ease: "none" }, 104.45);
+      tl.to(q("#s05b-shot-4"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 111.15);
 
-      // SHOT 5 (112.4s - 135.2s): 1994 Spring Chemistry Lab Fume Hood
-      tl.fromTo(q("#s05b-shot-5"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 112.4);
-      tl.fromTo(q("#s05b-s5-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 23.0, ease: "none" }, 112.4);
-      show("#s05b-s5-kicker", 113.2, 0.55);
-      show("#s05b-s5-title", 115.4, 0.6);
-      tl.to(q("#s05b-s5-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 115.8);
-      show("#s05b-s5-case", 127.6, 0.65);
-      tl.to(q("#s05b-shot-5"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 134.6);
+      // SHOT 5 (111.25s - 127.35s): 1994 Spring Chemistry Lab Fume Hood
+      tl.fromTo(q("#s05b-shot-5"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 111.25);
+      tl.fromTo(q("#s05b-s5-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 16.4, ease: "none" }, 111.25);
+      show("#s05b-s5-kicker", 111.9, 0.55);
+      show("#s05b-s5-title", 114.25, 0.6);
+      tl.to(q("#s05b-s5-rule"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 114.65);
+      show("#s05b-s5-case", 119.65, 0.65);
+      tl.to(q("#s05b-shot-5"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 126.65);
 
-      // SHOT 6 (134.7s - 165.39s): 1994 Autumn Parallel Tracks -> Shatter Finale
-      tl.fromTo(q("#s05b-shot-6"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 134.7);
-      tl.fromTo(q("#s05b-s6-photo"), { scale: 1.03, x: 10, y: 6 }, { scale: 1.16, x: -16, y: -10, duration: 30.8, ease: "none" }, 134.7);
-      show("#s05b-s6-hdr", 135.3, 0.55);
-      show("#s05b-s6-col1", 137.9, 0.6);
-      tl.to(q("#s05b-s6-bar1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 138.0);
-      show("#s05b-s6-col2", 145.5, 0.6);
-      tl.to(q("#s05b-s6-bar2"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 145.6);
+      // SHOT 6 (126.75s - 149.32s): 1994 September Zhu Ling's Junior-Year Plans -> Shatter Finale
+      tl.fromTo(q("#s05b-shot-6"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 126.75);
+      tl.fromTo(q("#s05b-s6-photo"), { scale: 1.03, x: 10, y: 6 }, { scale: 1.16, x: -16, y: -10, duration: 22.8, ease: "none" }, 126.75);
+      show("#s05b-s6-hdr", 127.4, 0.55);
+      show("#s05b-s6-col1", 130.7, 0.6);
+      tl.to(q("#s05b-s6-bar1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 130.8);
+      show("#s05b-s6-col2", 135.8, 0.6);
+      tl.to(q("#s05b-s6-bar2"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 135.9);
 
-      // 159.1s: Focus-Pull Shatter Finale
-      tl.to(q("#s05b-s6-tracks"), { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 158.9);
-      tl.to(q("#s05b-s6-photo"), { filter: "blur(9px) saturate(0.35) brightness(0.36)", duration: 1.1, ease: "power2.inOut" }, 159.0);
-      tl.to(q("#s05b-s6-veil"), { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 159.0);
-      tl.fromTo(q("#s05b-s6-finale"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" }, 159.3);
-      tl.to(q("#s05b-s6-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 160.2);
-      tl.to(q("#s05b-s6-finale"), { scale: 1.035, duration: 5.0, ease: "none" }, 160.1);
+      // 143.25s: Focus-Pull Shatter Finale
+      tl.to(q("#s05b-s6-tracks"), { opacity: 0, duration: 0.65, ease: "power2.inOut" }, 142.85);
+      tl.to(q("#s05b-s6-photo"), { filter: "blur(9px) saturate(0.35) brightness(0.36)", duration: 1.1, ease: "power2.inOut" }, 142.95);
+      tl.to(q("#s05b-s6-veil"), { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 142.95);
+      tl.fromTo(q("#s05b-s6-finale"), { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" }, 143.25);
+      tl.to(q("#s05b-s6-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 144.15);
+      tl.to(q("#s05b-s6-finale"), { scale: 1.035, duration: 5.0, ease: "none" }, 144.05);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};

@@ -13,10 +13,28 @@
       inset: 0;
       width: 1920px;
       height: 1080px;
-      background: #06090e;
+      background: radial-gradient(ellipse at 52% 48%, #101724 0%, #06090e 76%);
       z-index: 20;
       overflow: hidden;
       pointer-events: none;
+    }
+    [data-composition-id="s13"] .s13-3d-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    [data-composition-id="s13"] .s13-3d-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+      opacity: 0;
+      will-change: opacity, filter, transform;
     }
     [data-composition-id="s13"] .film-shot {
       position: absolute;
@@ -28,12 +46,12 @@
     }
     [data-composition-id="s13"] .film-tag {
       position: absolute;
-      top: 54px;
+      top: 52px;
       left: 78px;
       font-family: var(--font-mono);
       font-size: 15px;
       letter-spacing: 0.18em;
-      color: rgba(242, 237, 227, 0.68);
+      color: rgba(242, 237, 227, 0.7);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
       display: flex;
       align-items: center;
@@ -67,10 +85,124 @@
     [data-composition-id="s13"] .global-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(6, 9, 14, 0.36) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.34) 0%, rgba(6, 9, 14, 0) 20%, rgba(6, 9, 14, 0) 74%, rgba(6, 9, 14, 0.92) 100%);
       pointer-events: none;
       z-index: 26;
     }
+
+    /* SHOT 1 (0 - 48.6s): Original 3D Dorm 114 Theft Cutaway + Documentary Cinema Framing */
+    [data-composition-id="s13"] .s1-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 52% 54%, rgba(6, 9, 14, 0) 38%, rgba(4, 6, 10, 0.72) 100%),
+        linear-gradient(180deg, rgba(6, 9, 14, 0.82) 0%, rgba(6, 9, 14, 0.16) 24%, rgba(6, 9, 14, 0) 68%, rgba(6, 9, 14, 0.88) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    [data-composition-id="s13"] .s1-veil {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 14, 0.86) 0%, rgba(6, 9, 14, 0.62) 48%, rgba(6, 9, 14, 0.42) 100%),
+        radial-gradient(ellipse at 54% 48%, rgba(8, 12, 20, 0.25) 0%, rgba(6, 9, 14, 0.76) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+    [data-composition-id="s13"] .s1-top-left {
+      position: absolute;
+      left: 78px;
+      top: 94px;
+      width: 680px;
+      z-index: 12;
+    }
+    [data-composition-id="s13"] .s1-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: #ff8269;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    [data-composition-id="s13"] .s1-title {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    [data-composition-id="s13"] .s1-rule {
+      width: 148px;
+      height: 1.5px;
+      margin: 12px 0 10px;
+      background: linear-gradient(90deg, rgba(217, 83, 58, 0.92), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s13"] .s1-sub {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      color: rgba(214, 224, 238, 0.8);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    /* 1998 Sealed-Box Postscript (Focus-pull over live 3D dorm, 35.6s - 48.0s) */
+    [data-composition-id="s13"] .s1-coda {
+      position: absolute;
+      left: 108px;
+      top: 326px;
+      width: 980px;
+      z-index: 14;
+      opacity: 0;
+    }
+    [data-composition-id="s13"] .s1-coda-k {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: #f0a44d;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s13"] .s1-coda-t {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.08em;
+      color: #f7f2e8;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s13"] .s1-coda-rule {
+      width: 180px;
+      height: 1.5px;
+      margin: 24px 0 26px;
+      background: linear-gradient(90deg, rgba(240, 164, 77, 0.9), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    [data-composition-id="s13"] .s1-coda-p {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      line-height: 1.72;
+      color: rgba(226, 234, 246, 0.9);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.98);
+    }
+    [data-composition-id="s13"] .s1-coda-note {
+      margin-top: 22px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      color: rgba(240, 196, 134, 0.94);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+
+    /* Shared Editorial Styles for Shots 2, 3, 4 */
     [data-composition-id="s13"] .scrim-left {
       position: absolute;
       inset: 0;
@@ -79,10 +211,10 @@
         linear-gradient(180deg, rgba(6, 9, 14, 0.44) 0%, rgba(6, 9, 14, 0.06) 32%, rgba(6, 9, 14, 0.92) 100%);
       pointer-events: none;
     }
-    [data-composition-id="s13"] .dark-slate {
+    [data-composition-id="s13"] .dark-veil {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 42%, #111824 0%, #06090e 76%);
+      background: radial-gradient(ellipse at 50% 44%, rgba(10, 15, 24, 0.68) 0%, rgba(6, 9, 14, 0.88) 78%);
     }
     [data-composition-id="s13"] .ed-left {
       position: absolute;
@@ -168,6 +300,7 @@
       font-size: 16px;
       letter-spacing: 0.2em;
       color: rgba(164, 198, 232, 0.9);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
     }
     [data-composition-id="s13"] .sp-k.red { color: #ff8269; }
     [data-composition-id="s13"] .sp-h {
@@ -177,20 +310,23 @@
       font-weight: 700;
       color: #f7f2e8;
       letter-spacing: 0.06em;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.98);
     }
     [data-composition-id="s13"] .sp-p {
       margin-top: 14px;
       font-family: var(--font-sans);
       font-size: 22px;
       line-height: 1.65;
-      color: rgba(214, 224, 238, 0.86);
+      color: rgba(220, 229, 242, 0.9);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98);
     }
     [data-composition-id="s13"] .caution-line {
       margin-top: 56px;
       font-family: var(--font-serif);
       font-size: 26px;
       letter-spacing: 0.08em;
-      color: rgba(240, 196, 134, 0.9);
+      color: rgba(240, 196, 134, 0.94);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.98);
       opacity: 0;
     }
     [data-composition-id="s13"] .s4-finale {
@@ -209,6 +345,7 @@
       letter-spacing: 0.26em;
       color: #ff8269;
       margin-bottom: 18px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98);
     }
     [data-composition-id="s13"] .s4-f-m {
       font-family: var(--font-serif);
@@ -229,48 +366,52 @@
     }
   </style>
 
-  <div id="root" data-composition-id="s13" data-width="1920" data-height="1080" data-duration="125.71">
+  <div id="root" data-composition-id="s13" data-width="1920" data-height="1080" data-duration="132.5">
     <div id="s13-doc-stage" class="doc-film-stage" data-layout-ignore>
+      <!-- Original 3D Dorm 6 Room 114 Theft Cutaway Model (Three.js via CRT3D) -->
+      <div id="s13-3d-wrap" class="s13-3d-wrap" data-layout-ignore>
+        <canvas id="s13-3d-canvas" class="webgl-layer s13-3d-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+      </div>
 
-      <!-- SHOT 1 (0 - 48.6s): Bizarre May Day Dorm 114 Theft Scene -->
+      <!-- SHOT 1 (0 - 48.6s): Original 3D Dorm 114 May Day Theft Scene + 1998 Sealed-Box Focus-Pull -->
       <div id="s13-shot-1" class="film-shot" style="z-index: 4;">
-        <div class="shot-photo-wrap">
-          <img id="s13-s1-photo" class="shot-photo" src="assets/images/s13_dorm_floor_cash_1995.jpg" alt="1995年五一期间114宿舍地面散落纸币与空置床头架情景示意" />
-        </div>
-        <div class="scrim-left"></div>
-        <div class="film-tag">
+        <div class="s1-scrim"></div>
+        <div id="s13-s1-veil" class="s1-veil"></div>
+        <div id="s13-s1-tag-a" class="film-tag">
           <span class="film-tag-dot"></span>
-          <span>1995 年五一期间 · 六号楼一一四室 · 情景示意</span>
+          <span>1995 年五一期间 · 清华六号楼一一四室 · 三维失窃现场示意</span>
+        </div>
+        <div id="s13-s1-tag-b" class="film-tag" style="opacity: 0;">
+          <span class="film-tag-dot amber"></span>
+          <span>1998 年底 · 清华化学系办公室封存箱 · 延伸记录</span>
         </div>
 
-        <div class="ed-left">
-          <div id="s13-s1-k" class="kicker">5 月 7 日笔录得知 · 诡异违背常识的失窃</div>
-          <div id="s13-s1-t" class="title-lg">一一四室“五一失窃案”</div>
-          <div id="s13-s1-r" class="rule"></div>
-          <div id="s13-s1-b1" class="block">
-            <div class="bh">撒了一地钱 · 财物与他人物品未丢</div>
-            <div class="bp">书里夹的钱没少，贵重财物和其他室友物品均安然无恙</div>
-          </div>
-          <div id="s13-s1-b2" class="block">
-            <div class="bh" style="color:#ff8269;">偏偏消失：朱令的贴身与入口物品</div>
-            <div class="bp">洗漱用品、化妆品、隐形眼镜盒不见；不锈钢水杯后在某室友床底找回</div>
-          </div>
-          <div id="s13-s1-b3" class="block">
-            <div class="bh" style="color:#f0a44d;">1998 年底 · 封存箱再丢物品</div>
-            <div class="bp">化学系办公室封存箱内的相机、蜂蜜与咖啡亦不翼而飞，系里赔付三千元</div>
-          </div>
+        <div id="s13-s1-hdr" class="s1-top-left">
+          <div id="s13-s1-k" class="s1-kicker">5 月 7 日笔录得知 · 诡异违背常识的失窃</div>
+          <div id="s13-s1-t" class="s1-title">一一四室“五一失窃案”</div>
+          <div id="s13-s1-r" class="s1-rule"></div>
+          <div id="s13-s1-sub" class="s1-sub">据同学回忆由陕西室友报案 · 物品位置据《社会记录》《新闻晨报》及家属回忆示意</div>
+        </div>
+
+        <!-- 35.6s Focus-Pull Coda: 1998 Sealed Box in Chemistry Dept Office -->
+        <div id="s13-s1-coda" class="s1-coda">
+          <div class="s1-coda-k">1998 年底 · 办理退学时 · 延伸记录</div>
+          <div class="s1-coda-t">化学系办公室封存箱亦再失物品</div>
+          <div id="s13-s1-cr" class="s1-coda-rule"></div>
+          <div class="s1-coda-p">封存箱内的相机、蜂蜜与咖啡不翼而飞。</div>
+          <div id="s13-s1-cnote" class="s1-coda-note">系里解释或许是搬家装修工人顺走，最终赔付三千元。</div>
         </div>
       </div>
 
-      <!-- SHOT 2 (48.0s - 76.2s): Two Opposite Hypotheses & Logic Boundary -->
+      <!-- SHOT 2 (48.05s - 76.2s): Two Opposite Hypotheses Over Out-of-Focus 3D Dorm -->
       <div id="s13-shot-2" class="film-shot" style="z-index: 6;">
-        <div class="dark-slate"></div>
+        <div class="dark-veil"></div>
         <div class="film-tag">
           <span class="film-tag-dot amber"></span>
           <span>逻辑复盘 · 两种相反猜想与审慎边界</span>
         </div>
 
-        <div class="s2-wrap">
+        <div id="s13-s2-wrap" class="s2-wrap">
           <div id="s13-s2-k" class="kicker amber">围绕五一失窃案的舆论分野</div>
           <div id="s13-s2-t" class="title-lg">撒钱不拿钱：栽赃还是毁证？</div>
 
@@ -295,8 +436,8 @@
         </div>
       </div>
 
-      <!-- SHOT 3 (75.6s - 114.6s): The "Shared Bread Phone Call" — Three Accounts -->
-      <div id="s13-shot-3" class="film-shot" style="z-index: 8;">
+      <!-- SHOT 3 (75.65s - 114.6s): The "Shared Bread Phone Call" — Three Accounts -->
+      <div id="s13-shot-3" class="film-shot" style="z-index: 8; background: #06090e;">
         <div class="shot-photo-wrap">
           <img id="s13-s3-photo" class="shot-photo" src="assets/images/s13_bread_phone_1995.jpg" alt="1995年旧书桌电话机与空面包袋情景示意" />
         </div>
@@ -320,17 +461,17 @@
           </div>
           <div id="s13-s3-b3" class="block">
             <div class="bh" style="color:#f0a44d;">关键时间背景 · 距确诊尚有近一月</div>
-            <div class="bp">当时各方尚未怀疑投毒——不同回忆存在出入，不应轻率贴标签</div>
+            <div class="bp">当时各方尚未怀疑投毒——究竟是刻意毁证还是无心闲聊，不同回忆存在出入</div>
           </div>
         </div>
       </div>
 
-      <!-- SHOT 4 (114.0s - 125.71s): The Only Cruel Certainty -->
+      <!-- SHOT 4 (114.05s - 125.71s): The Only Cruel Certainty -->
       <div id="s13-shot-4" class="film-shot" style="z-index: 10;">
-        <div class="dark-slate"></div>
+        <div class="dark-veil" style="background: radial-gradient(ellipse at 50% 44%, rgba(10, 15, 24, 0.72) 0%, rgba(6, 9, 14, 0.94) 76%);"></div>
         <div class="film-tag">
           <span class="film-tag-dot"></span>
-          <span>1995 年春 · 无法挽回的物证灭失</span>
+          <span>1995 年春 · 无法挽回的物证流失</span>
         </div>
 
         <div id="s13-s4-finale" class="s4-finale">
@@ -350,7 +491,8 @@
       if (!root) return;
       const q = (sel) => root.querySelector(sel);
       const tl = gsap.timeline({ paused: true });
-      const D = 125.71;
+      const D = 132.5;
+      const MODEL_ORBIT_DUR = 81.8;
 
       function show(sel, at, dur = 0.6, dy = 16) {
         const el = q(sel);
@@ -358,44 +500,93 @@
         tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
       }
 
-      // SHOT 1 (0 - 48.6s)
+      // Mount original Three.js 3D Dorm 114 Theft Model (100% deterministic via clockState.t)
+      const canvasEl = q("#s13-3d-canvas");
+      const draw3d = window.CRT3D
+        ? window.CRT3D.mount(canvasEl, "dorm-114", { mode: "theft", duration: MODEL_ORBIT_DUR })
+        : null;
+      const clockState = { t: 0 };
+      if (draw3d) {
+        tl.to(
+          clockState,
+          {
+            t: D,
+            duration: D,
+            ease: "none",
+            onUpdate: function () {
+              const tNow = clockState.t;
+              if (tNow <= 82.2) {
+                draw3d(Math.min(MODEL_ORBIT_DUR, tNow));
+              } else if (tNow >= 120.2) {
+                // Slow atmospheric echo orbit in Shot 4 finale
+                const tail = 58 + ((tNow - 120.2) / 12.3) * 18;
+                draw3d(Math.min(MODEL_ORBIT_DUR, tail));
+              }
+            },
+          },
+          0
+        );
+      }
+
+      // SHOT 1 (0 - 51.6s): Full-Presence 3D Dorm 114 Theft Model -> 1998 Sealed-Box Focus-Pull
+      tl.fromTo(canvasEl, { opacity: 0, filter: "blur(0px) brightness(1)" }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
       tl.fromTo(q("#s13-shot-1"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power1.out" }, 0);
-      tl.fromTo(q("#s13-s1-photo"), { scale: 1.03, x: 14, y: 6 }, { scale: 1.16, x: -20, y: -12, duration: 48.8, ease: "none" }, 0);
-      show("#s13-s1-k", 0.9, 0.55);
-      show("#s13-s1-t", 4.6, 0.6);
-      tl.to(q("#s13-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 5.1);
-      show("#s13-s1-b1", 16.5, 0.6);
-      show("#s13-s1-b2", 22.7, 0.6);
-      show("#s13-s1-b3", 35.6, 0.6);
-      tl.to(q("#s13-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 47.95);
 
-      // SHOT 2 (48.05s - 76.2s)
-      tl.fromTo(q("#s13-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 48.05);
-      show("#s13-s2-k", 48.7, 0.55);
-      show("#s13-s2-t", 49.4, 0.6);
-      show("#s13-h1", 52.2, 0.6);
-      tl.to(q("#s13-hb1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 52.3);
-      show("#s13-h2", 65.2, 0.6);
-      tl.to(q("#s13-hb2"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 65.3);
-      show("#s13-s2-caution", 70.6, 0.65);
-      tl.to(q("#s13-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 75.55);
+      show("#s13-s1-k", 0.85, 0.55);
+      show("#s13-s1-t", 3.7, 0.6);
+      tl.to(q("#s13-s1-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 4.2);
+      show("#s13-s1-sub", 6.5, 0.6);
 
-      // SHOT 3 (75.65s - 114.6s)
-      tl.fromTo(q("#s13-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 75.65);
-      tl.fromTo(q("#s13-s3-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 39.2, ease: "none" }, 75.65);
-      show("#s13-s3-k", 76.3, 0.55);
-      show("#s13-s3-t", 77.2, 0.6);
-      tl.to(q("#s13-s3-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 77.7);
-      show("#s13-s3-b1", 80.3, 0.6);
-      show("#s13-s3-b2", 93.9, 0.6);
-      show("#s13-s3-b3", 103.5, 0.6);
-      tl.to(q("#s13-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 113.95);
+      // 37.98s: Smooth depth-of-field focus-pull for 1998 Chemistry Dept Sealed-Box postscript
+      tl.to(q("#s13-s1-tag-a"), { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 37.6);
+      tl.to(q("#s13-s1-tag-b"), { opacity: 1, duration: 0.65, ease: "power2.out" }, 37.9);
+      tl.to(q("#s13-s1-hdr"), { opacity: 0, y: -12, duration: 0.65, ease: "power2.inOut" }, 37.6);
+      tl.to(canvasEl, { filter: "blur(7px) brightness(0.46) saturate(0.75)", duration: 0.95, ease: "power2.inOut" }, 37.7);
+      tl.to(q("#s13-s1-veil"), { opacity: 1, duration: 0.95, ease: "power2.inOut" }, 37.7);
+      show("#s13-s1-coda", 38.05, 0.7, 18);
+      tl.to(q("#s13-s1-cr"), { scaleX: 1, duration: 0.75, ease: "power2.out" }, 38.55);
+      show("#s13-s1-cnote", 46.75, 0.65, 14);
+      tl.fromTo(q("#s13-s1-coda"), { scale: 0.985 }, { scale: 1.025, duration: 13.0, ease: "none" }, 38.05);
 
-      // SHOT 4 (114.05s - 125.71s)
-      tl.fromTo(q("#s13-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 114.05);
-      tl.fromTo(q("#s13-s4-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 114.75);
-      tl.fromTo(q("#s13-s4-finale"), { scale: 0.96 }, { scale: 1.035, duration: 10.8, ease: "none" }, 114.75);
-      tl.to(q("#s13-s4-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 115.6);
+      tl.to(q("#s13-shot-1"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 51.05);
+
+      // SHOT 2 (51.15s - 81.8s): Logic Replay Over Soft-Focus Live 3D Dorm Backdrop
+      tl.fromTo(q("#s13-shot-2"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 51.15);
+      tl.to(canvasEl, { opacity: 0.52, filter: "blur(5px) brightness(0.55) saturate(0.72)", duration: 0.9, ease: "power2.inOut" }, 51.15);
+      tl.fromTo(q("#s13-s2-wrap"), { scale: 0.988 }, { scale: 1.02, duration: 30.5, ease: "none" }, 51.15);
+      show("#s13-s2-k", 51.7, 0.55);
+      show("#s13-s2-t", 52.3, 0.6);
+      show("#s13-h1", 55.3, 0.6);
+      tl.to(q("#s13-hb1"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 55.4);
+      show("#s13-h2", 69.45, 0.6);
+      tl.to(q("#s13-hb2"), { scaleY: 1, duration: 0.65, ease: "power2.out" }, 69.55);
+      show("#s13-s2-caution", 75.5, 0.65);
+      tl.to(q("#s13-shot-2"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 81.25);
+      tl.to(canvasEl, { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 81.25);
+
+      // SHOT 3 (81.35s - 121.2s): Shared Bread Phone Call — Multi-Account Comparison
+      tl.fromTo(q("#s13-shot-3"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 81.35);
+      tl.fromTo(q("#s13-s3-photo"), { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 16, y: -10, duration: 40.0, ease: "none" }, 81.35);
+      show("#s13-s3-k", 81.9, 0.55);
+      show("#s13-s3-t", 82.6, 0.6);
+      tl.to(q("#s13-s3-r"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 83.1);
+      show("#s13-s3-b1", 86.2, 0.6);
+      show("#s13-s3-b2", 100.35, 0.6);
+      show("#s13-s3-b3", 111.2, 0.6);
+      tl.to(q("#s13-shot-3"), { opacity: 0, duration: 0.75, ease: "power1.inOut" }, 120.65);
+
+      // SHOT 4 (120.75s - 132.5s): The Only Cruel Certainty over Faint Receding 3D Dorm Echo
+      tl.fromTo(q("#s13-shot-4"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 120.75);
+      tl.fromTo(
+        canvasEl,
+        { opacity: 0, filter: "blur(8px) brightness(0.42) saturate(0.48)" },
+        { opacity: 0.36, duration: 0.9, ease: "power2.out" },
+        120.75
+      );
+      tl.to(canvasEl, { opacity: 0.14, duration: 10.6, ease: "power1.in" }, 121.7);
+      tl.fromTo(q("#s13-s4-finale"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 121.35);
+      tl.fromTo(q("#s13-s4-finale"), { scale: 0.96 }, { scale: 1.035, duration: 10.8, ease: "none" }, 121.35);
+      tl.to(q("#s13-s4-frule"), { scaleX: 1, duration: 0.8, ease: "power2.out" }, 122.2);
 
       tl.set(root, {}, Math.max(0.1, D - 0.05));
       window.__timelines = window.__timelines || {};
